@@ -597,7 +597,7 @@ body.page-reference .section-copy,body.page-reference .note,body.page-reference 
 body.page-reference main > section[id]{min-height:calc(100svh - var(--header-height));display:flex;flex-direction:column;justify-content:center}
 body.page-reference #dimensions{min-height:calc(100svh - var(--header-height));display:flex;flex-direction:column}
 body.page-reference #dimensions>.wrap{flex:1;display:flex;flex-direction:column}
-body.page-reference #dimensions .hex-layout{flex:1}
+body.page-reference #dimensions .hex-layout{flex:1;align-items:start}
 @media(max-width:760px){body.page-reference main > section[id]{padding-block:52px}}
 .hex-labels text{fill:var(--slate-600);font:600 8.4px var(--sans);letter-spacing:.02em;pointer-events:none;transition:fill .2s ease}
 .hex-labels text.is-active{fill:var(--amber-700)}

@@ -102,6 +102,8 @@ with sync_playwright() as pw:
     ok("workflow rise-in",p.locator("#workflow .rise-in").count()==1)
     # dimensions: single-viewport composition
     ok("dimensions viewport height",p.evaluate("document.querySelector('#dimensions').getBoundingClientRect().height")>=p.evaluate("window.innerHeight-72-5"))
+    _d=p.evaluate("(()=>{const v=document.querySelector('#dimensions .hex-visual').getBoundingClientRect(),s=document.querySelector('#dimensions .hex-map').getBoundingClientRect();return Math.round(v.bottom-s.bottom)})()"); ok("hex fills its column (no dead strip)",_d>=-4 and _d<=1)
+    ok("dimensions speak of dimensions","six questions" not in p.locator("#dimensions").text_content().lower() and "six dimensions" in p.locator("#dimensions .section-head h2").text_content().lower())
     ok("seven artifacts",p.locator("#artifacts .artifact-node").count()==7)
     ok("artifacts wait for the viewport",p.locator("#artifacts .artifact-node").first.evaluate("e=>e.getAnimations().length")==0 and not p.locator("#artifacts").evaluate("e=>e.classList.contains('is-live')"))
     p.locator("#artifacts").scroll_into_view_if_needed(); p.wait_for_timeout(200)
@@ -140,6 +142,7 @@ with sync_playwright() as pw:
     q=b.new_page(viewport={"width":1440,"height":950}); q.goto(BASE+"/es/referencia/",wait_until="networkidle")
     ok("ES five sections","workflow,dimensions,artifacts,format,compatibility"==q.evaluate("[...document.querySelectorAll('main > section[id]')].map(s=>s.id).join(',')"))
     ok("ES anchors",all(q.evaluate("['intro','workflow','dimensions','artifacts','learning','format','compatibility','continue'].map(a=>!!document.getElementById(a))")))
+    ok("ES dimensions speak of dimensions","preguntas" not in q.locator("#dimensions").text_content().lower() and "seis dimensiones" in q.locator("#dimensions .section-head h2").text_content().lower())
     ok("ES chips + labels contract",q.locator("#dimensions .dim-chip").count()==6 and q.locator("#dimensions .hex-labels text").count()==6)
     ok("ES scope label","Ámbito" in [s.text_content().strip() for s in q.locator("#artifacts .artifact-meta small").all()][2])
     ok("ES compat h2","gobierno pertenece al proyecto" in q.locator("#compatibility .section-head h2").text_content().lower())
