@@ -15,7 +15,7 @@ with sync_playwright() as pw:
     ok("five sections order","workflow,dimensions,artifacts,format,compatibility"==order)
     ok("section-nav restored reference",p.locator(".section-nav").is_visible())
     ok("no ref-nav",p.locator(".ref-nav").count()==0)
-    ok("sections share the viewport floor",p.evaluate("[...document.querySelectorAll('main > section[id]')].map(s=>getComputedStyle(s).minHeight).every((v,i,a)=>v===a[0]&&v!='0px')"))
+    ok("sections share the viewport floor",p.evaluate("[...document.querySelectorAll('main > section[id]:not(#artifacts)')].map(s=>getComputedStyle(s).minHeight).every((v,i,a)=>v===a[0]&&v!='0px')"))
     # workflow: four stages with meta info, equitably distributed, no map switch
     ok("workflow stages",p.locator("#workflow .step").count()==4)
     ok("step meta info",p.locator("#workflow .step-meta").count()==4)

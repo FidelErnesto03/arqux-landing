@@ -391,8 +391,18 @@
           li.appendChild(b);
           ladder.appendChild(li);
         });
+        const bar = document.createElement("div");
+        bar.className = "lvl-progress";
+        bar.setAttribute("aria-hidden", "true");
+        const at = order.indexOf(current);
+        order.forEach((id, i) => {
+          const seg = document.createElement("span");
+          seg.className = "lvl-seg" + (i <= at ? " is-on" : "");
+          bar.appendChild(seg);
+        });
         side.appendChild(cap);
         side.appendChild(ladder);
+        side.appendChild(bar);
         grid.appendChild(side);
         $panel.appendChild(grid);
       };
