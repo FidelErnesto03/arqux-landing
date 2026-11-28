@@ -347,23 +347,11 @@
         const desc = document.createElement("p");
         desc.className = "lvl-desc";
         desc.textContent = n.desc;
-        const meta = document.createElement("div");
-        meta.className = "lvl-meta";
-        [["Scope", n.scope], ["Contains", (n.kids || []).length ? String((n.kids || []).length) : "—"]].forEach(([k, v]) => {
-          const d = document.createElement("div");
-          const s = document.createElement("small");
-          s.textContent = k;
-          const sp = document.createElement("span");
-          sp.textContent = v;
-          d.appendChild(s);
-          d.appendChild(sp);
-          meta.appendChild(d);
-        });
         const grid = document.createElement("div");
         grid.className = "lvl-cols";
         const left = document.createElement("div");
         left.className = "lvl-main";
-        [eye, h, path, desc, meta].forEach((el) => left.appendChild(el));
+        [eye, h, path, desc].forEach((el) => left.appendChild(el));
         grid.appendChild(left);
         const side = document.createElement("aside");
         side.className = "lvl-side";
