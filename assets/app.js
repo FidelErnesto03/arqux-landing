@@ -258,18 +258,10 @@
   if (levelDataEl) {
     let nodes = {};
     let root = "workspace";
-    let parsedClose = "";
-    let parsedHere = "";
-    let parsedUp = "";
-    let parsedTerms = null;
     try {
       const parsed = JSON.parse(levelDataEl.textContent);
       nodes = parsed.nodes || {};
       root = parsed.root || root;
-      parsedClose = parsed.close || "End of the chain.";
-      parsedHere = parsed.here || "You are here";
-      parsedUp = parsed.up || "Go up one level";
-      parsedTerms = parsed.terms || null;
     } catch (e) { nodes = {}; }
     const $list = $("#lvl-list"), $panel = $("#lvl-panel");
     if (Object.keys(nodes).length && $list && $panel) {
@@ -310,14 +302,13 @@
         up.type = "button";
         up.className = "lvl-up";
         up.textContent = "\u2191";
-        up.setAttribute("aria-label", parsedUp);
-        up.title = parsedUp;
+        up.setAttribute("aria-label", document.documentElement.lang === "es" ? "Subir un nivel" : "Go up one level");
         const canUp = trail.length > 1;
         up.disabled = !canUp;
         if (canUp) up.addEventListener("click", () => { trail.pop(); current = trail[trail.length - 1]; render(); });
         const hereBody = document.createElement("span");
         const hereLabel = document.createElement("small");
-        hereLabel.textContent = parsedHere;
+        hereLabel.textContent = document.documentElement.lang === "es" ? "Estás aquí" : "You are here";
         const hereName = document.createElement("b");
         hereName.textContent = n.name;
         hereBody.appendChild(hereLabel);
@@ -328,7 +319,7 @@
         if (!kids.length) {
           const p = document.createElement("p");
           p.className = "lvl-leaf";
-          p.textContent = parsedClose;
+          p.textContent = document.documentElement.lang === "es" ? "Es una hoja: aquí termina la cadena." : "It is a leaf: the chain ends here.";
           $list.appendChild(p);
         }
         kids.forEach((k) => {
@@ -368,7 +359,7 @@
         $panel.textContent = "";
         $panel.appendChild(crumbs());
         const eye = document.createElement("p");
-        eye.className = "lvl-eye";
+        eye.className = "lvl-side-cap";
         eye.textContent = n.level;
         const h = document.createElement("h4");
         h.className = "lvl-title";
@@ -397,28 +388,29 @@
         left.className = "lvl-main";
         [eye, h, path, desc, meta].forEach((el) => left.appendChild(el));
         grid.appendChild(left);
-        if (parsedTerms) {
-          const side = document.createElement("aside");
-          side.className = "lvl-side";
-          const cap = document.createElement("p");
-          cap.className = "lvl-side-cap";
-          cap.textContent = document.documentElement.lang === "es" ? "Términos clave" : "Key terms";
-          const body = document.createElement("div");
-          body.className = "lvl-terms-body";
-          Object.keys(parsedTerms).forEach((k) => {
-            const row = document.createElement("div");
-            const b = document.createElement("b");
-            b.textContent = k;
-            const sp = document.createElement("span");
-            sp.textContent = parsedTerms[k];
-            row.appendChild(b);
-            row.appendChild(sp);
-            body.appendChild(row);
-          });
-          side.appendChild(cap);
-          side.appendChild(body);
-          grid.appendChild(side);
-        }
+        const side = document.createElement("aside");
+        side.className = "lvl-side";
+        const cap = document.createElement("p");
+        cap.className = "lvl-side-cap";
+        cap.textContent = document.documentElement.lang === "es" ? "Dónde estás" : "Where you are";
+        const ladder = document.createElement("ol");
+        ladder.className = "lvl-ladder";
+        const order = Object.keys(nodes).filter((k) => nodes[k].kind !== "leaf" || k === "evidence");
+        order.forEach((id, i) => {
+          const li = document.createElement("li");
+          li.className = "lvl-step" + (id === current ? " is-here" : trail.includes(id) ? " is-walked" : "");
+          const dot = document.createElement("span");
+          dot.className = "lvl-dot";
+          const txt = document.createElement("span");
+          txt.className = "lvl-step-name";
+          txt.textContent = nodes[id].name;
+          li.appendChild(dot);
+          li.appendChild(txt);
+          ladder.appendChild(li);
+        });
+        side.appendChild(cap);
+        side.appendChild(ladder);
+        grid.appendChild(side);
         $panel.appendChild(grid);
       };
 
