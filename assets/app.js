@@ -259,11 +259,17 @@
     let nodes = {};
     let root = "workspace";
     let parsedClose = "";
+    let parsedHere = "";
+    let parsedUp = "";
+    let parsedTerms = null;
     try {
       const parsed = JSON.parse(levelDataEl.textContent);
       nodes = parsed.nodes || {};
       root = parsed.root || root;
       parsedClose = parsed.close || "End of the chain.";
+      parsedHere = parsed.here || "You are here";
+      parsedUp = parsed.up || "Go up one level";
+      parsedTerms = parsed.terms || null;
     } catch (e) { nodes = {}; }
     const $list = $("#lvl-list"), $panel = $("#lvl-panel");
     if (Object.keys(nodes).length && $list && $panel) {
@@ -300,12 +306,24 @@
         const kids = (n.kids || []).map((k) => nodes[k]).filter(Boolean);
         const here = document.createElement("div");
         here.className = "lvl-here";
+        const up = document.createElement("button");
+        up.type = "button";
+        up.className = "lvl-up";
+        up.textContent = "\u2191";
+        up.setAttribute("aria-label", parsedUp);
+        up.title = parsedUp;
+        const canUp = trail.length > 1;
+        up.disabled = !canUp;
+        if (canUp) up.addEventListener("click", () => { trail.pop(); current = trail[trail.length - 1]; render(); });
+        const hereBody = document.createElement("span");
         const hereLabel = document.createElement("small");
-        hereLabel.textContent = "You are here";
+        hereLabel.textContent = parsedHere;
         const hereName = document.createElement("b");
         hereName.textContent = n.name;
-        here.appendChild(hereLabel);
-        here.appendChild(hereName);
+        hereBody.appendChild(hereLabel);
+        hereBody.appendChild(hereName);
+        here.appendChild(up);
+        here.appendChild(hereBody);
         $list.appendChild(here);
         if (!kids.length) {
           const p = document.createElement("p");
@@ -378,6 +396,27 @@
         $panel.appendChild(path);
         $panel.appendChild(desc);
         $panel.appendChild(meta);
+        if (parsedTerms) {
+          const det = document.createElement("details");
+          det.className = "lvl-terms";
+          const sum = document.createElement("summary");
+          sum.textContent = document.documentElement.lang === "es" ? "Términos clave" : "Key terms";
+          const body = document.createElement("div");
+          body.className = "lvl-terms-body";
+          Object.keys(parsedTerms).forEach((k) => {
+            const row = document.createElement("div");
+            const b = document.createElement("b");
+            b.textContent = k;
+            const sp = document.createElement("span");
+            sp.textContent = parsedTerms[k];
+            row.appendChild(b);
+            row.appendChild(sp);
+            body.appendChild(row);
+          });
+          det.appendChild(sum);
+          det.appendChild(body);
+          $panel.appendChild(det);
+        }
       };
 
       render();

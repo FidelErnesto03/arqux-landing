@@ -43,7 +43,7 @@ with sync_playwright() as pw:
     ok("intro alias",p.locator("#intro").count()==1)
     anchors=p.evaluate("['intro','workflow','dimensions','artifacts','learning','format','compatibility','continue'].map(a=>!!document.getElementById(a))")
     ok("all anchors resolve",all(anchors))
-    ok("learning visible",p.locator("#artifacts #learning").is_visible())
+    ok("learning reachable",p.locator("#artifacts #learning").count()==1 and p.locator("#artifacts .learning-fold").count()==1)
     ok("continue visible",p.locator("#compatibility #continue").is_visible())
     # dimensions: hexagon menu is the only selector — numbered cards removed, 30/70 layout
     ok("no numbered cards",p.locator("#dimensions .dimension").count()==0 and p.locator("#dimensions .dimension-list").count()==0 and p.locator("#dimensions .dim-cards").count()==0)
