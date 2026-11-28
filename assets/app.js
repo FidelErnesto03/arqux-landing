@@ -258,7 +258,7 @@
   if (artDataEl) {
     let artList = [];
     try { artList = (JSON.parse(artDataEl.textContent).artifacts) || []; } catch (e) { artList = []; }
-    const nodes = $$(".artifact-node[data-artifact]");
+    const nodes = $$("[data-artifact]");
     if (artList.length && nodes.length) {
       const put = (sel, v) => { const el = $(sel); if (el && v != null) el.textContent = v; };
       const selectArtifact = (i) => {
