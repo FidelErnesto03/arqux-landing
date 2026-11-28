@@ -268,28 +268,6 @@
       const trail = [root];
       let current = root;
 
-      const crumbs = () => {
-        const nav = document.createElement("nav");
-        nav.className = "lvl-crumbs";
-        nav.setAttribute("aria-label", "Path");
-        trail.forEach((id, i) => {
-          if (i) {
-            const sep = document.createElement("span");
-            sep.className = "lvl-sep";
-            sep.textContent = "›";
-            sep.setAttribute("aria-hidden", "true");
-            nav.appendChild(sep);
-          }
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = "lvl-crumb";
-          b.textContent = nodes[id].name;
-          b.setAttribute("aria-current", id === current ? "location" : "false");
-          b.addEventListener("click", () => { trail.length = i + 1; current = id; render(); });
-          nav.appendChild(b);
-        });
-        return nav;
-      };
 
       const render = () => {
         const n = nodes[current];
@@ -357,7 +335,6 @@
         });
 
         $panel.textContent = "";
-        $panel.appendChild(crumbs());
         const eye = document.createElement("p");
         eye.className = "lvl-side-cap";
         eye.textContent = n.level;
@@ -393,19 +370,37 @@
         const cap = document.createElement("p");
         cap.className = "lvl-side-cap";
         cap.textContent = document.documentElement.lang === "es" ? "Dónde estás" : "Where you are";
-        const ladder = document.createElement("ol");
-        ladder.className = "lvl-ladder";
         const order = Object.keys(nodes).filter((k) => nodes[k].kind !== "leaf" || k === "evidence");
-        order.forEach((id, i) => {
+        const ladder = document.createElement("ol");
+        ladder.className = "lvl-tree";
+        order.forEach((id) => {
+          let depth = 0;
+          let walk = nodes[id].parent;
+          while (walk) { depth += 1; walk = nodes[walk] && nodes[walk].parent; }
           const li = document.createElement("li");
-          li.className = "lvl-step" + (id === current ? " is-here" : trail.includes(id) ? " is-walked" : "");
+          const here = id === current;
+          const walked = trail.includes(id);
+          li.className = "lvl-step" + (here ? " is-here" : walked ? " is-walked" : "");
+          li.style.setProperty("--d", depth);
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "lvl-step-btn";
+          b.setAttribute("aria-current", here ? "location" : "false");
           const dot = document.createElement("span");
           dot.className = "lvl-dot";
           const txt = document.createElement("span");
           txt.className = "lvl-step-name";
           txt.textContent = nodes[id].name;
-          li.appendChild(dot);
-          li.appendChild(txt);
+          b.appendChild(dot);
+          b.appendChild(txt);
+          b.addEventListener("click", () => {
+            const cut = trail.indexOf(id);
+            trail.length = cut >= 0 ? cut + 1 : trail.length;
+            if (cut < 0) trail.push(id);
+            current = id;
+            render();
+          });
+          li.appendChild(b);
           ladder.appendChild(li);
         });
         side.appendChild(cap);
