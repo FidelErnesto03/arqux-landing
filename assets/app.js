@@ -253,29 +253,126 @@
     scrollToSection(el);
   });
 
-  /* ---------- T-018: artifact explorer (conceptual, never reads the workspace) ---------- */
-  const artDataEl = $("#artifacts-data");
-  if (artDataEl) {
-    let artList = [];
-    try { artList = (JSON.parse(artDataEl.textContent).artifacts) || []; } catch (e) { artList = []; }
-    const nodes = $$("[data-artifact]");
-    if (artList.length && nodes.length) {
-      const put = (sel, v) => { const el = $(sel); if (el && v != null) el.textContent = v; };
-      const selectArtifact = (i) => {
-        const a = artList[i];
-        if (!a) return;
-        nodes.forEach((n) => n.setAttribute("aria-pressed", String(Number(n.dataset.artifact) === i)));
-        put("#art-kind", a.kind);
-        put("#art-title", a.title);
-        put("#art-path", a.path);
-        put("#art-desc", a.desc);
-        put("#art-scope", a.scope);
-        put("#art-verified", a.verified);
-        const src = $("#art-src");
-        if (src && a.src) { src.href = a.src; src.textContent = (a.srcLabel || "Source") + " ↗"; }
+  /* ---------- artifact explorer: level drill-down (BLP-011, conceptual, never reads the workspace) ---------- */
+  const levelDataEl = $("#artifacts-data");
+  if (levelDataEl) {
+    let nodes = {};
+    let root = "workspace";
+    try {
+      const parsed = JSON.parse(levelDataEl.textContent);
+      nodes = parsed.nodes || {};
+      root = parsed.root || root;
+    } catch (e) { nodes = {}; }
+    const $list = $("#lvl-list"), $panel = $("#lvl-panel"), $crumbs = $("#lvl-crumbs");
+    if (Object.keys(nodes).length && $list && $panel && $crumbs) {
+      const labelClose = levelDataEl.dataset.close || "Close";
+      const labelPath = levelDataEl.dataset.fullPath || "Full path";
+      const trail = [root];
+      let current = root;
+
+      const crumbs = () => {
+        $crumbs.textContent = "";
+        trail.forEach((id, i) => {
+          if (i) {
+            const sep = document.createElement("span");
+            sep.className = "lvl-sep";
+            sep.textContent = "›";
+            sep.setAttribute("aria-hidden", "true");
+            $crumbs.appendChild(sep);
+          }
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "lvl-crumb";
+          b.textContent = nodes[id].name;
+          b.setAttribute("aria-current", String(id === current));
+          b.addEventListener("click", () => { trail.length = i + 1; current = id; render(); });
+          $crumbs.appendChild(b);
+        });
       };
-      nodes.forEach((n) => n.addEventListener("click", () => selectArtifact(Number(n.dataset.artifact))));
-      selectArtifact(0);
+
+      const render = () => {
+        const n = nodes[current];
+        crumbs();
+
+        $list.textContent = "";
+        const kids = (n.kids || []).map((k) => nodes[k]).filter(Boolean);
+        if (!kids.length) {
+          const p = document.createElement("p");
+          p.className = "lvl-leaf";
+          p.textContent = labelClose;
+          $list.appendChild(p);
+        }
+        kids.forEach((k) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "lvl-node";
+          b.dataset.kind = k.kind || "folder";
+          b.setAttribute("aria-current", String(k.id === current));
+          const ic = document.createElement("span");
+          ic.className = "lvl-ic";
+          ic.setAttribute("aria-hidden", "true");
+          ic.innerHTML = k.kind === "leaf"
+            ? '<svg viewBox="0 0 24 24"><path d="M14 3v5h5"/><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/></svg>'
+            : '<svg viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.5h9A1.5 1.5 0 0 1 21 10v7.5A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>';
+          const body = document.createElement("span");
+          const name = document.createElement("b");
+          name.textContent = k.name;
+          const tag = document.createElement("small");
+          tag.textContent = k.level;
+          body.appendChild(name);
+          body.appendChild(tag);
+          const go = document.createElement("span");
+          go.className = "lvl-go";
+          go.setAttribute("aria-hidden", "true");
+          go.textContent = "›";
+          b.appendChild(ic);
+          b.appendChild(body);
+          b.appendChild(go);
+          b.addEventListener("click", () => {
+            if (!trail.includes(k.id)) trail.push(k.id);
+            current = k.id;
+            render();
+          });
+          $list.appendChild(b);
+        });
+
+        $panel.textContent = "";
+        const eye = document.createElement("p");
+        eye.className = "lvl-eye";
+        eye.textContent = n.level;
+        const h = document.createElement("h4");
+        h.className = "lvl-title";
+        h.textContent = n.name;
+        const path = document.createElement("p");
+        path.className = "lvl-path";
+        path.textContent = n.path;
+        const desc = document.createElement("p");
+        desc.className = "lvl-desc";
+        desc.textContent = n.desc;
+        const meta = document.createElement("div");
+        meta.className = "lvl-meta";
+        [["Scope", n.scope], ["Contains", (n.kids || []).length ? String((n.kids || []).length) : "—"]].forEach(([k, v]) => {
+          const d = document.createElement("div");
+          const s = document.createElement("small");
+          s.textContent = k;
+          const sp = document.createElement("span");
+          sp.textContent = v;
+          d.appendChild(s);
+          d.appendChild(sp);
+          meta.appendChild(d);
+        });
+        const full = document.createElement("p");
+        full.className = "lvl-full";
+        full.textContent = labelPath + " · " + trail.map((t) => nodes[t].name).join(" / ");
+        $panel.appendChild(eye);
+        $panel.appendChild(h);
+        $panel.appendChild(path);
+        $panel.appendChild(desc);
+        $panel.appendChild(meta);
+        $panel.appendChild(full);
+      };
+
+      render();
     }
   }
 
