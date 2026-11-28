@@ -391,16 +391,18 @@
           d.appendChild(sp);
           meta.appendChild(d);
         });
-        $panel.appendChild(eye);
-        $panel.appendChild(h);
-        $panel.appendChild(path);
-        $panel.appendChild(desc);
-        $panel.appendChild(meta);
+        const grid = document.createElement("div");
+        grid.className = "lvl-cols";
+        const left = document.createElement("div");
+        left.className = "lvl-main";
+        [eye, h, path, desc, meta].forEach((el) => left.appendChild(el));
+        grid.appendChild(left);
         if (parsedTerms) {
-          const det = document.createElement("details");
-          det.className = "lvl-terms";
-          const sum = document.createElement("summary");
-          sum.textContent = document.documentElement.lang === "es" ? "Términos clave" : "Key terms";
+          const side = document.createElement("aside");
+          side.className = "lvl-side";
+          const cap = document.createElement("p");
+          cap.className = "lvl-side-cap";
+          cap.textContent = document.documentElement.lang === "es" ? "Términos clave" : "Key terms";
           const body = document.createElement("div");
           body.className = "lvl-terms-body";
           Object.keys(parsedTerms).forEach((k) => {
@@ -413,10 +415,11 @@
             row.appendChild(sp);
             body.appendChild(row);
           });
-          det.appendChild(sum);
-          det.appendChild(body);
-          $panel.appendChild(det);
+          side.appendChild(cap);
+          side.appendChild(body);
+          grid.appendChild(side);
         }
+        $panel.appendChild(grid);
       };
 
       render();
