@@ -258,48 +258,59 @@
   if (levelDataEl) {
     let nodes = {};
     let root = "workspace";
+    let parsedClose = "";
     try {
       const parsed = JSON.parse(levelDataEl.textContent);
       nodes = parsed.nodes || {};
       root = parsed.root || root;
+      parsedClose = parsed.close || "End of the chain.";
     } catch (e) { nodes = {}; }
-    const $list = $("#lvl-list"), $panel = $("#lvl-panel"), $crumbs = $("#lvl-crumbs");
-    if (Object.keys(nodes).length && $list && $panel && $crumbs) {
-      const labelClose = levelDataEl.dataset.close || "Close";
-      const labelPath = levelDataEl.dataset.fullPath || "Full path";
+    const $list = $("#lvl-list"), $panel = $("#lvl-panel");
+    if (Object.keys(nodes).length && $list && $panel) {
       const trail = [root];
       let current = root;
 
       const crumbs = () => {
-        $crumbs.textContent = "";
+        const nav = document.createElement("nav");
+        nav.className = "lvl-crumbs";
+        nav.setAttribute("aria-label", "Path");
         trail.forEach((id, i) => {
           if (i) {
             const sep = document.createElement("span");
             sep.className = "lvl-sep";
             sep.textContent = "›";
             sep.setAttribute("aria-hidden", "true");
-            $crumbs.appendChild(sep);
+            nav.appendChild(sep);
           }
           const b = document.createElement("button");
           b.type = "button";
           b.className = "lvl-crumb";
           b.textContent = nodes[id].name;
-          b.setAttribute("aria-current", String(id === current));
+          b.setAttribute("aria-current", id === current ? "location" : "false");
           b.addEventListener("click", () => { trail.length = i + 1; current = id; render(); });
-          $crumbs.appendChild(b);
+          nav.appendChild(b);
         });
+        return nav;
       };
 
       const render = () => {
         const n = nodes[current];
-        crumbs();
 
         $list.textContent = "";
         const kids = (n.kids || []).map((k) => nodes[k]).filter(Boolean);
+        const here = document.createElement("div");
+        here.className = "lvl-here";
+        const hereLabel = document.createElement("small");
+        hereLabel.textContent = "You are here";
+        const hereName = document.createElement("b");
+        hereName.textContent = n.name;
+        here.appendChild(hereLabel);
+        here.appendChild(hereName);
+        $list.appendChild(here);
         if (!kids.length) {
           const p = document.createElement("p");
           p.className = "lvl-leaf";
-          p.textContent = labelClose;
+          p.textContent = parsedClose;
           $list.appendChild(p);
         }
         kids.forEach((k) => {
@@ -337,6 +348,7 @@
         });
 
         $panel.textContent = "";
+        $panel.appendChild(crumbs());
         const eye = document.createElement("p");
         eye.className = "lvl-eye";
         eye.textContent = n.level;
@@ -361,15 +373,11 @@
           d.appendChild(sp);
           meta.appendChild(d);
         });
-        const full = document.createElement("p");
-        full.className = "lvl-full";
-        full.textContent = labelPath + " · " + trail.map((t) => nodes[t].name).join(" / ");
         $panel.appendChild(eye);
         $panel.appendChild(h);
         $panel.appendChild(path);
         $panel.appendChild(desc);
         $panel.appendChild(meta);
-        $panel.appendChild(full);
       };
 
       render();
