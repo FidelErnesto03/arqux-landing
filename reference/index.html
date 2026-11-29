@@ -74,17 +74,7 @@
       <li><a href="/start/#channels">Install 1.0.0</a></li>
       <li><a href="/start/#first-task">Your first task</a></li>
       <li><a href="/start/#connect">Connect your agent</a></li>
-    </ul>
-  </div>
-  <div class="nav-entry">
-    <a class="nav-top" href="/trust/">Trust</a>
-    <button class="nav-sub-toggle" type="button" aria-expanded="false" aria-controls="nav-sub-trust" aria-label="Trust sections"><svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <ul class="nav-sub" id="nav-sub-trust">
-      <li><a href="/trust/#intro">Decide with evidence</a></li>
-      <li><a href="/trust/#trust">Who controls what</a></li>
-      <li><a href="/trust/#evidence">Available evidence</a></li>
-      <li><a href="/trust/#limits">Adoption limits</a></li>
-      <li><a href="/trust/#continue">Make a decision</a></li>
+      <li><a href="/start/#handoff">Continue with another agent</a></li>
     </ul>
   </div>
 </nav>
@@ -125,7 +115,16 @@
         </div>
       </div>
       <div class="wrap"><div class="hero-ctas"><a class="button button-dark" href="#dimensions">Explore the six responsibilities</a></div></div>
-    </section>
+    
+<div class="section-body" id="work-contract">
+  <p class="section-copy"><b>Define → Implement → Verify.</b> Commitments stay with the project; results are reviewed against those commitments.</p>
+  <details class="ev-detail"><summary>From project to proof: how work is organized</summary><div class="ev-detail-body">
+    <p class="section-copy">A workspace brings governed projects together. Each project organizes work into cycles. Blueprints establish commitments, responsibilities and criteria; governed tasks have objectives, procedures and acceptance criteria. Evidence supports review of the results. A blueprint checklist entry is not automatically a separate governed task.</p>
+    <p><b>Workspace → Project → Cycle → Blueprint / Task → Evidence</b></p>
+    <p class="note">Conceptual relationship: not every task necessarily belongs to a blueprint, and closing does not guarantee that every criterion was met. <a href="https://github.com/FidelErnesto03/arqux/blob/a0847d09347356efd9c8cf3dbebed80dfda60d02/HANDLERS.md">Inspect current contracts and operations ↗</a>.</p>
+  </div></details>
+</div>
+</section>
 <section class="section hex-section" id="dimensions">
       <div class="wrap">
         <div class="hex-layout">
@@ -170,7 +169,17 @@
         </div>
         <details class="ev-detail dim-scope-detail"><summary>What this map represents</summary><div class="ev-detail-body"><p class="section-copy">These six dimensions describe the responsibilities of a delegated task. They are not the whole internal architecture —identity, context, processes, session, evidence, and learning— and do not by themselves guarantee security. Effective controls depend on the code and environment.</p></div></details>
       </div>
-    </section>
+    
+<div class="section-body" id="responsibilities">
+  <h3>The system enforces. The agent interprets. You decide.</h3>
+  <p class="section-copy">Code validates the operations and permissions it implements. Agents interpret the instructions they receive. You set acceptance criteria and retain responsibility for reviewing the result.</p>
+  <details class="ev-detail"><summary>How to verify it and what it does not guarantee</summary><div class="ev-detail-body">
+    <p>ArqUX records contracts, changes and evidence. The journal orders changes and detects version conflicts. SHA-256 seals can detect modifications against a trusted reference; they do not authenticate authors by themselves. Document signing is a specific operation, not a guarantee of authorship for every action. Instruction files do not ensure model compliance.</p>
+    <p><a href="https://github.com/FidelErnesto03/arqux/blob/a0847d09347356efd9c8cf3dbebed80dfda60d02/ARCHITECTURE.md">Architecture ↗</a> · <a href="https://github.com/FidelErnesto03/arqux/blob/a0847d09347356efd9c8cf3dbebed80dfda60d02/HANDLERS.md">Operations ↗</a> · <a href="https://github.com/FidelErnesto03/arqux/blob/a0847d09347356efd9c8cf3dbebed80dfda60d02/SECURITY.md">Security ↗</a> · <a href="https://github.com/FidelErnesto03/arqux/blob/a0847d09347356efd9c8cf3dbebed80dfda60d02/EVIDENCE.md">Evidence ↗</a></p>
+    <p class="note">Inspected source: a0847d09347356efd9c8cf3dbebed80dfda60d02. The portal's executed test remains pinned to 390333913e0f071a89241187f36cc90289e7e043; <a href="/start/#first-task">reproduce it here</a>. Source inspection is not a new execution test.</p>
+  </div></details>
+</div>
+</section>
 <section class="section section-light" id="artifacts">
       <div class="wrap">
         <div class="section-head head-split"><div class="head-lead"><p class="eyebrow">What remains</p><h2>Project knowledge has a place to stay.</h2></div><div class="head-aside"><p class="section-copy">ArqUX keeps rules, roles, context, and findings in project and workspace references. You can locate and review them without relying on a conversation.</p></div></div>
@@ -185,7 +194,16 @@
         </div>
         <div class="hero-ctas"><a class="button button-dark" href="#format">See how this context is represented</a></div>
       </div>
-    </section>
+    
+<div class="section-body" id="operational-view">
+  <h3>One source for understanding the work</h3>
+  <p class="section-copy">Beyond retaining context, ArqUX adds MCP indicator queries to explore the state of the workspace, project, cycle, blueprint and task. The goal is for agents and people to consult the same governance information without duplicating its computation.</p>
+  <details class="ev-detail"><summary>Explore capabilities added to the core</summary><div class="ev-detail-body">
+    <dl><dt><b>Workspace and project</b></dt><dd>Inventory, state and signals that warrant investigation.</dd><dt><b>Cycle</b></dt><dd>Documented conditions, manifest and seal.</dd><dt><b>Blueprint and task</b></dt><dd>Commitments, checklist, procedure, criteria and evidence where available.</dd></dl>
+    <p class="note">121 handlers in 19 domains declared in <a href="https://github.com/FidelErnesto03/arqux/blob/a0847d09347356efd9c8cf3dbebed80dfda60d02/HANDLERS.md">HANDLERS.md ↗</a>. The <a href="https://github.com/FidelErnesto03/arqux/blob/a0847d09347356efd9c8cf3dbebed80dfda60d02/src/arqux/handlers/indicators.py">indicators.* family ↗</a> was inspected in source, not execution-certified here. Coverage and semantics still require validation. Workspace UI is a local read interface in development; it is not a hosted web service or an approved feature of the version tested in Get started.</p>
+  </div></details>
+</div>
+</section>
 <section class="section codec-section" id="format">
       <div class="wrap">
         <div class="section-head"><p class="eyebrow">One source, two readings</p><h2>The same information can be precise and readable.</h2><p class="section-copy">CORTEX preserves structure. HCORTEX provides a human-readable view. They are not two separate memories.</p></div>
@@ -212,8 +230,8 @@ OBJ:gate{goal:<span class="code-amber">"Write documentation"</span>,status:plann
 <span class="code-muted">&lt;!-- /table:1 --&gt;</span></pre></article>
         </div>
         <p class="note codec-annot">Same goal, same status: “Learn HCORTEX” and “current” in both representations.</p>
-<p class="codec-certificate"><a href="https://github.com/FidelErnesto03/codec-cortex/blob/f64a8af95d5ae0868d822b645015e347e79b278a/bench/results/certificate.json" target="_blank" rel="noreferrer">Open codec certificate · codec_cortex 1.0.2-rc.1 →</a> · <a href="/trust/#evidence">What the certificate proves →</a></p>
-        <details class="ev-detail"><summary>What was verified in the codec</summary><div class="ev-detail-body"><p class="section-copy">The certificate figures refer to encoding and parity tests on codec artifacts within its declared corpus. They do not prove model comprehension or certify ArqUX security. Inside the format, an atom repeated three or more times is recorded as an alias; "token" here is a codec unit, not a model token — that equivalence is not proven by the certificate. The byte and parity figures belong to the <code>codec_cortex 1.0.2-rc.1</code> certificate and cover the encoding of its own artifacts. <a href="/trust/#evidence">See the evidence →</a></p></div></details>
+<p class="codec-certificate"><a href="https://github.com/FidelErnesto03/codec-cortex/blob/f64a8af95d5ae0868d822b645015e347e79b278a/bench/results/certificate.json" target="_blank" rel="noreferrer">Open codec certificate · codec_cortex 1.0.2-rc.1 →</a> · <a href="#codec-proof">What the certificate proves →</a></p>
+        <details class="ev-detail"><summary id="codec-proof">What was verified in the codec</summary><div class="ev-detail-body"><p class="section-copy">The certificate figures refer to encoding and parity tests on codec artifacts within its declared corpus. They do not prove model comprehension or certify ArqUX security. Inside the format, an atom repeated three or more times is recorded as an alias; "token" here is a codec unit, not a model token — that equivalence is not proven by the certificate. The byte and parity figures belong to the <code>codec_cortex 1.0.2-rc.1</code> certificate and cover the encoding of its own artifacts. <a href="https://github.com/FidelErnesto03/codec-cortex/blob/f64a8af95d5ae0868d822b645015e347e79b278a/bench/results/certificate.json" target="_blank" rel="noreferrer">See the evidence →</a></p></div></details>
         <div class="hero-ctas"><a class="button button-dark" href="#compatibility">How agents receive this context</a></div>
       </div>
     </section>
@@ -275,7 +293,7 @@ arqux serve</code></pre>
               <a class="button button-dark compat-path-cta" href="/start/#first-task">Verify the first task →</a>
             </div>
           </div>
-          <p class="compat-alt"><a href="/trust/#evidence">Review evidence and limits →</a></p>
+          <p class="compat-alt"><a href="/start/#adoption-limits">Review evidence and limits →</a></p>
         </div>
       </div>
     </section>

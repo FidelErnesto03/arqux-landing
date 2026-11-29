@@ -74,17 +74,7 @@
       <li><a href="/es/empezar/#channels">Instalar 1.0.0</a></li>
       <li><a href="/es/empezar/#first-task">Tu primera tarea</a></li>
       <li><a href="/es/empezar/#connect">Conectar tu agente</a></li>
-    </ul>
-  </div>
-  <div class="nav-entry">
-    <a class="nav-top" href="/es/confianza/">Confianza</a>
-    <button class="nav-sub-toggle" type="button" aria-expanded="false" aria-controls="nav-sub-trust" aria-label="Secciones de Confianza"><svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <ul class="nav-sub" id="nav-sub-trust">
-      <li><a href="/es/confianza/#intro">Decidir con evidencia</a></li>
-      <li><a href="/es/confianza/#trust">Quién controla qué</a></li>
-      <li><a href="/es/confianza/#evidence">Pruebas disponibles</a></li>
-      <li><a href="/es/confianza/#limits">Límites de adopción</a></li>
-      <li><a href="/es/confianza/#continue">Tomar una decisión</a></li>
+      <li><a href="/es/empezar/#handoff">Continuar con otro agente</a></li>
     </ul>
   </div>
 </nav>
@@ -125,7 +115,16 @@
         </div>
       </div>
       <div class="wrap"><div class="hero-ctas"><a class="button button-dark" href="#dimensions">Explorar las seis responsabilidades</a></div></div>
-    </section>
+    
+<div class="section-body" id="work-contract">
+  <p class="section-copy"><b>Definir → Implementar → Verificar.</b> El compromiso se conserva en el proyecto; el resultado se revisa contra ese compromiso.</p>
+  <details class="ev-detail"><summary>Del proyecto a la prueba: cómo se organiza el trabajo</summary><div class="ev-detail-body">
+    <p class="section-copy">Un workspace reúne proyectos gobernados. Cada proyecto organiza su trabajo en ciclos. Los blueprints establecen compromisos, responsabilidades y criterios; las tareas gobernadas tienen objetivos, procedimientos y criterios de aceptación. La evidencia permite revisar los resultados. Una entrada del checklist de un blueprint no es automáticamente una tarea gobernada independiente.</p>
+    <p><b>Workspace → Proyecto → Ciclo → Blueprint / Tarea → Evidencia</b></p>
+    <p class="note">Relación conceptual: no implica que toda tarea pertenezca a un blueprint ni que el cierre garantice el cumplimiento de cada criterio. <a href="https://github.com/FidelErnesto03/arqux/blob/a0847d09347356efd9c8cf3dbebed80dfda60d02/HANDLERS.md">Consultar contratos y operaciones actuales ↗</a>.</p>
+  </div></details>
+</div>
+</section>
 <section class="section hex-section" id="dimensions">
       <div class="wrap">
         <div class="hex-layout">
@@ -170,7 +169,17 @@
         </div>
         <details class="ev-detail dim-scope-detail"><summary>Qué representa este mapa</summary><div class="ev-detail-body"><p class="section-copy">Estas seis dimensiones describen las responsabilidades de una tarea delegada. No equivalen a toda la arquitectura interna —identidad, contexto, procesos, sesión, evidencia y aprendizaje— ni garantizan por sí solas la seguridad. Los controles efectivos dependen del código y del entorno.</p></div></details>
       </div>
-    </section>
+    
+<div class="section-body" id="responsibilities">
+  <h3>El sistema controla. El agente interpreta. Tú decides.</h3>
+  <p class="section-copy">El código valida las operaciones y permisos que implementa. El agente interpreta las instrucciones que recibe. Tú estableces los criterios de aceptación y conservas la responsabilidad de revisar el resultado.</p>
+  <details class="ev-detail"><summary>Cómo comprobarlo y qué no garantiza</summary><div class="ev-detail-body">
+    <p>ArqUX registra contratos, cambios y evidencias. El journal ordena cambios y detecta conflictos de versión. Los sellos SHA-256 permiten detectar modificaciones frente a una referencia confiable; no autentican por sí solos al autor. La firma de documentos es una operación específica, no una garantía de autoría de toda acción. Las instrucciones por archivo no aseguran obediencia del modelo.</p>
+    <p><a href="https://github.com/FidelErnesto03/arqux/blob/a0847d09347356efd9c8cf3dbebed80dfda60d02/ARCHITECTURE.md">Arquitectura ↗</a> · <a href="https://github.com/FidelErnesto03/arqux/blob/a0847d09347356efd9c8cf3dbebed80dfda60d02/HANDLERS.md">Operaciones ↗</a> · <a href="https://github.com/FidelErnesto03/arqux/blob/a0847d09347356efd9c8cf3dbebed80dfda60d02/SECURITY.md">Seguridad ↗</a> · <a href="https://github.com/FidelErnesto03/arqux/blob/a0847d09347356efd9c8cf3dbebed80dfda60d02/EVIDENCE.md">Evidencia ↗</a></p>
+    <p class="note">Fuente inspeccionada: a0847d09347356efd9c8cf3dbebed80dfda60d02. La prueba ejecutada del portal sigue fijada en 390333913e0f071a89241187f36cc90289e7e043; <a href="/es/empezar/#first-task">reprodúcela aquí</a>. La revisión de código no equivale a una nueva prueba de ejecución.</p>
+  </div></details>
+</div>
+</section>
 <section class="section section-light" id="artifacts">
       <div class="wrap">
         <div class="section-head head-split"><div class="head-lead"><p class="eyebrow">Qué permanece</p><h2>El conocimiento del proyecto tiene dónde quedarse.</h2></div><div class="head-aside"><p class="section-copy">ArqUX conserva reglas, roles, contexto y hallazgos en referencias del proyecto y del espacio de trabajo. Puedes localizarlas y revisarlas sin depender de una conversación.</p></div></div>
@@ -185,7 +194,16 @@
         </div>
         <div class="hero-ctas"><a class="button button-dark" href="#format">Ver cómo se representa este contexto</a></div>
       </div>
-    </section>
+    
+<div class="section-body" id="operational-view">
+  <h3>Una misma fuente para comprender el trabajo</h3>
+  <p class="section-copy">Además de conservar el contexto, ArqUX incorpora consultas MCP de indicadores para explorar el estado del workspace, proyecto, ciclo, blueprint y tarea. El objetivo es que agentes y humanos consulten la misma información de gobierno, sin duplicar su cálculo.</p>
+  <details class="ev-detail"><summary>Ver capacidades incorporadas al núcleo</summary><div class="ev-detail-body">
+    <dl><dt><b>Workspace y proyecto</b></dt><dd>Inventario, estado y señales que requieren investigación.</dd><dt><b>Ciclo</b></dt><dd>Condiciones documentadas, manifest y sello.</dd><dt><b>Blueprint y tarea</b></dt><dd>Compromisos, checklist, procedimiento, criterios y evidencia según disponibilidad.</dd></dl>
+    <p class="note">121 handlers en 19 dominios declarados en <a href="https://github.com/FidelErnesto03/arqux/blob/a0847d09347356efd9c8cf3dbebed80dfda60d02/HANDLERS.md">HANDLERS.md ↗</a>. Familia <a href="https://github.com/FidelErnesto03/arqux/blob/a0847d09347356efd9c8cf3dbebed80dfda60d02/src/arqux/handlers/indicators.py">indicators.* ↗</a> inspeccionada en código, no certificada aquí en ejecución. Hay aspectos de cobertura y semántica pendientes de validar. Workspace UI es una interfaz local de lectura en desarrollo; no es un servicio web alojado ni una funcionalidad aprobada de la versión probada en Primeros pasos.</p>
+  </div></details>
+</div>
+</section>
 <section class="section codec-section" id="format">
       <div class="wrap">
         <div class="section-head"><p class="eyebrow">Una fuente, dos lecturas</p><h2>La misma información puede ser precisa y legible.</h2><p class="section-copy">CORTEX conserva la estructura. HCORTEX ofrece una lectura humana del contenido. No son dos memorias diferentes.</p></div>
@@ -212,8 +230,8 @@ OBJ:gate{goal:<span class="code-amber">"Write documentation"</span>,status:plann
 <span class="code-muted">&lt;!-- /table:1 --&gt;</span></pre></article>
         </div>
         <p class="note codec-annot">Mismo objetivo, mismo estado: «Learn HCORTEX» y «current» en ambas representaciones.</p>
-<p class="codec-certificate"><a href="https://github.com/FidelErnesto03/codec-cortex/blob/f64a8af95d5ae0868d822b645015e347e79b278a/bench/results/certificate.json" target="_blank" rel="noreferrer">Abrir certificado codec · codec_cortex 1.0.2-rc.1 →</a> · <a href="/es/confianza/#evidence">Qué demuestra el certificado →</a></p>
-        <details class="ev-detail"><summary>Qué se verificó en el codec</summary><div class="ev-detail-body"><p class="section-copy">Las cifras del certificado se refieren a pruebas de codificación y paridad sobre artefactos del codec dentro de su corpus declarado. No prueban comprensión de modelos ni certifican la seguridad de ArqUX. Dentro del formato, un átomo repetido tres veces o más se registra como alias; «token» aquí es una unidad del codec, no un token de modelo — esa equivalencia no está probada por el certificado. Las cifras de bytes y paridad pertenecen al certificado de <code>codec_cortex 1.0.2-rc.1</code> y cubren la codificación de sus propios artefactos. <a href="/es/confianza/#evidence">Ver la evidencia →</a></p></div></details>
+<p class="codec-certificate"><a href="https://github.com/FidelErnesto03/codec-cortex/blob/f64a8af95d5ae0868d822b645015e347e79b278a/bench/results/certificate.json" target="_blank" rel="noreferrer">Abrir certificado codec · codec_cortex 1.0.2-rc.1 →</a> · <a href="#codec-proof">Qué demuestra el certificado →</a></p>
+        <details class="ev-detail"><summary id="codec-proof">Qué se verificó en el codec</summary><div class="ev-detail-body"><p class="section-copy">Las cifras del certificado se refieren a pruebas de codificación y paridad sobre artefactos del codec dentro de su corpus declarado. No prueban comprensión de modelos ni certifican la seguridad de ArqUX. Dentro del formato, un átomo repetido tres veces o más se registra como alias; «token» aquí es una unidad del codec, no un token de modelo — esa equivalencia no está probada por el certificado. Las cifras de bytes y paridad pertenecen al certificado de <code>codec_cortex 1.0.2-rc.1</code> y cubren la codificación de sus propios artefactos. <a href="https://github.com/FidelErnesto03/codec-cortex/blob/f64a8af95d5ae0868d822b645015e347e79b278a/bench/results/certificate.json" target="_blank" rel="noreferrer">Ver la evidencia →</a></p></div></details>
         <div class="hero-ctas"><a class="button button-dark" href="#compatibility">Cómo reciben este contexto los agentes</a></div>
       </div>
     </section>
@@ -275,7 +293,7 @@ arqux serve</code></pre>
               <a class="button button-dark compat-path-cta" href="/es/empezar/#first-task">Comprobar la primera tarea →</a>
             </div>
           </div>
-          <p class="compat-alt"><a href="/es/confianza/#evidence">Ver evidencia y límites →</a></p>
+          <p class="compat-alt"><a href="/es/empezar/#adoption-limits">Ver evidencia y límites →</a></p>
         </div>
       </div>
     </section>

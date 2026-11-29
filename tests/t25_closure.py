@@ -11,8 +11,8 @@ with sync_playwright() as pw:
     except Exception: b=pw.chromium.launch()
 
     cases=(
-      ("EN","/",["/reference/","/start/","/trust/"],["Understand the model","Try ArqUX","Review the evidence"]),
-      ("ES","/es/",["/es/referencia/","/es/empezar/","/es/confianza/"],["Comprender el modelo","Probar ArqUX","Examinar la evidencia"]),
+      ("EN","/",["/reference/","/start/","/reference/#responsibilities"],["Understand the model","Try ArqUX","Review the evidence"]),
+      ("ES","/es/",["/es/referencia/","/es/empezar/","/es/referencia/#responsibilities"],["Comprender el modelo","Probar ArqUX","Examinar la evidencia"]),
     )
     for lang,url,hrefs,labels in cases:
         p=b.new_page(viewport={"width":1440,"height":900})

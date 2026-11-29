@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Canonical navigation spec for the ArqUX portal (audit contract §2.3).
 
-Single source of truth for the global menu: 4 top-level pages, each with a
+Single source of truth for the global menu: 3 top-level pages, each with a
 submenu listing every real <section id> of that page, in DOM order.
 
 Usage:
-    python3 tools/nav_build.py          # rewrite the <nav> block in all 8 pages
+    python3 tools/nav_build.py          # rewrite the <nav> block in all 6 pages
     python3 tools/nav_build.py --check  # verify pages match the spec (no writes)
 
 The test suite (tests/t26_navmap.py) imports PAGES/SECTIONS from this module
@@ -31,10 +31,6 @@ PAGES = {
     "start": {
         "es": ("/es/empezar/", "Primeros pasos"),
         "en": ("/start/", "Get started"),
-    },
-    "trust": {
-        "es": ("/es/confianza/", "Confianza"),
-        "en": ("/trust/", "Trust"),
     },
 }
 
@@ -62,13 +58,7 @@ SECTIONS = {
         ("channels", "Instalar 1.0.0", "Install 1.0.0"),
         ("first-task", "Tu primera tarea", "Your first task"),
         ("connect", "Conectar tu agente", "Connect your agent"),
-    ],
-    "trust": [
-        ("intro", "Decidir con evidencia", "Decide with evidence"),
-        ("trust", "Quién controla qué", "Who controls what"),
-        ("evidence", "Pruebas disponibles", "Available evidence"),
-        ("limits", "Límites de adopción", "Adoption limits"),
-        ("continue", "Tomar una decisión", "Make a decision"),
+        ("handoff", "Continuar con otro agente", "Continue with another agent"),
     ],
 }
 
@@ -80,8 +70,6 @@ FILES = {
     "es/referencia/index.html": ("reference", "es"),
     "start/index.html": ("start", "en"),
     "es/empezar/index.html": ("start", "es"),
-    "trust/index.html": ("trust", "en"),
-    "es/confianza/index.html": ("trust", "es"),
 }
 
 NAV_RE = re.compile(
@@ -146,6 +134,16 @@ def apply_file(rel: str, write: bool = True) -> bool:
 def main() -> int:
     write = "--check" not in sys.argv
     ok = all(apply_file(rel, write=write) for rel in FILES)
+    path = ROOT / "404.html"
+    html = path.read_text(encoding="utf-8")
+    updated, n = NAV_RE.subn(lambda m: render_nav("home", "en", current=False), html, count=1)
+    if n != 1:
+        return 1
+    if updated != html:
+        if write:
+            path.write_text(updated, encoding="utf-8")
+        else:
+            ok = False
     return 0 if ok else 1
 
 

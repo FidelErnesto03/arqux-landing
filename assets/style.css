@@ -595,7 +595,7 @@ details.ev-detail>summary:focus-visible{outline:2px solid var(--teal-600);outlin
    sections to content, which left #workflow at 742 against siblings at 950+.
    The Architect chose a shared floor; it lives on the page-reference rule. */
 body.page-reference main > section[id]{display:block;padding-block:72px}
-body.page-reference .section-copy,body.page-reference .note,body.page-reference .lead{max-width:68ch}body.page-reference #artifacts>.wrap>.section-head{margin-bottom:18px}body.page-reference #artifacts body.page-reference #artifacts>.wrap>.hero-ctas{margin-top:10px}
+body.page-reference .section-copy,body.page-reference .note,body.page-reference .lead{max-width:68ch}body.page-reference #artifacts>.wrap>.section-head{margin-bottom:18px}body.page-reference #artifacts>.wrap>.hero-ctas{margin-top:10px}.section-body{width:min(calc(65% + 392px),calc(100% - 28px));margin:26px auto 0;padding-top:22px;border-top:1px solid var(--line-light)}.section-body>:is(h3,.section-copy,.note){max-width:68ch}.section-body>:is(.ev-detail,.hero-ctas){margin-top:16px}
 .compat-cta{margin-top:44px;padding-block:32px;border-top:1px solid var(--line-light);background:var(--paper-200)}
 .compat-paths{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
 .compat-path{display:flex;flex-direction:column;gap:8px;padding:18px 18px 20px;border:1px solid var(--line-light);border-radius:14px;background:var(--paper-100)}
@@ -603,7 +603,7 @@ body.page-reference .section-copy,body.page-reference .note,body.page-reference 
 .compat-path-desc{margin:0;font:500 13.5px/1.55 var(--sans);color:var(--slate-700)}
 .compat-path-note{margin:2px 0 0;font:500 12px/1.5 var(--mono);color:#56636d}
 .compat-path .compat-path-cta{margin-top:auto;align-self:flex-start}
-body.page-reference main > section[id]{min-height:calc(100svh - var(--header-height));display:flex;flex-direction:column;justify-content:center}body.page-reference #artifacts>.wrap{flex:1;display:flex;flex-direction:column}body.page-reference #artifacts .artifact-layout{flex:1;display:flex}body.page-reference #artifacts .lvl-nav{flex:1;display:flex;flex-direction:column}body.page-reference #artifacts .lvl-grid{flex:1;align-items:stretch}body.page-reference #artifacts .lvl-panel,body.page-reference #artifacts .lvl-side{display:flex;flex-direction:column}
+body.page-reference main > section[id]{min-height:calc(100svh - var(--header-height));display:flex;flex-direction:column;justify-content:center}body.page-reference #artifacts>.wrap{flex:1;display:flex;flex-direction:column}body.page-reference #artifacts .artifact-layout{flex:1;display:flex}
 body.page-reference #dimensions{min-height:calc(100svh - var(--header-height));display:flex;flex-direction:column}
 body.page-reference #dimensions>.wrap{flex:1;display:flex;flex-direction:column}
 body.page-reference #dimensions .hex-layout{flex:1;align-items:start}

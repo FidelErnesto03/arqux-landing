@@ -1,31 +1,33 @@
 # ArqUX
 
-> Open-source framework (v1.0.0) for governed human-AI work — agent identities, project context, scoped work and reviewable evidence in a local-first workspace. One governed source renders four implemented instruction-file conventions (AGENTS.md, CLAUDE.md, GEMINI.md, .opencode/instructions.md); nine further environments have project-reported adhesion tests pending individual records. MCP exposes governance operations to clients that support it. ArqUX Platform, the hosted multi-user product, is in development.
+> ArqUX is an open-source framework for governing projects with AI agents. Your agents change. Your projects evolve. Your judgment endures. Each project retains its context, decisions and evidence in a local-first workspace. Reviewed findings may inform future work according to policy and review.
 
-## Key facts
+## Version and evidence
 
-- Framework v1.0.0: 115 governance handlers (documented in HANDLERS.md at the pinned commit), release suite report in CHANGELOG, codec_cortex 1.0.2-rc.1 pinned, seal.cortex SHA-256 manifest, evidence export with privacy gate.
-- Instruction-file projection: `arqux sync-harnesses` renders AGENTS.md / CLAUDE.md / GEMINI.md / .opencode/instructions.md from one source; `arqux drift-check` reports manual edits. Four conventions are not four admitted agents.
-- Task execution: `task.run` runs governed [exec:action] steps under a bound session (rejected with SESSION_UNBOUND otherwise); never arbitrary shell.
-- Optional document signing: `arqux policy keygen` / `sign` / `verify` apply Ed25519 (RFC 8032) signatures to .cortex documents the user chooses to sign; key custody stays with the user. Hash manifests detect changes but do not authenticate authors.
-- Workspaces: deterministic journal CLI (push-delta / pull-policy, ERR_CONFLICT_VERSION on divergence). Hosted multi-user coordination is a Platform direction, not a 1.0.0 feature.
-- Memory format: Codec-CORTEX — certificate documents 141/141 idempotence, 101/101 HCORTEX render parity, 5/5 runtime parity on its declared corpus; codec figures do not measure model comprehension or certify ArqUX.
-- Agent bootstrap: `arqux wake --identity <role>` returns a governed payload under 1,500 tokens.
+- The documented installation and first CLI task were tested at source commit 390333913e0f071a89241187f36cc90289e7e043 (1.0.0). PyPI offered 0.9.0 at the documented check on 2026-11-20; verify the current package version before installation.
+- Current source inspected at a0847d09347356efd9c8cf3dbebed80dfda60d02 declares 1.0.0 and 121 MCP handlers across 19 domains. Source inspection is not a new execution test. Do not attribute the earlier CLI proof to the newer revision.
+- Identity contracts, workspace/project context, cycles, blueprints, governed tasks, evidence and reviewed lessons are distinct entities. Blueprint checklist items are not automatically governed tasks.
+- `sync-harnesses` projects four instruction conventions (AGENTS.md, CLAUDE.md, GEMINI.md, .opencode/instructions.md). Four conventions are not four supported agents. Individual reported integrations have different evidence levels. MCP stdio requires client configuration; instructions do not guarantee model compliance.
+- CORTEX/HCORTEX provide structured and human-readable representations. Codec certificate results apply to its declared corpus, not model comprehension or ArqUX security.
+- Hash seals support integrity checks against trusted references, not automatic attribution; signing is a separate explicit operation. Journal changes are explicit and version conflicts are detectable.
+- Five `indicators.*` queries exist in current source for workspace, project, cycle, blueprint and task. Their coverage and semantics still require validation. Workspace UI is a local read interface in development, not an approved feature of the earlier pinned demonstration and not a hosted multi-user service.
+- No hosted multi-tenant service is offered by this framework. Optional voice and communication extensions are not part of the core adoption promise.
 
-PyPI served 0.9.0 at the last documented check (2026-11-20); the repository declares 1.0.0 and the verified install path pins commit 390333913e0f071a89241187f36cc90289e7e043.
+## Public pages
 
-## Links
+- [Home EN](https://arqux.ai/) · [Inicio ES](https://arqux.ai/es/)
+- [Reference EN](https://arqux.ai/reference/) · [Referencia ES](https://arqux.ai/es/referencia/)
+- [Get started EN](https://arqux.ai/start/) · [Primeros pasos ES](https://arqux.ai/es/empezar/)
 
-- [Portal (EN)](https://arqux.ai/)
-- [Portal (ES)](https://arqux.ai/es/)
-- [ArqUX repository](https://github.com/FidelErnesto03/arqux)
-- [Pinned 1.0.0 source](https://github.com/FidelErnesto03/arqux/tree/390333913e0f071a89241187f36cc90289e7e043)
-- [Getting started](https://github.com/FidelErnesto03/arqux/tree/master/docs)
-- [Codec-CORTEX repository](https://github.com/FidelErnesto03/codec-cortex)
+## Technical sources
+
+- [Framework](https://github.com/FidelErnesto03/arqux)
+- [Tested installation revision](https://github.com/FidelErnesto03/arqux/tree/390333913e0f071a89241187f36cc90289e7e043)
+- [Inspected current handlers](https://github.com/FidelErnesto03/arqux/blob/a0847d09347356efd9c8cf3dbebed80dfda60d02/HANDLERS.md)
+- [Architecture](https://github.com/FidelErnesto03/arqux/blob/a0847d09347356efd9c8cf3dbebed80dfda60d02/ARCHITECTURE.md)
+- [Security](https://github.com/FidelErnesto03/arqux/blob/a0847d09347356efd9c8cf3dbebed80dfda60d02/SECURITY.md)
+- [Threat model](https://github.com/FidelErnesto03/arqux/blob/a0847d09347356efd9c8cf3dbebed80dfda60d02/THREAT_MODEL.md)
+- [Codec-CORTEX](https://github.com/FidelErnesto03/codec-cortex)
 - [Codec certificate](https://github.com/FidelErnesto03/codec-cortex/blob/f64a8af95d5ae0868d822b645015e347e79b278a/bench/results/certificate.json)
-- [VS Code extension source](https://github.com/FidelErnesto03/arqux/tree/master/extensions/cortex-viewer)
 - [PyPI](https://pypi.org/project/arqux/)
-- [Versions](https://arqux.ai/start/#channels)
-- [Security policy](https://github.com/FidelErnesto03/arqux/blob/master/SECURITY.md)
-- [Threat model](https://github.com/FidelErnesto03/arqux/blob/master/THREAT_MODEL.md)
 - [Sitemap](https://arqux.ai/sitemap.xml)

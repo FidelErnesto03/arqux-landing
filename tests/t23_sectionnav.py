@@ -79,7 +79,7 @@ with sync_playwright() as pw:
         p.close()
 
     # component parity: identical rendered geometry on every primary route (parallel pages)
-    routes=["/","/reference/","/start/","/trust/","/es/","/es/referencia/","/es/empezar/","/es/confianza/"]
+    routes=["/","/reference/","/start/","/es/","/es/referencia/","/es/empezar/"]
     sig_desk=None; sig_mob=None
     # four pages at a time keeps the layout stable without paying full networkidle
     # serially for sixteen loads

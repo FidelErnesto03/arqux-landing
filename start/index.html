@@ -74,17 +74,7 @@
       <li><a href="/start/#channels">Install 1.0.0</a></li>
       <li><a href="/start/#first-task">Your first task</a></li>
       <li><a href="/start/#connect">Connect your agent</a></li>
-    </ul>
-  </div>
-  <div class="nav-entry">
-    <a class="nav-top" href="/trust/">Trust</a>
-    <button class="nav-sub-toggle" type="button" aria-expanded="false" aria-controls="nav-sub-trust" aria-label="Trust sections"><svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <ul class="nav-sub" id="nav-sub-trust">
-      <li><a href="/trust/#intro">Decide with evidence</a></li>
-      <li><a href="/trust/#trust">Who controls what</a></li>
-      <li><a href="/trust/#evidence">Available evidence</a></li>
-      <li><a href="/trust/#limits">Adoption limits</a></li>
-      <li><a href="/trust/#continue">Make a decision</a></li>
+      <li><a href="/start/#handoff">Continue with another agent</a></li>
     </ul>
   </div>
 </nav>
@@ -131,7 +121,7 @@ arqux call task.complete task_id=T-001 evidence="first-task.txt sha256=$(sha256s
 cat first-task.txt</code></pre><div class="copy-row"><button type="button" class="copy-btn" hidden data-copy="mkdir arqux-first &amp;&amp; cd arqux-first&#10;export ARQUX_EXECUTION_KEY=first-task-demo&#10;arqux init&#10;arqux project init name=Demo&#10;arqux cycle create name=CYCLE-01 description=&quot;First governed task&quot;&#10;arqux call session.context_set project=Demo scope=CYCLE-01&#10;arqux call task.create content='$1:{obj:&quot;Create a first governed artifact&quot;,proc:[&quot;Write first-task.txt [exec:write_file path=first-task.txt content=hello-from-arqux]&quot;],ac:[&quot;first-task.txt contains hello-from-arqux&quot;],complexity:&quot;simple&quot;}'&#10;arqux call task.run task_id=T-001&#10;arqux call task.complete task_id=T-001 evidence=&quot;first-task.txt sha256=$(sha256sum first-task.txt | cut -d' ' -f1)&quot;&#10;cat first-task.txt" data-done="Copied" data-fail="Select the commands and copy them">Copy all commands</button><span class="copy-status" role="status" aria-live="polite"></span></div><div class="copy-row"><button type="button" class="copy-btn" hidden data-copy="arqux call task.create content='$1:{obj:&quot;Create a first governed artifact&quot;,proc:[&quot;Write first-task.txt [exec:write_file path=first-task.txt content=hello-from-arqux]&quot;],ac:[&quot;first-task.txt contains hello-from-arqux&quot;],complexity:&quot;simple&quot;}'" data-done="Copied" data-fail="Select the command and copy it">Copy task.create only</button><span class="copy-status" role="status" aria-live="polite"></span></div><small class="note">Requires a POSIX shell (<code>export</code>, <code>sha256sum</code>, <code>$(...)</code>), ArqUX 1.0.0 installed and a writable directory. Run the commands exactly as shown, in order; the execution key must be the same across all of them.</small></article></div></details>
           <details class="ev-detail"><summary>View hash and records</summary><div class="ev-detail-body"><div class="first-task-grid">
             <article class="first-task-card"><p class="eyebrow">Recorded evidence</p><ul class="first-task-list"><li><b>Hash</b><span><code>sha256:4340d832667bc0d34c6f232e7858cdf0ae070ac942e6c53e755f224b8ee9c594</code> of <code>first-task.txt</code> — it lets you detect changes to the file; it does not by itself prove who produced it.</span></li><li><b>Task and event</b><span><code>T-001</code> in <code>done</code>; PULSE event <code>SES001-E0002</code>; pin <code>390333913e0f071a89241187f36cc90289e7e043</code>.</span></li><li><b>To inspect</b><span>The timelog record lives at <code>.arqux/timelog/SES001_*.cortex</code>.</span></li><li><b>Execution key</b><span><code>ARQUX_EXECUTION_KEY</code> binds the commands to one session; keep it identical across all of them.</span></li></ul></article>
-            <article class="first-task-card"><p class="eyebrow">The pending notice, concretely</p><ul class="first-task-list"><li><b>Real CLI output</b><span><code>operation 'task:T-001' is not recorded in this timelog</code> — <code>pending</code> state.</span></li><li><b>What it covers</b><span>The artifact and the evidence are complete; the warning concerns timelog coverage, not the task status.</span></li><li><b>Scope</b><span>Verified via CLI only, with no agent identity. Full limits at <a href="/trust/#limits">Trust → Limits</a>.</span></li></ul></article>
+            <article class="first-task-card"><p class="eyebrow">The pending notice, concretely</p><ul class="first-task-list"><li><b>Real CLI output</b><span><code>operation 'task:T-001' is not recorded in this timelog</code> — <code>pending</code> state.</span></li><li><b>What it covers</b><span>The artifact and the evidence are complete; the warning concerns timelog coverage, not the task status.</span></li><li><b>Scope</b><span>Verified via CLI only, with no agent identity. Full limits at <a href="#adoption-limits">adoption limits</a>.</span></li></ul></article>
           </div>
           <p class="note">The verification is pinned to commit <code>3903339</code>; if the repository HEAD moves on, re-run the sequence after updating the pin.</p></div></details>
         </div>
@@ -161,7 +151,18 @@ arqux serve</code></pre><div class="copy-row"><button type="button" class="copy-
         <p class="note">ArqUX does not configure every client automatically, and a model does not obey instructions just because the files exist.</p>
         <div class="hero-ctas"><a class="button button-primary" href="/reference/#compatibility">Check compatibility by environment</a></div>
       </div>
-    </section>
+    
+<div class="wrap" id="adoption-limits" tabindex="-1">
+  <details class="ev-detail"><summary>Before adopting: limits and responsibilities</summary><div class="ev-detail-body">
+    <ul class="first-task-list"><li><b>Version</b><span>This guide's test is pinned to the installation commit. Do not attribute its results to a later revision or the PyPI package without repeating it.</span></li><li><b>Scope</b><span>Local, personal framework; no hosted multi-user service. Coordination across machines requires explicit processes.</span></li><li><b>Integration</b><span>Your client must load instructions and configure MCP where applicable. Model compliance is not guaranteed.</span></li><li><b>Verification</b><span>Review applicable controls, scope and evidence. A hash does not prove authorship.</span></li></ul>
+    <p><a href="/reference/#responsibilities">Responsibilities and sources ↗</a> · <a href="https://github.com/FidelErnesto03/arqux/blob/a0847d09347356efd9c8cf3dbebed80dfda60d02/SECURITY.md">Security policy ↗</a> · <a href="https://github.com/FidelErnesto03/arqux/blob/a0847d09347356efd9c8cf3dbebed80dfda60d02/THREAT_MODEL.md">Threat model ↗</a></p>
+  </div></details>
+</div>
+</section>
+  <section class="section section-soft" id="handoff"><div class="wrap"><div class="section-head"><p class="eyebrow">CONTINUITY</p><h2>Change agents. Keep your judgment.</h2><p class="section-copy">Try the capability that sets ArqUX apart: continue work without relying on the previous conversation.</p></div>
+<div class="first-task-grid"><article class="first-task-card"><p class="eyebrow">Proposed journey</p><ol class="first-task-list"><li><b>01 · Define</b><span>Set an objective, constraints, contract and acceptance criteria in a test project.</span></li><li><b>02 · Execute part of the work</b><span>Use a first compatible agent, record decisions and leave a pending task with evidence of the work already done.</span></li><li><b>03 · Change environments</b><span>Start a distinct session with another agent, without transferring the previous conversation. Configure its instructions or MCP and check which context it receives.</span></li><li><b>04 · Verify</b><span>Compare recovered constraints, the pending task, its result and evidence with the original contract.</span></li></ol></article></div>
+<p class="note"><b>Not yet verified as a public test.</b> This is a proposed journey, not a certification or a reproduced command recipe. Record which agents and versions you used, which context they recovered and what you needed to restate.</p>
+<div class="hero-ctas"><a class="button button-primary" href="#connect">Connect my agent</a><a class="button button-secondary" href="/reference/#work-contract">Understand the contract</a></div></div></section>
   </main>
 <footer id="community">
   <div class="footer-accent" aria-hidden="true"></div>
@@ -173,7 +174,7 @@ arqux serve</code></pre><div class="copy-row"><button type="button" class="copy-
         <p class="f-origin">A coined name: “Arq” for architecture — the structure that shapes how work gets done; “UX” for the shared experience of people and AI agents.</p>
       </div>
       <nav class="fcol" aria-label="Product"><h3>Product</h3><a href="https://github.com/FidelErnesto03/arqux">Framework</a><a href="https://github.com/FidelErnesto03/codec-cortex">Codec‑CORTEX</a><a href="https://github.com/FidelErnesto03/arqux/tree/master/docs">Documentation</a><a href="https://github.com/FidelErnesto03/arqux/blob/master/CONTRIBUTING.md">Contribute</a><a href="https://github.com/FidelErnesto03/arqux/issues">Issues</a></nav>
-      <nav class="fcol" aria-label="Trust"><h3>Trust</h3><a href="https://github.com/FidelErnesto03/arqux/blob/master/SECURITY.md">Security</a><a href="https://github.com/FidelErnesto03/arqux/blob/master/THREAT_MODEL.md">Threat model</a><a href="https://github.com/FidelErnesto03/arqux/issues">Responsible report</a></nav>
+      <nav class="fcol" aria-label="Security"><h3>Security</h3><a href="https://github.com/FidelErnesto03/arqux/blob/master/SECURITY.md">Security</a><a href="https://github.com/FidelErnesto03/arqux/blob/master/THREAT_MODEL.md">Threat model</a><a href="https://github.com/FidelErnesto03/arqux/issues">Responsible report</a></nav>
       <nav class="fcol" aria-label="Project"><h3>Project</h3><a href="https://github.com/FidelErnesto03/arqux">GitHub</a><a href="https://github.com/FidelErnesto03/arqux/blob/master/CHANGELOG.md">Changelog</a><a href="https://github.com/FidelErnesto03/arqux/graphs/contributors">Contributors</a><a href="https://pypi.org/project/arqux/">PyPI</a><a href="/start/#channels">Versions</a><a href="https://github.com/FidelErnesto03/arqux/blob/master/LICENSE">Licence · Apache-2.0</a></nav>
     </div>
     <div class="footer-bottom"><span>© 2026 ArqUX · Framework 1.0.0 (source) · PyPI 0.9.0</span><span><a class="lang-link" href="/es/empezar/">Español</a></span></div>

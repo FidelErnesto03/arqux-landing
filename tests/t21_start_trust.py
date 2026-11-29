@@ -1,4 +1,4 @@
-"""Start and Trust checks."""
+"""Start and integrated evidence checks."""
 import sys
 from playwright.sync_api import sync_playwright
 BASE="http://127.0.0.1:8137"; results=[]; failures=[]
@@ -16,10 +16,13 @@ with sync_playwright() as pw:
     p.locator(".copy-btn").nth(0).click(); p.wait_for_timeout(200)
     ok("source copy pinned commit","git checkout 390333913e0f071a89241187f36cc90289e7e043" in p.evaluate("navigator.clipboard.readText()"))
     ctx.close()
-    p=b.new_page(viewport={"width":1440,"height":900}); p.goto(BASE+"/trust/",wait_until="networkidle")
+    p=b.new_page(viewport={"width":1440,"height":900}); p.goto(BASE+"/start/",wait_until="networkidle")
     order=p.evaluate("[...document.querySelectorAll('main > section')].map(s=>s.id).join(',')")
-    ok("trust order","intro,trust,evidence,limits,continue"==order)
-    ok("trust sources",p.locator(".ev-src[href*='3903339']").count()>=6)
-    ok("limits present",p.locator("#limits .limits-card").count()==1)
+    ok("start order","intro,channels,first-task,connect,handoff"==order)
+    ok("limits present",p.locator("#adoption-limits").count()==1)
+    ok("handoff honestly labelled","Not yet verified" in p.locator("#handoff").text_content())
+    p.goto(BASE+"/reference/",wait_until="networkidle")
+    ok("responsibilities present",p.locator("#responsibilities").count()==1)
+    ok("current source pin",p.locator("#operational-view a[href*='a0847d0']").count()>=2)
     b.close()
 print("\n".join(results)); print("----"); print("TOTAL",len(results),"FAILURES",len(failures)); sys.exit(1 if failures else 0)

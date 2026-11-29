@@ -35,7 +35,7 @@ with sync_playwright() as pw:
     p.locator(".step-detail-close").click(); p.wait_for_timeout(500)
     ok("step dialog closes",p.locator("#step-detail").evaluate("e=>getComputedStyle(e).visibility")=="hidden" and p.locator("#workflow .step").first.evaluate("e=>getComputedStyle(e).visibility")=="visible")
     # fused anchors: learning inside artifacts, continue inside compatibility, intro alias
-    ok("no nested disclosures before the CTA",p.locator("#artifacts details").count()==0)
+    ok("one disclosure per level, none nested",p.locator("#artifacts details").count()<=1 and p.locator("#artifacts details details").count()==0)
     ok("learning not a section",p.locator("section#learning").count()==0)
     ok("continue cta","Verify the first task" in p.locator("#compatibility #continue").text_content() and "See how to connect an agent" in p.locator("#compatibility #continue").text_content())
     ok("continue not a section",p.locator("section#continue").count()==0)
