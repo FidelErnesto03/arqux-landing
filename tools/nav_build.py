@@ -25,8 +25,8 @@ PAGES = {
         "en": ("/", "Home"),
     },
     "reference": {
-        "es": ("/es/referencia/", "Referencia"),
-        "en": ("/reference/", "Reference"),
+        "es": ("/es/referencia/", "Cómo funciona"),
+        "en": ("/reference/", "How it works"),
     },
     "start": {
         "es": ("/es/empezar/", "Primeros pasos"),

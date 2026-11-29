@@ -686,7 +686,7 @@
       set(".case-back-desc", desc ? desc.textContent : "");
       set(".case-back-ask", item.dataset.ask || "");
       set(".case-back-extra", item.dataset.extra || "");
-      if (backClose) backClose.setAttribute("aria-label", (item.dataset.back || "Back to the list"));
+      if (backClose) backClose.setAttribute("aria-label", (item.dataset.back || (document.documentElement.lang === "es" ? "Volver a la lista" : "Back to the list")));
     };
 
     const openCase = (item, idx) => {

@@ -31,7 +31,7 @@ with sync_playwright() as pw:
         if lang=="ES":
             ok("ES no untranslated Continue","Continue" not in p.locator("main").text_content())
         ok(lang+" single-line thesis",p.locator("#home-closure-title").evaluate("el=>el.innerHTML.split('<br>').length")==1)
-        ok(lang+" governed context",("governed context" if lang=="EN" else "contexto gobernado") in p.locator("#next .home-closure__lead").text_content().lower())
+        ok(lang+" governed context",("keeps references" if lang=="EN" else "conserva referencias") in p.locator("#next .home-closure__lead").text_content().lower())
         ok(lang+" no console errors",len(errs)==0)
 
         p.goto(BASE+url+"#task",wait_until="networkidle"); p.wait_for_timeout(500)
