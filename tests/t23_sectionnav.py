@@ -100,7 +100,7 @@ with sync_playwright() as pw:
             else:
                 if sig_mob is None:
                     sig_mob=sig
-                    ok("component baseline 390",sig[0]=="flex" and sig[1:]==["section-nav-btn",44,44,108,"section-nav-btn",44,44,238,"section-nav-count",62,27,164])
+                    ok("component baseline 390",sig[0]=="flex" and sig[1:]==["section-nav-btn",44,44,108,"section-nav-btn",44,44,238,"section-nav-count",62,32,164])
                 ok("component parity 390 "+r,sig==sig_mob)
             pg.close()
 

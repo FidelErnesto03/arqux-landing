@@ -338,7 +338,7 @@
         const eye = document.createElement("p");
         eye.className = "lvl-side-cap";
         eye.textContent = n.level;
-        const h = document.createElement("h4");
+        const h = document.createElement("h3");
         h.className = "lvl-title";
         h.textContent = n.name;
         const path = document.createElement("p");
