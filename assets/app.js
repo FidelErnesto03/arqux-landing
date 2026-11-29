@@ -1,6 +1,7 @@
 /* ArqUX portal v6 — TOP-20 build · zero dependencies (manual §5.2: state-change motion, one-shot, reduced-motion safe) */
 (function () {
   "use strict";
+  document.documentElement.classList.remove("no-js");
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -840,7 +841,8 @@
          scroll-up / keyboard focus — it never covers content permanently */
       const mobileNav = window.matchMedia && window.matchMedia("(max-width: 760px)");
       if (mobileNav && mobileNav.matches) {
-        let lastY = window.scrollY, showNav = window.scrollY < 40, navTick = false;
+        const navFloor = Math.min(320, innerHeight * 0.45);
+        let lastY = window.scrollY, showNav = false, navTick = false;
         const applyNav = () => sectionNav.classList.toggle("is-nav-show", showNav);
         applyNav();
         window.addEventListener("scroll", () => {
@@ -849,7 +851,8 @@
           requestAnimationFrame(() => {
             navTick = false;
             const y = window.scrollY;
-            if (y < 40 || y < lastY - 6) showNav = true;
+            if (y < navFloor) showNav = false;
+            else if (y < lastY - 6) showNav = true;
             else if (y > lastY + 6) showNav = false;
             lastY = y;
             applyNav();
