@@ -51,10 +51,26 @@ for route in ('/reference/','/es/referencia/'):
     s=f(route).read_text(encoding='utf-8');ok(CORE in s and 'indicators.*' in s,route+' current source provenance')
 for route in ('/trust/','/es/confianza/'):
     s=f(route).read_text(encoding='utf-8');ok('noindex' in s and '/assets/legacy-trust.js' in s and not Doc(s).sections,route+' legacy only')
+for route in ('/','/es/'):
+    h=f(route).read_text(encoding='utf-8');ok('footer-glossary' in h,route+' footer glossary present')
 for route in ('/evidence.html','/es/evidence.html'):
     s=(ROOT/route.lstrip('/')).read_text(encoding='utf-8');ok('#first-task' in s and '/trust/' not in s and '/confianza/' not in s,route+' migrated direct')
 ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
 locs={x.text for x in ET.parse(ROOT/'sitemap.xml').findall('.//s:loc',ns)}
 ok(locs=={'https://arqux.ai'+r for r in PAGES},'exact canonical sitemap')
 s=(ROOT/'llms.txt').read_text(encoding='utf-8');ok(CORE in s and PROOF in s and '/trust/' not in s,'LLM source scope')
+# cross-check: handlers/domains figures in HTML and llms.txt must match claims.yaml
+cl=(ROOT/'claims.yaml').read_text(encoding='utf-8')
+def claim(cid):
+    m=re.search(r'- claim_id: '+cid+r'\n(.*?)(?=\n  - claim_id:|\n\Z)',cl,re.S)
+    return m.group(1) if m else ''
+insp=claim('arqux_handler_count_inspected'); pinned=claim('arqux_handler_count')
+ok('121' in insp and '19' in insp,'claims.yaml records inspected 121/19')
+ok('115' in pinned and '18' in pinned,'claims.yaml records proven 115/18')
+ok('121' in s and '19' in s,'llms.txt cites the inspected figure')
+for route in ('/reference/','/es/referencia/'):
+    h=f(route).read_text(encoding='utf-8')
+    ok('121' in h and '19' in h,route+' cites the inspected figure')
+    ok('a0847d0' in h and ('not execution-certified' in h or 'inspeccionada en código' in h),route+' labels it as inspection')
+ok(not re.search(r'115.{0,40}handlers',s) and not any(re.search(r'115.{0,40}handlers',f(r).read_text(encoding='utf-8')) for r in ('/reference/','/es/referencia/')),'no stale 115 count in live surfaces')
 print(f'PASS {checks} structural assertions')

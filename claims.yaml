@@ -59,6 +59,18 @@ claims:
     status: verified-in-source
     surface: ["/es/confianza/#evidence", "/es/referencia/#compatibility"]
 
+  - claim_id: arqux_handler_count_inspected
+    component: arqux-framework
+    source_version: "1.0.0"
+    source_commit: a0847d09347356efd9c8cf3dbebed80dfda60d02
+    statement_es: "HANDLERS.md documenta 121 handlers MCP en 19 dominios en el commit inspeccionado a0847d0; inspección de código, no prueba de ejecución."
+    statement_en: "HANDLERS.md documents 121 MCP handlers across 19 domains at inspected commit a0847d0; source inspection, not an execution test."
+    evidence_type: verified-in-source
+    source_path: HANDLERS.md
+    scope: "Recuento citado por el portal en #artifacts; no sustituye la prueba CLI fijada a 3903339."
+    status: verified-in-source
+    surface: ["/es/referencia/#artifacts", "/reference/#artifacts"]
+
   - claim_id: arqux_first_task_reproduced
     component: arqux-framework
     statement_es: "La secuencia init→task crea first-task.txt con sha256 4340d832…c594, marca T-001 done, registra PULSE SES001-E0002 y deja aviso de timelog pendiente."

@@ -424,10 +424,11 @@
     stepDetail.classList.add("closing");
     stepList.classList.remove("is-detail");
     stepList.classList.add("returning");
+    const t = REDUCED ? 0 : 250;
     setTimeout(() => {
       stepDetail.classList.remove("closing");
       stepList.classList.remove("returning");
-    }, 1100);
+    }, t);
     if (stepTrigger) stepTrigger.focus();
   };
   steps.forEach((btn) =>
