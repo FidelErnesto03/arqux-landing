@@ -354,57 +354,6 @@
         left.className = "lvl-main";
         [eye, h, path, desc].forEach((el) => left.appendChild(el));
         grid.appendChild(left);
-        const side = document.createElement("aside");
-        side.className = "lvl-side";
-        const cap = document.createElement("p");
-        cap.className = "lvl-side-cap";
-        cap.textContent = document.documentElement.lang === "es" ? "Dónde estás" : "Where you are";
-        const order = Object.keys(nodes).filter((k) => nodes[k].kind !== "leaf" || k === "evidence");
-        const ladder = document.createElement("ol");
-        ladder.className = "lvl-tree";
-        order.forEach((id) => {
-          let depth = 0;
-          let walk = nodes[id].parent;
-          while (walk) { depth += 1; walk = nodes[walk] && nodes[walk].parent; }
-          const li = document.createElement("li");
-          const here = id === current;
-          const walked = trail.includes(id);
-          li.className = "lvl-step" + (here ? " is-here" : walked ? " is-walked" : "");
-          li.style.setProperty("--d", depth);
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = "lvl-step-btn";
-          b.setAttribute("aria-current", here ? "location" : "false");
-          const dot = document.createElement("span");
-          dot.className = "lvl-dot";
-          const txt = document.createElement("span");
-          txt.className = "lvl-step-name";
-          txt.textContent = nodes[id].name;
-          b.appendChild(dot);
-          b.appendChild(txt);
-          b.addEventListener("click", () => {
-            const cut = trail.indexOf(id);
-            trail.length = cut >= 0 ? cut + 1 : trail.length;
-            if (cut < 0) trail.push(id);
-            current = id;
-            render();
-          });
-          li.appendChild(b);
-          ladder.appendChild(li);
-        });
-        const bar = document.createElement("div");
-        bar.className = "lvl-progress";
-        bar.setAttribute("aria-hidden", "true");
-        const at = order.indexOf(current);
-        order.forEach((id, i) => {
-          const seg = document.createElement("span");
-          seg.className = "lvl-seg" + (i <= at ? " is-on" : "");
-          bar.appendChild(seg);
-        });
-        side.appendChild(cap);
-        side.appendChild(ladder);
-        side.appendChild(bar);
-        grid.appendChild(side);
         $panel.appendChild(grid);
       };
 

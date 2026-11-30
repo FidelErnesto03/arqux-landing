@@ -105,19 +105,28 @@ with sync_playwright() as pw:
     ok("dimensions viewport height",p.evaluate("document.querySelector('#dimensions').getBoundingClientRect().height")>=p.evaluate("window.innerHeight-72-5"))
     _d=p.evaluate("(()=>{const v=document.querySelector('#dimensions .hex-visual').getBoundingClientRect(),s=document.querySelector('#dimensions .hex-map').getBoundingClientRect();return Math.round(v.bottom-s.bottom)})()"); ok("hex fills its column (no dead strip)",_d>=-4 and _d<=1)
     ok("dimensions speak of dimensions","six questions" not in p.locator("#dimensions").text_content().lower() and "six dimensions" in p.locator("#dimensions .section-head h2").text_content().lower())
-    ok("drill-down opens at the root",p.locator("#lvl-panel .lvl-title").inner_text()=="workspace/" and p.locator(".lvl-step.is-here .lvl-step-name").inner_text()=="workspace/")
+    ok("drill-down opens at the root",p.locator("#lvl-panel .lvl-title").inner_text()=="workspace/" and p.locator("#lvl-list .lvl-node[aria-current=true]").count()==0)
     ok("root offers project and transversals",p.locator(".lvl-node b").evaluate_all("e=>e.map(x=>x.textContent)")==["<project>/","transversals"])
     ok("transversal declares no level",p.locator("#lvl-list .lvl-node").nth(1).locator("small").inner_text().lower().find("no level")>=0)
-    p.locator(".lvl-node").first.click(); p.wait_for_timeout(150)
-    ok("level 1 reached",p.locator("#lvl-panel .lvl-title").inner_text()=="<project>/" and "project" in p.locator("#lvl-panel .lvl-side-cap").first.inner_text().lower())
-    for _ in range(3): p.locator(".lvl-node").first.click(); p.wait_for_timeout(150)
-    ok("level 3 is blueprints, not a sibling of tasks",p.locator("#lvl-panel .lvl-title").inner_text()=="blueprints/" and "3" in p.locator("#lvl-panel .lvl-side-cap").first.inner_text())
+    def open_level(name):
+        p.locator("#lvl-list .lvl-node",has_text=name).first.click(); p.wait_for_timeout(200)
+    def title():
+        return p.locator("#lvl-panel .lvl-title").inner_text()
+    def to_root():
+        for _ in range(6):
+            if title()=="workspace/": return True
+            p.locator(".lvl-up").click(); p.wait_for_timeout(150)
+        return title()=="workspace/"
+    ok("the tree is the navigation",open_level("<project>/") or title()=="<project>/")
+    ok("level 1 reached",title()=="<project>/" and "project" in p.locator("#lvl-panel .lvl-side-cap").first.inner_text().lower())
+    open_level("cycles/"); open_level("CYCLE-NN/"); open_level("blueprints/")
+    ok("level 3 is blueprints, not a sibling of tasks",title()=="blueprints/" and "3" in p.locator("#lvl-panel .lvl-side-cap").first.inner_text())
     ok("blueprint precedes task",p.locator("#lvl-list .lvl-node b").evaluate_all("e=>e.map(x=>x.textContent)")==["evidence"])
-    ok("tree shows the whole chain",p.locator("#lvl-panel .lvl-step").count()>=7)
-    ok("tree jumps to any level",p.evaluate("(()=>{const b=[...document.querySelectorAll('#lvl-panel .lvl-step-btn')];b[1].click();return document.querySelector('#lvl-panel .lvl-title').textContent})()")=="<project>/")
-    p.evaluate("document.querySelectorAll('#lvl-panel .lvl-step-btn')[0].click()")
-    for _ in range(3): p.locator(".lvl-node").first.click(); p.wait_for_timeout(120)
-    ok("task is level 4, below the blueprint",p.evaluate("""(()=>{const t=[...document.querySelectorAll('#lvl-list .lvl-node')].find(n=>n.querySelector('b').textContent==='tasks/');return !!(t && t.querySelector('small').textContent.includes('4'))})()"""))
+    ok("one navigation, not two",p.locator("#lvl-panel .lvl-step").count()==0 and p.locator("#lvl-panel .lvl-side").count()==0)
+    ok("up-one-level returns to the root",to_root() and title()=="workspace/")
+    open_level("<project>/"); open_level("cycles/"); open_level("CYCLE-NN/")
+    ok("blueprint and task are siblings under the cycle",p.evaluate("""(()=>{const n=[...document.querySelectorAll('#lvl-list .lvl-node')].map(x=>x.querySelector('b').textContent);return n.length===2 && n.includes('blueprints/') && n.includes('tasks/')})()"""))
+    ok("task is level 4",p.evaluate("""(()=>{const t=[...document.querySelectorAll('#lvl-list .lvl-node')].find(n=>n.querySelector('b').textContent==='tasks/');return !!(t && t.querySelector('small').textContent.includes('4'))})()"""))
     # format: one comparator, editable demo and benefit cards removed
     ok("codec comparator",p.locator("#format .codec-grid .code-panel").count()==2)
     ok("codec demo removed",p.locator("#idea-input").count()==0 and p.locator(".codec-play").count()==0 and p.locator("#format .codec-cards").count()==0)
