@@ -19,10 +19,7 @@ from playwright.sync_api import sync_playwright
 
 BASE = "http://127.0.0.1:8137"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-KIT = pathlib.Path(
-    "/tmp/commandcode-1000/-home-vatrox-workspace/81f97853-a7c3-44ec-b7bb-8d2b319c153c/"
-    "scratchpad/paquete-C/ArqUX-Portal/implementacion"
-)
+KIT = ROOT / "tests" / "fixtures"
 TOPICS = ["you", "workspace", "agents", "define", "execute", "verify",
           "memory", "sessions", "projects"]
 TOPICS_ES = ["tu", "espacio", "agentes", "definir", "ejecutar", "verificar",
