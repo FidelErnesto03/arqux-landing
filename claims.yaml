@@ -5,14 +5,20 @@
 #   documented | pending
 # source_commit pins the framework revision the claim was checked against.
 
-version: 1
-portal_commit_baseline: bd83f8aff6f78eb467737d98fae2bcee55b63c8e
+version: 2
+portal_commit_baseline: 0bb970e4243408d5b8e488f33aec581ce0315cef
+canonical_truth: docs/TRUTH-RECONCILIATION.md (v2, 2026-12-12) — este registro la referencia y no duplica cifras exactas
+verification_note: >-
+  Revisión 2026-12-12 (616f6f0): versión 1.0.0 en fuente y PyPI 0.9.0 confirmados.
+  Las fichas de proyección nativa y firma Ed25519 conservan el pin histórico 3903339
+  donde fueron verificadas; re-verificarlas contra 616f6f0 queda como deuda declarada
+  (TRUTH D-05/D-09). No se publica ninguna cifra exacta de handlers.
 framework:
   repo: https://github.com/FidelErnesto03/arqux
   source_version: "1.0.0"
-  source_commit: 390333913e0f071a89241187f36cc90289e7e043
-  master_commit_audited: 99f05c6b0be50a6fce7201e471b3f91846c284ed
-  pypi_latest_observed: "0.9.0"   # 1.0.0 NOT published as of 2026-11-20
+  source_commit: 616f6f0690d203f800700ef3e0bafcd5fe0d8e1d
+  master_commit_audited: 616f6f0690d203f800700ef3e0bafcd5fe0d8e1d   # medido 2026-12-12
+  pypi_latest_observed: "0.9.0"   # 1.0.0 NOT published as of 2026-12-12
 
 claims:
   - claim_id: arqux_public_version_1_0_0
@@ -47,29 +53,15 @@ claims:
     status: verified-in-source
     surface: ["/es/referencia/#compatibility", "/es/empezar/#connect"]
 
-  - claim_id: arqux_handler_count
+  - claim_id: arqux_capability_language
     component: arqux-framework
-    source_version: "1.0.0"
-    source_commit: 390333913e0f071a89241187f36cc90289e7e043
-    statement_es: "HANDLERS.md documenta 115 handlers MCP en 18 dominios en el commit fijado."
-    statement_en: "HANDLERS.md documents 115 MCP handlers across 18 domains at the pinned commit."
-    evidence_type: verified-in-source
-    source_path: HANDLERS.md
-    scope: "Recuento del documento de referencia; master posterior puede diferir."
-    status: verified-in-source
-    surface: ["/es/confianza/#evidence", "/es/referencia/#compatibility"]
-
-  - claim_id: arqux_handler_count_inspected
-    component: arqux-framework
-    source_version: "1.0.0"
-    source_commit: a0847d09347356efd9c8cf3dbebed80dfda60d02
-    statement_es: "HANDLERS.md documenta 121 handlers MCP en 19 dominios en el commit inspeccionado a0847d0; inspección de código, no prueba de ejecución."
-    statement_en: "HANDLERS.md documents 121 MCP handlers across 19 domains at inspected commit a0847d0; source inspection, not an execution test."
-    evidence_type: verified-in-source
-    source_path: HANDLERS.md
-    scope: "Recuento citado por el portal en #artifacts; no sustituye la prueba CLI fijada a 3903339."
-    status: verified-in-source
-    surface: ["/es/referencia/#artifacts", "/reference/#artifacts"]
+    statement_es: "El portal describe capacidades por grupos y no publica cifras exactas de handlers, dominios ni cobertura; esas cifras viven únicamente en docs/TRUTH-RECONCILIATION.md §2."
+    statement_en: "The portal describes capabilities by group and does not publish exact handler, domain or coverage counts; those figures live only in docs/TRUTH-RECONCILIATION.md §2."
+    evidence_type: documented
+    source_path: docs/TRUTH-RECONCILIATION.md
+    scope: "Cifras internas de la fuente medida; el lenguaje público usa grupos de capacidad (decisión de CLAIMS-REGISTRY §1)."
+    status: documented
+    surface: ["/reference/", "/es/referencia/"]
 
   - claim_id: arqux_first_task_reproduced
     component: arqux-framework
