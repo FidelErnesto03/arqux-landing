@@ -185,6 +185,125 @@ claims:
     status: verified-in-source
     surface: ["/verify/", "/es/verificar/", "/personal/", "/es/personal/"]
 
+  - claim_id: ed_personal_apache2
+    component: editions
+    statement_es: "La edición Personal se distribuye bajo Apache 2.0 y el portal no tiene archivo de licencia propio."
+    statement_en: "The Personal edition is distributed under Apache 2.0 and the portal has no license file of its own."
+    evidence_type: verified-in-source
+    tested_sha: bb040379d4922f7554509a50b0170ac34474d3d6
+    examined_sources: [bb040379d4922f7554509a50b0170ac34474d3d6]
+    tested_at: "2026-12-13"
+    command: "head -2 ARQUX/LICENSE; grep -rl 'Personal edition\|Edición personal' --include=*.html landing | wc -l"
+    channel: source
+    conditions: "Lectura del archivo de licencia del framework y del pie del portal"
+    result: "Apache License 2.0; 35 páginas HTML con el pie Personal edition / Edición personal"
+    evidence_url: "https://github.com/FidelErnesto03/arqux/blob/master/LICENSE"
+    scope: "Licencia del framework; el repositorio del portal no incluye LICENSE."
+    status: verified-in-source
+    surface: ["/editions/", "/es/ediciones/"]
+
+  - claim_id: ed_three_editions
+    component: editions
+    statement_es: "El producto se organiza en tres ediciones: Personal disponible; Team y Enterprise en diseño."
+    statement_en: "The product is organised in three editions: Personal available; Team and Enterprise in design."
+    evidence_type: documented
+    tested_sha: not-applicable
+    examined_sources: []
+    tested_at: "2026-12-13"
+    command: "internal decision CP-01, 2026-12-13"
+    channel: source
+    conditions: "Decisión del Arquitecto registrada en CYCLE-06 BLP-001"
+    result: "Team y Enterprise sin módulos implementados en bb04037"
+    evidence_url: "internal"
+    scope: "Estado de producto; no describe capacidades implementadas."
+    status: documented
+    surface: ["/editions/", "/es/ediciones/"]
+
+  - claim_id: ed_core_stays_open
+    component: editions
+    statement_es: "El protocolo, los formatos, la CLI y el servidor MCP permanecen en Apache 2.0; la licencia de lo publicado no cambia."
+    statement_en: "The protocol, formats, CLI and MCP server stay Apache 2.0; the license of published versions does not change."
+    evidence_type: documented
+    tested_sha: bb040379d4922f7554509a50b0170ac34474d3d6
+    examined_sources: [bb040379d4922f7554509a50b0170ac34474d3d6]
+    tested_at: "2026-12-13"
+    command: "git show bb040379d4922f7554509a50b0170ac34474d3d6:src/arqux/server.py | head -3; head -2 ARQUX/LICENSE"
+    channel: source
+    conditions: "Política y estado del código en la revisión"
+    result: "server.py expone handlers como herramientas MCP; LICENSE Apache 2.0"
+    evidence_url: "https://github.com/FidelErnesto03/arqux/blob/master/src/arqux/server.py"
+    scope: "Compromiso de política; aplica a versiones publicadas."
+    status: documented
+    surface: ["/editions/", "/es/ediciones/"]
+
+  - claim_id: ed_commitments
+    component: editions
+    statement_es: "El portal publica ocho compromisos sobre licencia, seguridad, datos y precio."
+    statement_en: "The portal publishes eight commitments on license, security, data and pricing."
+    evidence_type: documented
+    tested_sha: not-applicable
+    examined_sources: []
+    tested_at: "2026-12-13"
+    command: "grep -c 'data-commitment=' editions/index.html es/ediciones/index.html"
+    channel: source
+    conditions: "Texto publicado en la página de ediciones"
+    result: "8 y 8 compromisos"
+    evidence_url: "internal"
+    scope: "Compromisos públicos; su cumplimiento se audita en cada publicación."
+    status: documented
+    surface: ["/editions/", "/es/ediciones/"]
+
+  - claim_id: ed_licensing_model
+    component: editions
+    statement_es: "Team y Enterprise usan licencia comercial para módulos nuevos; si se publica su código se usa FSL-1.1-ALv2 con conversión a Apache 2.0 a los dos años."
+    statement_en: "Team and Enterprise use a commercial license for new modules; where their source is published it uses FSL-1.1-ALv2, converting to Apache 2.0 after two years."
+    evidence_type: documented
+    tested_sha: not-applicable
+    examined_sources: []
+    tested_at: "2026-12-13"
+    command: "CP-01 approved 2026-12-13; FSL terms at https://fsl.software/"
+    channel: source
+    conditions: "Decisión del Arquitecto; FSL verificado en su fuente"
+    result: "Modelo aprobado; sin módulos implementados todavía"
+    evidence_url: "https://fsl.software/"
+    scope: "Modelo de licencia futuro; no aplica retroactivamente."
+    status: documented
+    surface: ["/editions/", "/es/ediciones/"]
+
+  - claim_id: ed_pricing_unit
+    component: editions
+    statement_es: "El precio se cuenta por persona en Team y por instancia en Enterprise; nunca por agente ni por ejecución."
+    statement_en: "Pricing counts people in Team and instances in Enterprise; never agents or executions."
+    evidence_type: documented
+    tested_sha: not-applicable
+    examined_sources: []
+    tested_at: "2026-12-13"
+    command: "CP-01 approved 2026-12-13"
+    channel: source
+    conditions: "Decisión del Arquitecto; sin precios publicados"
+    result: "Unidad de precio definida; importes no publicados"
+    evidence_url: "internal"
+    scope: "Unidad de precio; no incluye cifras."
+    status: documented
+    surface: ["/editions/", "/es/ediciones/"]
+
+  - claim_id: ed_no_prices_published
+    component: editions
+    statement_es: "La página de ediciones no publica precios, monedas ni fechas de disponibilidad."
+    statement_en: "The editions page publishes no prices, currencies or availability dates."
+    evidence_type: verified-in-execution
+    tested_sha: "3d40c8f"
+    examined_sources: ["3d40c8f"]
+    tested_at: "2026-12-13"
+    command: "grep -nE '[€$£]|/mes|per month|Q[1-4] 20' editions/index.html es/ediciones/index.html"
+    channel: source
+    conditions: "Portal en 3d40c8f; guarda en tests/t35_ediciones.py"
+    result: "0 coincidencias"
+    evidence_url: "internal"
+    scope: "Solo la página de ediciones; el resto del portal no se evalúa aquí."
+    status: verified-in-execution
+    surface: ["/editions/", "/es/ediciones/"]
+
   - claim_id: codec_cortex_certificate_scope
     component: codec-cortex
     statement_es: "El certificado de CODEC-CORTEX prueba integridad y paridad de codificación de sus propios artefactos, no comprensión de LLM ni seguridad general."
