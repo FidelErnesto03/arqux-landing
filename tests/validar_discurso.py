@@ -128,8 +128,8 @@ def main():
           "grep ax-related y table")
 
     sim_ok = (all("simul" in pages[s].lower() for s in SCENES)
-              and "does not prove" in pages["/walkthrough/evidence/"]
-              and "no demuestra" in pages["/es/caso/prueba/"])
+              and "accepts the original file" in pages["/walkthrough/evidence/"]
+              and "acepta el archivo original" in pages["/es/caso/prueba/"])
     check("simulacion", sim_ok, "etiqueta en las 6 y precisión en la comprobación",
           "presente" if sim_ok else "falta", "grep simul y la nota")
 

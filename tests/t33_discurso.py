@@ -93,6 +93,37 @@ def main():
         html = urllib.request.urlopen(BASE + route, timeout=6).read().decode("utf-8", "replace")
         check("arqux project status" in html, f"fifth step runs a status check on {route}")
 
+    for route in [*fichas, *scenes, "/start/", "/es/empezar/"]:
+        html = urllib.request.urlopen(BASE + route, timeout=6).read().decode("utf-8", "replace")
+        check('href="/assets/arqux-map/funciones.css"' in html,
+              f"component sheet linked on {route}")
+
+    for route in [*fichas, *scenes, "/", "/es/", "/reference/", "/es/referencia/",
+                  "/start/", "/es/empezar/", "/topics/", "/es/indice/", "/personal/",
+                  "/es/personal/"]:
+        html = urllib.request.urlopen(BASE + route, timeout=6).read().decode("utf-8", "replace")
+        wrong = []
+        for tag in re.findall(r'<a\b[^>]*aria-current="page"[^>]*>', html):
+            href = re.search(r'href="([^"]+)"', tag)
+            if href and href.group(1) != route:
+                wrong.append(href.group(1))
+        check(not wrong, f"aria-current only on the current page ({route}): {wrong[:2]}")
+
+    for route, bad in (("/start/", "separate download"), ("/es/empezar/", "descarga aparte"),
+                       ("/memory/", "separate download"), ("/es/memoria/", "descarga aparte")):
+        html = urllib.request.urlopen(BASE + route, timeout=6).read().decode("utf-8", "replace")
+        check(bad not in html, f"no separate-download claim on {route}")
+        check("arqux ui" in html, f"local interface documented with arqux ui on {route}")
+    for route, word in (("/walkthrough/evidence/", "accepts the original file"),
+                        ("/es/caso/prueba/", "acepta el archivo original")):
+        html = urllib.request.urlopen(BASE + route, timeout=6).read().decode("utf-8", "replace")
+        check(word in html, f"test scene states what it shows on {route}")
+    for route in ("/start/", "/es/empezar/"):
+        html = urllib.request.urlopen(BASE + route, timeout=6).read().decode("utf-8", "replace")
+        desc = re.search(r'<meta name="description" content="([^"]*)"', html)
+        check(desc and re.search(r"five steps|cinco pasos", desc.group(1)) is not None,
+              f"description counts the five steps on {route}")
+
     with sync_playwright() as p:
         try:
             browser = p.chromium.launch(channel="chrome")
@@ -125,6 +156,18 @@ def main():
         check(page.locator(".ax-flow").is_visible(), "component visible with reduced motion")
         check(page.eval_on_selector(".ax-flow", "e => getComputedStyle(e).transitionDuration")
               in ("0s", ""), "reduced motion nulls transition")
+        ctx.close()
+
+        ctx = browser.new_context(viewport={"width": 1440, "height": 900})
+        page = ctx.new_page()
+        for route in scenes:
+            page.goto(BASE + route, wait_until="load")
+            display = page.eval_on_selector("nav.ax-related", "e => getComputedStyle(e).display")
+            gap = page.eval_on_selector("nav.ax-related", "e => getComputedStyle(e).columnGap")
+            deco = page.eval_on_selector("nav.ax-related a", "e => getComputedStyle(e).textDecorationLine")
+            check(display == "flex", f"return block lays out as flex on {route} (got {display})")
+            check(gap not in ("normal", "0px", ""), f"return links are separated on {route} (gap {gap})")
+            check("underline" in deco, f"return links are underlined on {route} (got {deco})")
         ctx.close()
 
         for route, copied in (("/start/", "Copied"), ("/es/empezar/", "Copiados")):
