@@ -9,15 +9,16 @@ version: 2
 portal_commit_baseline: 0bb970e4243408d5b8e488f33aec581ce0315cef
 canonical_truth: docs/TRUTH-RECONCILIATION.md (v2, 2026-12-12) — este registro la referencia y no duplica cifras exactas
 verification_note: >-
-  Revisión 2026-12-12 (616f6f0): versión 1.0.0 en fuente y PyPI 0.9.0 confirmados.
-  Las fichas de proyección nativa y firma Ed25519 conservan el pin histórico 3903339
-  donde fueron verificadas; re-verificarlas contra 616f6f0 queda como deuda declarada
-  (TRUTH D-05/D-09). No se publica ninguna cifra exacta de handlers.
+  La web instala y fija la 1.0.0 en el commit baa6fa1a, que HANDLERS.md documenta con
+  140 handlers y 21 dominios; TRUTH-RECONCILIATION v2 mide 616f6f0 (139/21), un commit
+  anterior. Re-medir TRUTH contra baa6fa1a queda como deuda declarada, igual que
+  re-verificar las fichas de proyección y firma, que conservan su pin de origen 3903339.
+  El portal no publica cifras exactas de handlers.
 framework:
   repo: https://github.com/FidelErnesto03/arqux
   source_version: "1.0.0"
-  source_commit: 616f6f0690d203f800700ef3e0bafcd5fe0d8e1d
-  master_commit_audited: 616f6f0690d203f800700ef3e0bafcd5fe0d8e1d   # medido 2026-12-12
+  source_commit: baa6fa1a2834a70892054746c846b5438b1c21d7
+  master_commit_audited: baa6fa1a2834a70892054746c846b5438b1c21d7   # pin que instala la web
   pypi_latest_observed: "0.9.0"   # 1.0.0 NOT published as of 2026-12-12
 
 claims:
@@ -29,7 +30,7 @@ claims:
     evidence: "venv limpio + pip install -e @3903339 -> `arqux --version` = 1.0.0 (2026-11-20)"
     scope: "Instalación desde código fuente; PyPI no publica 1.0.0 todavía."
     status: verified-in-execution
-    surface: ["/es/empezar/#channels", "/start/#channels", "footer"]
+    surface: ["/", "/es/", "/start/", "/es/empezar/"]
 
   - claim_id: arqux_pypi_status
     component: arqux-framework
@@ -39,7 +40,7 @@ claims:
     evidence: "pypi.org/pypi/arqux/json -> releases hasta 0.9.0 (+rc1-3); sin 1.0.0 (2026-11-20)"
     scope: "Estado del índice al momento de la auditoría; puede cambiar antes del lanzamiento."
     status: verified-in-execution
-    surface: ["/es/empezar/#channels", "/es/confianza/#limits", "/es/confianza/#evidence"]
+    surface: ["/start/", "/es/empezar/"]
 
   - claim_id: arqux_native_projection_targets
     component: arqux-framework
@@ -51,7 +52,7 @@ claims:
     source_path: src/arqux/adapters/harness.py
     scope: "Cuatro targets implementados; no equivalen al total de harnesses que pueden adherirse."
     status: verified-in-source
-    surface: ["/es/referencia/#compatibility", "/es/empezar/#connect"]
+    surface: ["/agents/", "/es/agentes/"]
 
   - claim_id: arqux_capability_language
     component: arqux-framework
@@ -71,7 +72,7 @@ claims:
     evidence: "Ejecución real en /tmp/arqux-first con venv @3903339, 2026-11-20; salida idéntica a la publicada."
     scope: "Alcance CLI sin identidad resuelta (agent=anonymous); el aviso de timelog es comportamiento real, no error."
     status: verified-in-execution
-    surface: ["/es/empezar/#first-task", "/start/#first-task"]
+    surface: ["/start/", "/es/empezar/"]
 
   - claim_id: harness_adhesion_project_reported
     component: harness-compatibility
@@ -80,7 +81,7 @@ claims:
     evidence_type: project-reported
     scope: "Declaración de la dirección; fichas técnicas de prueba por harness pendientes de publicación. No equivale a proyección nativa ni a MCP automático."
     status: project-reported
-    surface: ["/es/referencia/#compatibility", "/es/confianza/#evidence"]
+    surface: ["/agents/", "/es/agentes/", "/reference/", "/es/referencia/"]
 
   - claim_id: arqux_policy_signing_ed25519
     component: arqux-framework
@@ -92,7 +93,7 @@ claims:
     source_path: src/arqux/signing.py + src/arqux/cli.py (cmd_policy group)
     scope: "La firma cubre solo los documentos que el usuario decide firmar; la custodia de la clave es del usuario. Los manifiestos sellados (seal.cortex) y las proyecciones siguen siendo hash SHA-256 — detectan cambio, no prueban identidad."
     status: verified-in-source
-    surface: ["/es/confianza/#evidence", "/es/confianza/#limits", "/trust/#evidence", "/trust/#limits"]
+    surface: ["/verify/", "/es/verificar/", "/personal/", "/es/personal/"]
 
   - claim_id: codec_cortex_certificate_scope
     component: codec-cortex
@@ -101,4 +102,4 @@ claims:
     evidence_type: documented
     scope: "Componente separado del framework; sus métricas no se extrapolan a ArqUX."
     status: documented
-    surface: ["/es/confianza/#evidence", "/es/referencia/#format"]
+    surface: ["/verify/", "/es/verificar/", "/reference/", "/es/referencia/"]
