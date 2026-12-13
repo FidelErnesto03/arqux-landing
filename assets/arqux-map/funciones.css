@@ -39,8 +39,9 @@
 .ax-check pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#10283f;margin:8px 0 13px;padding:14px 16px;border-radius:10px}
 .ax-check pre code{color:white}
 .ax-check .ax-refs,.ax-related{display:flex;align-items:baseline;gap:9px 18px;flex-wrap:wrap;margin-top:15px}
-.ax-refs a,.ax-related a{padding-block:7px}
-.ax-refs a{color:#325d81;text-decoration:underline;text-underline-offset:4px;font-weight:700}
+.ax-refs a,.ax-related a,.ax-next a{color:#325d81;text-decoration:underline;text-underline-offset:4px;font-weight:700}
+.ax-refs a{font-size:.91rem}
+.ax-related a,.ax-refs a{padding-block:7px}
 
 /* Continuidad: caso y tema siguiente */
 .ax-turn{display:flex;align-items:center;gap:14px 30px;justify-content:space-between;padding:19px 0;border-top:1px solid var(--line)}
