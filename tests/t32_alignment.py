@@ -4,7 +4,7 @@
 Comprueba sin navegador:
 - una descripción distinta por ruta (34/34);
 - las páginas EN enlazan las versiones inglesas de los documentos raíz;
-- el quickstart conserva los cuatro bloques y las dos variables de identidad;
+- el quickstart conserva los cinco bloques y las dos variables de identidad;
 - el registro de afirmaciones lleva evidencia fechada por ficha;
 - el 404 usa el sistema visual vigente y enlaces vivos.
 
@@ -71,10 +71,10 @@ def main():
             for d in expected_en_docs.get(r, []):
                 check(f"master/docs/en/root/{d}.md" in s, f"EN page {r} links docs/en/root/{d}")
 
-    # 3. quickstart: cuatro bloques y dos variables
+    # 3. quickstart: cinco bloques y dos variables
     for path, word in (("start/index.html", "Set your identity"), ("es/empezar/index.html", "Define tu identidad")):
         s = page(ROOT / path)
-        check(s.count("<section") == 4, f"{path}: four step blocks (got {s.count('<section')})")
+        check(s.count("<section") == 5, f"{path}: five step blocks (got {s.count('<section')})")
         check(word in s, f"{path}: identity block present")
         check("ARQUX_AGENT_ID" in s and "ARQUX_AGENT_ROLE" in s, f"{path}: both identity variables")
         check("checkout baa6fa1a" not in s, f"{path}: no pinned checkout")

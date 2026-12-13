@@ -86,6 +86,13 @@ def main():
         m = re.search(r'class="ax-turn" href="([^"]+)"', html)
         check(m is not None and status(BASE + m.group(1)) == 200, f"case link from {route}")
 
+    reg = (ROOT / "claims.yaml").read_text(encoding="utf-8")
+    check(reg.count("examined_sources:") >= 9, "every claim records its examined sources")
+    check("tracking: master" in reg, "link policy is master")
+    for route in ("/start/", "/es/empezar/"):
+        html = urllib.request.urlopen(BASE + route, timeout=6).read().decode("utf-8", "replace")
+        check("arqux project status" in html, f"fifth step runs a status check on {route}")
+
     with sync_playwright() as p:
         try:
             browser = p.chromium.launch(channel="chrome")
@@ -128,7 +135,7 @@ def main():
             page.on("pageerror", lambda e: errors.append(str(e)))
             page.goto(BASE + route, wait_until="load")
             buttons = page.locator("button.copy")
-            check(buttons.count() == 4, f"four copy buttons on {route} (got {buttons.count()})")
+            check(buttons.count() == 5, f"five copy buttons on {route} (got {buttons.count()})")
             expected = page.locator("button.copy").first.locator("xpath=..").locator("code").inner_text()
             buttons.first.click()
             page.wait_for_timeout(250)

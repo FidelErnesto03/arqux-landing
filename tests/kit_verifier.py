@@ -1,6 +1,6 @@
 """Comprueba las rutas del portal. Solo lee archivos, sin red ni dependencias.
 
-Vendorizado del kit del 12-12 y actualizado: el quickstart tiene cuatro bloques
+Vendorizado del kit del 12-12 y actualizado: el quickstart tiene cinco bloques
 (instalacion, identidad, espacio, proyecto), en ese orden y con las dos variables
 de identidad. Ejecutar: python3 tests/kit_verifier.py [raiz]"""
 from pathlib import Path
@@ -53,9 +53,9 @@ for row in routes:
   if row['original']=='docs.html':check('/docs/'+lang.lower()+'/README.md' in src,route+' índice documental')
   if row['original']=='empezar.html':
    h2=[re.sub(r'<[^>]+>','',x) for x in re.findall(r'<h2>.*?</h2>',src)]
-   esperado=['Install the framework','Set your identity','Create your workspace','Register a project'] if lang=='EN' else ['Instala el framework','Define tu identidad','Crea tu espacio de trabajo','Registra un proyecto']
+   esperado=['Install the framework','Set your identity','Create your workspace','Register a project','Check where you’re working'] if lang=='EN' else ['Instala el framework','Define tu identidad','Crea tu espacio de trabajo','Registra un proyecto','Comprueba dónde vas a trabajar']
    check(h2==esperado,route+' orden de los pasos')
-   check(len(p.all('pre'))==4,route+' instalación: cuatro bloques')
+   check(len(p.all('pre'))==5,route+' instalación: cinco bloques')
    check('ARQUX_AGENT_ID' in src and 'ARQUX_AGENT_ROLE' in src,route+' variables de identidad')
 check(len(seen)==34,'Se esperaban 34 rutas únicas')
 js=root/'assets/arqux-map/mapa.js'

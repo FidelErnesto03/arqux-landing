@@ -5,6 +5,14 @@
 # command that reproduces it, the channel it applies to, its conditions and the
 # result observed. A claim without those fields is not publishable.
 #
+#
+# link_policy: every code link in the portal follows `master`; the frozen
+# revision is recorded here, never in the link. `tracking: master` above states
+# the policy once.
+# examined_sources: revisions whose source was read to write the statement, as
+# distinct from tested_sha (the revision where the command actually ran). Reading
+# a revision never promotes a claim to verified-in-execution.
+#
 # canonical_truth: the normative reconciliation document lives in the governance
 # project (Proyecto_X/docs/TRUTH-RECONCILIATION.md, v2, 2026-12-12). It is
 # internal and is not published in this repository; the public surface is this
@@ -28,6 +36,7 @@ claims:
     statement_en: "The site presents ArqUX 1.0.0 as the target version; the declared install delivers that version from source."
     evidence_type: verified-in-execution
     tested_sha: 33ce522c8c6005986f33e6b4ed8200207d4d1976
+    examined_sources: [33ce522c8c6005986f33e6b4ed8200207d4d1976]
     tested_at: "2026-12-12"
     command: "git clone <repo> && python3 -m venv .venv && . .venv/bin/activate && pip install ./arqux && arqux --version"
     channel: source
@@ -44,6 +53,7 @@ claims:
     statement_en: "PyPI currently serves arqux 0.9.0; 1.0.0 is not yet published to the public index."
     evidence_type: verified-in-execution
     tested_sha: not-applicable
+    examined_sources: []
     tested_at: "2026-12-12"
     command: "curl -s https://pypi.org/pypi/arqux/json"
     channel: pypi
@@ -60,6 +70,7 @@ claims:
     statement_en: "One person can register a project, create a cycle, synthesise its manifest and create the first blueprint with the published commands."
     evidence_type: verified-in-execution
     tested_sha: 33ce522c8c6005986f33e6b4ed8200207d4d1976
+    examined_sources: [33ce522c8c6005986f33e6b4ed8200207d4d1976]
     tested_at: "2026-12-12"
     command: "arqux init; arqux project init name=mi-proyecto; arqux cycle create name=CICLO-01; arqux call cycle.synthesize cycle_id=CYCLE-01 content='…'; arqux call blueprint.create obj='First test blueprint'"
     channel: source
@@ -76,6 +87,7 @@ claims:
     statement_en: "ArqUX renders and syncs native kernel projections: AGENTS.md, CLAUDE.md, GEMINI.md and .opencode/instructions.md."
     evidence_type: verified-in-source
     tested_sha: 33ce522c8c6005986f33e6b4ed8200207d4d1976
+    examined_sources: [33ce522c8c6005986f33e6b4ed8200207d4d1976]
     tested_at: "2026-12-12"
     command: "grep -n '_TARGETS' src/arqux/adapters/harness.py"
     channel: source
@@ -92,6 +104,7 @@ claims:
     statement_en: "The portal describes capabilities by group and does not publish exact handler, domain or coverage counts."
     evidence_type: documented
     tested_sha: not-applicable   # política editorial, no depende de una revisión del framework
+    examined_sources: []
     tested_at: "2026-12-12"
     command: "grep -rin 'handlers' --include='*.html' . (solo apariciones cualitativas)"
     channel: source
@@ -108,6 +121,7 @@ claims:
     statement_en: "The init→task sequence created first-task.txt with sha256 4340d832…c594, marked T-001 done and left a timelog notice."
     evidence_type: historical
     tested_sha: 390333913e0f071a89241187f36cc90289e7e043
+    examined_sources: [390333913e0f071a89241187f36cc90289e7e043]
     tested_at: "2026-11-20"
     command: "secuencia del tutorial vigente en esa fecha, con actor anónimo"
     channel: source
@@ -124,6 +138,7 @@ claims:
     statement_en: "Project leadership reports verified adhesion with HermesAgent, OpenCode, Command Code, Codex, Devin, Antigravity, Claude Code, Qwen Coder and Kiro."
     evidence_type: project-reported
     tested_sha: not-applicable
+    examined_sources: []
     tested_at: "2026-12-12"
     command: "none (declaración de la dirección)"
     channel: none
@@ -140,6 +155,7 @@ claims:
     statement_en: "ArqUX 1.0.0 includes Ed25519 signing (RFC 8032, pure Python) for .cortex documents —policies and evidence bundles— via arqux policy keygen/sign/verify with a SIG:signature entry."
     evidence_type: verified-in-source
     tested_sha: 33ce522c8c6005986f33e6b4ed8200207d4d1976
+    examined_sources: [33ce522c8c6005986f33e6b4ed8200207d4d1976]
     tested_at: "2026-12-12"
     command: "test -f src/arqux/signing.py && grep -n 'policy' src/arqux/cli.py"
     channel: source
@@ -156,6 +172,7 @@ claims:
     statement_en: "The CODEC-CORTEX certificate proves encoding integrity and parity of its own artifacts, not LLM understanding or general security."
     evidence_type: documented
     tested_sha: not-applicable
+    examined_sources: []
     tested_at: "2026-12-12"
     command: "read CODEC-CORTEX/bench/results/certificate.json (nivel A, codec_cortex 1.0.2-rc.1)"
     channel: none
