@@ -6,7 +6,7 @@
 # source_commit pins the framework revision the claim was checked against.
 
 version: 2
-portal_commit_baseline: 0bb970e4243408d5b8e488f33aec581ce0315cef
+portal_commit_baseline: 762c74b  # commit publicado en main el 2026-12-12
 canonical_truth: docs/TRUTH-RECONCILIATION.md (v2, 2026-12-12) — este registro la referencia y no duplica cifras exactas
 verification_note: >-
   La web instala y fija la 1.0.0 en el commit baa6fa1a, que HANDLERS.md documenta con
