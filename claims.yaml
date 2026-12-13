@@ -292,12 +292,12 @@ claims:
     statement_es: "La página de ediciones no publica precios, monedas ni fechas de disponibilidad."
     statement_en: "The editions page publishes no prices, currencies or availability dates."
     evidence_type: verified-in-execution
-    tested_sha: "3d40c8f"
-    examined_sources: ["3d40c8f"]
+    tested_sha: "63d11d0"
+    examined_sources: ["63d11d0"]
     tested_at: "2026-12-13"
     command: "grep -nE '[€$£]|/mes|per month|Q[1-4] 20' editions/index.html es/ediciones/index.html"
     channel: source
-    conditions: "Portal en 3d40c8f; guarda en tests/t35_ediciones.py"
+    conditions: "Portal en 63d11d0; guarda en tests/t35_ediciones.py"
     result: "0 coincidencias"
     evidence_url: "internal"
     scope: "Solo la página de ediciones; el resto del portal no se evalúa aquí."

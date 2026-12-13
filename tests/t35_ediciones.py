@@ -64,6 +64,12 @@ def main():
             check(re.search(pat, html) is None, f"{lang}: {label}")
         check("En diseño" in html or "In design" in html, f"{lang}: design state is explicit")
         check('href="/start/"' in html or 'href="/es/empezar/"' in html, f"{lang}: links to install")
+        check("nothing is uploaded by the framework" not in html and "el framework no los sube" not in html,
+              f"{lang}: data claim is limited to the local interface")
+        check("does not upload them" in html or "no los sube" in html, f"{lang}: local interface does not upload")
+        desc = re.search(r'<meta name="description" content="([^"]*)"', html)
+        check(desc and ("will add" in desc.group(1) or "añadirán" in desc.group(1)),
+              f"{lang}: description states the future in future tense")
 
     en = fetch(PAGES["en"][0])
     es = fetch(PAGES["es"][0])
