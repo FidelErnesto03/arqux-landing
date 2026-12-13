@@ -83,6 +83,14 @@ def main():
         check(page.locator(".ax-num").count() == 3, "three numbered steps")
         ctx.close()
 
+        ctx = browser.new_context(java_script_enabled=False, viewport={"width": 1440, "height": 900})
+        page = ctx.new_page()
+        for route in ("/you/", "/agents/", "/es/proyectos/"):
+            page.goto(BASE + route, wait_until="domcontentloaded")
+            check(page.locator(".ax-flow").is_visible(), f"component visible without JS on {route}")
+            check(page.locator(".ax-ask").count() == 1, f"request block on {route} without JS")
+        ctx.close()
+
         ctx = browser.new_context(reduced_motion="reduce", viewport={"width": 1440, "height": 900})
         page = ctx.new_page()
         page.goto(BASE + "/tests/fixtures/componente.html", wait_until="load")
