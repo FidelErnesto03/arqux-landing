@@ -1,0 +1,79 @@
+/* ArqUX · componente discursivo (funciones)
+ * Fuente: ARQUX-internal/ui/discurso/ArqUX-Portal-Prototipo.html (entrega del 2026-12-13).
+ * Clases: ax-flow, ax-intro, ax-ask, ax-path, ax-num, ax-limit, ax-check, ax-refs, ax-turn, ax-related, ax-next.
+ * Consume los tokens de mapa.css (--flow, --line, --ink, --blue) y no los redefine.
+ */
+
+/* Rejilla y columnas */
+.ax-flow{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"intro path" "ask path";grid-template-rows:auto 1fr;gap:28px clamp(35px,5.3vw,85px);align-items:start;margin:clamp(32px,5vh,65px) auto 34px}
+.ax-flow>*{min-width:0}
+.ax-intro{grid-area:intro}
+.ax-intro h1{font-size:clamp(2.2rem,3.23vw,3.1rem);margin:17px 0;letter-spacing:-.048em;text-wrap:balance}
+.ax-intro .lead{font-size:clamp(1.09rem,1.31vw,1.195rem);line-height:1.55}
+.ax-ask{grid-area:ask;border-left:3px solid var(--flow);padding:1px 0 1px 18px;margin:0}
+.ax-ask h2,.ax-path h2,.ax-turn h2{margin:0}
+.ax-ask h2,.ax-turn h2{font-size:.935rem;letter-spacing:-.012em;color:#974900}
+.ax-ask p{color:var(--ink);line-height:1.52;margin-top:6px}
+
+/* Tarjeta del proceso */
+.ax-path{grid-area:path;position:relative;background:linear-gradient(137deg,#fff 32%,#f3f7fb);border:1px solid #d6e1eb;box-shadow:0 15px 38px -24px #173d6330,inset 0 0 0 3px #fff;border-radius:21px;padding:clamp(22px,2.15vw,34px);overflow-wrap:anywhere}
+.ax-path h2{font-size:1.36rem;text-wrap:balance}
+.ax-path ol{margin:21px 0 16px;list-style:none;padding:0;counter-reset:stage}
+.ax-path li{position:relative;padding:0 0 18px 48px;counter-increment:stage;line-height:1.37}
+.ax-path li:last-child{padding-bottom:0}
+.ax-path .ax-num:before{content:counter(stage,decimal-leading-zero);display:grid;place-items:center;position:absolute;top:0;left:0;width:32px;height:32px;color:var(--blue);border:1px solid #ccdae6;background:white;border-radius:50%;font-size:.81rem;font-weight:700;font-variant-numeric:tabular-nums}
+.ax-path li:not(:last-child):after{content:"";position:absolute;width:1px;background:#b7cada;top:34px;left:16px;bottom:0}
+.ax-path li:last-child .ax-num:before{color:#8a4300;background:#fff5e7;border-color:#edba6e}
+.ax-path p,.ax-turn p,.ax-related{font-size:.99rem;line-height:1.5}
+.ax-path li p{margin-top:3px}
+
+/* Límite y detalle plegable */
+.ax-path .ax-limit{border-top:1px solid var(--line);padding-top:15px;font-size:.94rem;color:#294760}
+.ax-path code,.ax-next code{color:#23455e;font:.915em/1.45 ui-monospace,monospace;letter-spacing:-.025em;overflow-wrap:anywhere}
+.ax-check{margin-top:9px}
+.ax-check summary{display:flex;gap:16px;align-items:center;justify-content:space-between;cursor:pointer;font-weight:700;min-height:44px;color:#924500;list-style:none}
+.ax-check summary::-webkit-details-marker{display:none}
+.ax-check summary span:after{content:"+";font-size:1.35rem;font-weight:400}
+.ax-check[open] summary span:after{content:"−"}
+.ax-check summary:focus-visible,.ax-turn:focus-visible,.ax-related a:focus-visible{outline:3px solid #2c608c;outline-offset:4px;border-radius:4px}
+.ax-check pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#10283f;margin:8px 0 13px;padding:14px 16px;border-radius:10px}
+.ax-check pre code{color:white}
+.ax-check .ax-refs,.ax-related{display:flex;align-items:baseline;gap:9px 18px;flex-wrap:wrap;margin-top:15px}
+.ax-refs a,.ax-related a{padding-block:7px}
+.ax-refs a{color:#325d81;text-decoration:underline;text-underline-offset:4px;font-weight:700}
+
+/* Continuidad: caso y tema siguiente */
+.ax-turn{display:flex;align-items:center;gap:14px 30px;justify-content:space-between;padding:19px 0;border-top:1px solid var(--line)}
+.ax-turn p{margin-top:5px;color:var(--ink);max-width:74ch}
+.ax-turn span{color:#974900;font-weight:700;flex:none}
+.ax-turn:hover span,.ax-turn:focus-visible span{text-decoration:underline;text-underline-offset:4px}
+.ax-related{padding:17px 0;border-top:1px solid var(--line)}
+.ax-related a,.ax-next a{color:#325d81;text-decoration:underline;text-underline-offset:4px;font-weight:700}
+.ax-next .ref{margin-top:12px}
+
+/* Móvil y tableta */
+@media(max-width:850px){
+.ax-flow{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "path" "ask";gap:24px;margin:26px auto}
+.ax-intro h1{font-size:clamp(1.9rem,5.7vw,2.32rem);margin:13px 0}
+.ax-turn{align-items:flex-start;flex-direction:column}
+.ax-turn span{min-height:32px}
+}
+@media(max-width:520px){
+.ax-path{padding:19px 16px 11px;border-radius:16px}
+.ax-path li{padding:0 0 16px 39px}
+.ax-path .ax-num:before{width:27px;height:27px;font-size:.77rem}
+.ax-path li:not(:last-child):after{top:29px;left:14px}
+}
+
+/* Impresión */
+@media print{
+.ax-flow{display:block}
+.ax-path{margin:18px 0;box-shadow:none}
+.ax-check>*{display:block}
+.ax-check pre code{color:black}
+}
+
+/* Movimiento reducido */
+@media (prefers-reduced-motion: reduce){
+.ax-flow,.ax-intro,.ax-ask,.ax-path,.ax-check,.ax-turn,.ax-related,.ax-next{transition:none!important;animation:none!important}
+}
