@@ -131,17 +131,25 @@ function announce(text){
  clearTimeout(timer);$('#notice').textContent=text;
  timer=setTimeout(()=>$('#notice').textContent='',2800);
 }
-document.querySelectorAll('.copy').forEach(btn=>{
+document.querySelectorAll('button.copy, button.copy-btn').forEach(btn=>{
+ const label=btn.querySelector('span')||btn;
+ const original=label.textContent;
  btn.onclick=async()=>{
   const code=btn.parentNode.querySelector('code');
+  const text=btn.dataset.copy||(code?code.textContent:'');
+  if(!text)return;
   try{
-   await navigator.clipboard.writeText(code.textContent);
-   announce((isEnglish?'Commands copied':'Comandos copiados'));
+   await navigator.clipboard.writeText(text);
+   label.textContent=isEnglish?'Copied':'Copiados';
+   announce(isEnglish?'Commands copied':'Comandos copiados');
   }catch{
-   const range=document.createRange();range.selectNodeContents(code);
-   getSelection().removeAllRanges();getSelection().addRange(range);
-   announce((isEnglish?'Text selected. Use Copy on your device.':'Texto seleccionado. Usa la opción Copiar de tu dispositivo.'));
+   if(code){
+    const range=document.createRange();range.selectNodeContents(code);
+    getSelection().removeAllRanges();getSelection().addRange(range);
+   }
+   announce(isEnglish?'Text selected. Use Copy on your device.':'Texto seleccionado. Usa la opción Copiar de tu dispositivo.');
   }
+  setTimeout(()=>{label.textContent=original},2000);
  }
 });
 if(pause){
