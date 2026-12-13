@@ -13,27 +13,195 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/"/>
   </url>
   <url>
+    <loc>https://arqux.ai/topics/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/topics/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/indice/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/topics/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/indice/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/topics/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/indice/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/topics/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/you/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/you/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/tu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/you/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/tu/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/you/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/tu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/you/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/workspace/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/workspace/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/espacio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/workspace/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/espacio/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/workspace/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/espacio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/workspace/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/agents/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/agents/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/agentes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/agents/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/agentes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/agents/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/agentes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/agents/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/define/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/define/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/definir/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/define/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/definir/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/define/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/definir/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/define/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/execute/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/execute/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/ejecutar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/execute/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/ejecutar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/execute/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/ejecutar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/execute/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/verify/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/verify/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/verificar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/verify/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/verificar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/verify/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/verificar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/verify/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/memory/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/memory/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/memoria/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/memory/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/memoria/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/memory/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/memoria/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/memory/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/sessions/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/sessions/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/sesiones/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/sessions/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/sesiones/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/sessions/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/sesiones/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/sessions/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/projects/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/projects/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/proyectos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/projects/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/proyectos/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/projects/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/proyectos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/projects/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/walkthrough/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/walkthrough/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/caso/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/walkthrough/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/caso/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/walkthrough/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/caso/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/walkthrough/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/walkthrough/handoff/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/walkthrough/handoff/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/caso/relevo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/walkthrough/handoff/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/caso/relevo/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/walkthrough/handoff/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/caso/relevo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/walkthrough/handoff/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/walkthrough/evidence/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/walkthrough/evidence/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/caso/prueba/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/walkthrough/evidence/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/caso/prueba/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/walkthrough/evidence/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/caso/prueba/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/walkthrough/evidence/"/>
+  </url>
+  <url>
     <loc>https://arqux.ai/reference/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/"/>
   </url>
   <url>
     <loc>https://arqux.ai/es/referencia/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/"/>
   </url>
   <url>
     <loc>https://arqux.ai/start/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/start/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/empezar/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/start/"/>
   </url>
   <url>
     <loc>https://arqux.ai/es/empezar/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/start/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/empezar/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/start/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/personal/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/personal/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/personal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/personal/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/personal/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/personal/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/personal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/personal/"/>
   </url>
 </urlset>
