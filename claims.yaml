@@ -1,34 +1,39 @@
-# Central claims registry — ArqUX portal (audit contract T07).
+# Central claims registry — ArqUX portal.
 # Every public claim about the framework must be traceable to one entry here.
-# evidence_type categories:
-#   verified-in-execution | verified-in-source | project-reported |
-#   documented | pending
-# source_commit pins the framework revision the claim was checked against.
+#
+# evidence_policy: each claim carries the exact revision tested, the date, the
+# command that reproduces it, the channel it applies to, its conditions and the
+# result observed. A claim without those fields is not publishable.
+#
+# canonical_truth: the normative reconciliation document lives in the governance
+# project (Proyecto_X/docs/TRUTH-RECONCILIATION.md, v2, 2026-12-12). It is
+# internal and is not published in this repository; the public surface is this
+# registry and the documentation it links to.
 
-version: 2
-portal_commit_baseline: 762c74b  # commit publicado en main el 2026-12-12
-canonical_truth: docs/TRUTH-RECONCILIATION.md (v2, 2026-12-12) — este registro la referencia y no duplica cifras exactas
-verification_note: >-
-  La web instala y fija la 1.0.0 en el commit baa6fa1a, que HANDLERS.md documenta con
-  140 handlers y 21 dominios; TRUTH-RECONCILIATION v2 mide 616f6f0 (139/21), un commit
-  anterior. Re-medir TRUTH contra baa6fa1a queda como deuda declarada, igual que
-  re-verificar las fichas de proyección y firma, que conservan su pin de origen 3903339.
-  El portal no publica cifras exactas de handlers.
+version: 3
+portal_commit_baseline: 591969903880598f423cd3dff6e80c91392f91a6   # last published commit (web-1.0.1)
 framework:
   repo: https://github.com/FidelErnesto03/arqux
   source_version: "1.0.0"
-  source_commit: baa6fa1a2834a70892054746c846b5438b1c21d7
-  master_commit_audited: baa6fa1a2834a70892054746c846b5438b1c21d7   # verificado en esta revision
-  tracking: master   # los enlaces del portal siguen siempre el ultimo commit del repositorio
-  pypi_latest_observed: "0.9.0"   # 1.0.0 NOT published as of 2026-12-12
+  tracking: master            # the portal's links always follow the latest commit
+  tested_sha: 33ce522c8c6005986f33e6b4ed8200207d4d1976
+  tested_at: "2026-12-12"
+  pypi_latest_observed: "0.9.0"
+  pypi_checked_at: "2026-12-12"
 
 claims:
   - claim_id: arqux_public_version_1_0_0
     component: arqux-framework
-    statement_es: "El sitio presenta ArqUX 1.0.0 como versión pública objetivo; la instalación declarada entrega esa versión desde la fuente fijada."
-    statement_en: "The site presents ArqUX 1.0.0 as the public target version; the declared install channel delivers that version from the pinned source."
+    statement_es: "El sitio presenta ArqUX 1.0.0 como versión objetivo; la instalación declarada entrega esa versión desde el código fuente."
+    statement_en: "The site presents ArqUX 1.0.0 as the target version; the declared install delivers that version from source."
     evidence_type: verified-in-execution
-    evidence: "venv limpio + pip install -e @3903339 -> `arqux --version` = 1.0.0 (2026-11-20)"
+    tested_sha: 33ce522c8c6005986f33e6b4ed8200207d4d1976
+    tested_at: "2026-12-12"
+    command: "git clone <repo> && python3 -m venv .venv && . .venv/bin/activate && pip install ./arqux && arqux --version"
+    channel: source
+    conditions: "Linux, Python 3.12, clean virtualenv, network for dependencies"
+    result: "arqux 1.0.0"
+    evidence_url: "https://github.com/FidelErnesto03/arqux/blob/master/docs/en/tutorial/inicio-rapido.md"
     scope: "Instalación desde código fuente; PyPI no publica 1.0.0 todavía."
     status: verified-in-execution
     surface: ["/", "/es/", "/start/", "/es/empezar/"]
@@ -38,69 +43,125 @@ claims:
     statement_es: "PyPI ofrece hoy arqux 0.9.0; 1.0.0 aún no está publicada en el índice público."
     statement_en: "PyPI currently serves arqux 0.9.0; 1.0.0 is not yet published to the public index."
     evidence_type: verified-in-execution
-    evidence: "pypi.org/pypi/arqux/json -> releases hasta 0.9.0 (+rc1-3); sin 1.0.0 (2026-11-20)"
-    scope: "Estado del índice al momento de la auditoría; puede cambiar antes del lanzamiento."
+    tested_sha: not-applicable
+    tested_at: "2026-12-12"
+    command: "curl -s https://pypi.org/pypi/arqux/json"
+    channel: pypi
+    conditions: "Estado del índice público en el momento de la lectura"
+    result: "version 0.9.0; releases hasta 0.9.0; sin 1.0.0"
+    evidence_url: "https://pypi.org/project/arqux/"
+    scope: "Estado del índice observado; puede cambiar antes del lanzamiento."
     status: verified-in-execution
     surface: ["/start/", "/es/empezar/"]
 
+  - claim_id: arqux_governed_define_chain
+    component: arqux-framework
+    statement_es: "Una persona puede registrar un proyecto, crear un ciclo, sintetizar su manifiesto y crear el primer blueprint con los comandos publicados."
+    statement_en: "One person can register a project, create a cycle, synthesise its manifest and create the first blueprint with the published commands."
+    evidence_type: verified-in-execution
+    tested_sha: 33ce522c8c6005986f33e6b4ed8200207d4d1976
+    tested_at: "2026-12-12"
+    command: "arqux init; arqux project init name=mi-proyecto; arqux cycle create name=CICLO-01; arqux call cycle.synthesize cycle_id=CYCLE-01 content='…'; arqux call blueprint.create obj='First test blueprint'"
+    channel: source
+    conditions: "ARQUX_AGENT_ID y ARQUX_AGENT_ROLE=governor definidos; proyecto recién creado"
+    result: "workspace.init ok · brain.cortex 4.522 B · cycle_id=CYCLE-01 · sections_written=1..9 · BLP-001 draft con 19 marcadores"
+    evidence_url: "https://github.com/FidelErnesto03/arqux/blob/master/docs/en/tutorial/inicio-rapido.md"
+    scope: "La síntesis con contenido masivo emite aviso de obsolescencia; la ruta sancionada es cycle.update(section=N)."
+    status: verified-in-execution
+    surface: ["/define/", "/es/definir/"]
+
   - claim_id: arqux_native_projection_targets
     component: arqux-framework
-    source_version: "1.0.0"
-    source_commit: 390333913e0f071a89241187f36cc90289e7e043
-    statement_es: "ArqUX genera/sincroniza proyecciones nativas del kernel: AGENTS.md, CLAUDE.md, GEMINI.md y .opencode/instructions.md."
-    statement_en: "ArqUX renders/syncs native kernel projections: AGENTS.md, CLAUDE.md, GEMINI.md and .opencode/instructions.md."
+    statement_es: "ArqUX genera y sincroniza proyecciones nativas del kernel: AGENTS.md, CLAUDE.md, GEMINI.md y .opencode/instructions.md."
+    statement_en: "ArqUX renders and syncs native kernel projections: AGENTS.md, CLAUDE.md, GEMINI.md and .opencode/instructions.md."
     evidence_type: verified-in-source
-    source_path: src/arqux/adapters/harness.py
-    scope: "Cuatro targets implementados; no equivalen al total de harnesses que pueden adherirse."
+    tested_sha: 33ce522c8c6005986f33e6b4ed8200207d4d1976
+    tested_at: "2026-12-12"
+    command: "grep -n '_TARGETS' src/arqux/adapters/harness.py"
+    channel: source
+    conditions: "Inspección de código, no ejecución"
+    result: "_TARGETS = (AGENTS.md, CLAUDE.md, GEMINI.md, .opencode/instructions.md)"
+    evidence_url: "https://github.com/FidelErnesto03/arqux/blob/master/src/arqux/adapters/harness.py#L21"
+    scope: "Cuatro destinos implementados; no equivalen al total de harnesses que pueden adherirse."
     status: verified-in-source
     surface: ["/agents/", "/es/agentes/"]
 
   - claim_id: arqux_capability_language
     component: arqux-framework
-    statement_es: "El portal describe capacidades por grupos y no publica cifras exactas de handlers, dominios ni cobertura; esas cifras viven únicamente en docs/TRUTH-RECONCILIATION.md §2."
-    statement_en: "The portal describes capabilities by group and does not publish exact handler, domain or coverage counts; those figures live only in docs/TRUTH-RECONCILIATION.md §2."
+    statement_es: "El portal describe capacidades por grupos y no publica cifras exactas de handlers, dominios ni cobertura."
+    statement_en: "The portal describes capabilities by group and does not publish exact handler, domain or coverage counts."
     evidence_type: documented
-    source_path: docs/TRUTH-RECONCILIATION.md
-    scope: "Cifras internas de la fuente medida; el lenguaje público usa grupos de capacidad (decisión de CLAIMS-REGISTRY §1)."
+    tested_sha: 33ce522c8c6005986f33e6b4ed8200207d4d1976
+    tested_at: "2026-12-12"
+    command: "grep -rin 'handlers' --include='*.html' . (solo apariciones cualitativas)"
+    channel: source
+    conditions: "Política editorial de CLAIMS-REGISTRY §1"
+    result: "0 cifras exactas en las 53 páginas HTML"
+    evidence_url: "internal policy"
+    scope: "Cifras internas de la fuente medida; el lenguaje público usa grupos de capacidad."
     status: documented
     surface: ["/reference/", "/es/referencia/"]
 
   - claim_id: arqux_first_task_reproduced
     component: arqux-framework
-    statement_es: "La secuencia init→task crea first-task.txt con sha256 4340d832…c594, marca T-001 done, registra PULSE SES001-E0002 y deja aviso de timelog pendiente."
-    statement_en: "The init→task sequence creates first-task.txt with sha256 4340d832…c594, marks T-001 done, records PULSE SES001-E0002 and leaves a pending timelog notice."
-    evidence_type: verified-in-execution
-    evidence: "Ejecución real en /tmp/arqux-first con venv @3903339, 2026-11-20; salida idéntica a la publicada."
-    scope: "Alcance CLI sin identidad resuelta (agent=anonymous); el aviso de timelog es comportamiento real, no error."
-    status: verified-in-execution
-    surface: ["/start/", "/es/empezar/"]
+    statement_es: "La secuencia init→task creaba first-task.txt con sha256 4340d832…c594, marcaba T-001 done y dejaba aviso de timelog."
+    statement_en: "The init→task sequence created first-task.txt with sha256 4340d832…c594, marked T-001 done and left a timelog notice."
+    evidence_type: historical
+    tested_sha: 390333913e0f071a89241187f36cc90289e7e043
+    tested_at: "2026-11-20"
+    command: "secuencia del tutorial vigente en esa fecha, con actor anónimo"
+    channel: source
+    conditions: "Actor sin identidad resuelta; tutorial anterior al actual"
+    result: "Reproducido entonces; no corresponde al tutorial vigente"
+    evidence_url: "https://github.com/FidelErnesto03/arqux/tree/master/docs"
+    scope: "Registro histórico. El tutorial actual recorre espacio, proyecto, ciclo y blueprint; esta ficha no respalda ninguna afirmación pública."
+    status: historical
+    surface: []
 
   - claim_id: harness_adhesion_project_reported
     component: harness-compatibility
     statement_es: "La dirección declara adhesión probada en HermesAgent, OpenCode, Command Code, Codex, Devin, Antigravity, Claude Code, Qwen Coder y Kiro."
     statement_en: "Project leadership reports verified adhesion with HermesAgent, OpenCode, Command Code, Codex, Devin, Antigravity, Claude Code, Qwen Coder and Kiro."
     evidence_type: project-reported
-    scope: "Declaración de la dirección; fichas técnicas de prueba por harness pendientes de publicación. No equivale a proyección nativa ni a MCP automático."
+    tested_sha: not-applicable
+    tested_at: "2026-12-12"
+    command: "none (declaración de la dirección)"
+    channel: none
+    conditions: "Sin fichas técnicas publicadas por harness"
+    result: "No verificado de forma independiente"
+    evidence_url: "internal"
+    scope: "Declaración de la dirección; no equivale a proyección nativa ni a MCP automático."
     status: project-reported
     surface: ["/agents/", "/es/agentes/", "/reference/", "/es/referencia/"]
 
   - claim_id: arqux_policy_signing_ed25519
     component: arqux-framework
-    source_version: "1.0.0"
-    source_commit: 390333913e0f071a89241187f36cc90289e7e043
-    statement_es: "ArqUX 1.0.0 incluye firma Ed25519 (RFC 8032, Python puro) para documentos .cortex — políticas y bundles de evidencia — mediante arqux policy keygen/sign/verify con entrada SIG:signature."
-    statement_en: "ArqUX 1.0.0 includes Ed25519 signing (RFC 8032, pure Python) for .cortex documents — policies and evidence bundles — via arqux policy keygen/sign/verify with a SIG:signature entry."
+    statement_es: "ArqUX 1.0.0 incluye firma Ed25519 (RFC 8032, Python puro) para documentos .cortex —políticas y bundles de evidencia— mediante arqux policy keygen/sign/verify con entrada SIG:signature."
+    statement_en: "ArqUX 1.0.0 includes Ed25519 signing (RFC 8032, pure Python) for .cortex documents —policies and evidence bundles— via arqux policy keygen/sign/verify with a SIG:signature entry."
     evidence_type: verified-in-source
-    source_path: src/arqux/signing.py + src/arqux/cli.py (cmd_policy group)
-    scope: "La firma cubre solo los documentos que el usuario decide firmar; la custodia de la clave es del usuario. Los manifiestos sellados (seal.cortex) y las proyecciones siguen siendo hash SHA-256 — detectan cambio, no prueban identidad."
+    tested_sha: 33ce522c8c6005986f33e6b4ed8200207d4d1976
+    tested_at: "2026-12-12"
+    command: "test -f src/arqux/signing.py && grep -n 'policy' src/arqux/cli.py"
+    channel: source
+    conditions: "Inspección de código, no ejecución de una firma"
+    result: "signing.py presente; grupo policy en la CLI"
+    evidence_url: "https://github.com/FidelErnesto03/arqux/blob/master/src/arqux/signing.py"
+    scope: "La firma cubre solo los documentos que el usuario decide firmar; la custodia de la clave es del usuario. Manifiestos sellados y proyecciones siguen siendo hash SHA-256: detectan cambio, no prueban identidad."
     status: verified-in-source
     surface: ["/verify/", "/es/verificar/", "/personal/", "/es/personal/"]
 
   - claim_id: codec_cortex_certificate_scope
     component: codec-cortex
-    statement_es: "El certificado de CODEC-CORTEX prueba integridad/paridad de codificación de sus propios artefactos, no comprensión de LLM ni seguridad general."
-    statement_en: "The CODEC-CORTEX certificate proves encoding integrity/parity of its own artifacts, not LLM understanding or general security."
+    statement_es: "El certificado de CODEC-CORTEX prueba integridad y paridad de codificación de sus propios artefactos, no comprensión de LLM ni seguridad general."
+    statement_en: "The CODEC-CORTEX certificate proves encoding integrity and parity of its own artifacts, not LLM understanding or general security."
     evidence_type: documented
+    tested_sha: not-applicable
+    tested_at: "2026-12-12"
+    command: "read CODEC-CORTEX/bench/results/certificate.json (nivel A, codec_cortex 1.0.2-rc.1)"
+    channel: none
+    conditions: "Documento del componente, no del framework"
+    result: "Certificado de nivel A del formato"
+    evidence_url: "https://github.com/FidelErnesto03/codec-cortex"
     scope: "Componente separado del framework; sus métricas no se extrapolan a ArqUX."
     status: documented
     surface: ["/verify/", "/es/verificar/", "/reference/", "/es/referencia/"]

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Get started · ArqUX</title><meta name="description" content="ArqUX is an open-source framework for governing your projects with AI agents. Set limits, preserve decisions and review the evidence.">
+<title>Get started · ArqUX</title><meta name="description" content="Install ArqUX 1.0 from source, set your identity, create the workspace and register your first project, in four steps tested end to end.">
 <link rel="icon" href="/assets/arqux-map/marca.svg"><link rel="preload" href="/assets/arqux-map/inter-700.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/assets/arqux-map/mapa.css"><script defer src="/assets/arqux-map/mapa.js"></script><meta name="theme-color" content="#0b1d31">
 <link rel="canonical" href="https://arqux.ai/start/">
@@ -8,7 +8,7 @@
 <link rel="alternate" hreflang="es" href="https://arqux.ai/es/empezar/">
 <link rel="alternate" hreflang="x-default" href="https://arqux.ai/start/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://arqux.ai/start/">
-<meta property="og:title" content="Get started · ArqUX"><meta property="og:description" content="ArqUX is an open-source framework for governing your projects with AI agents. Set limits, preserve decisions and review the evidence.">
+<meta property="og:title" content="Get started · ArqUX"><meta property="og:description" content="Install ArqUX 1.0 from source, set your identity, create the workspace and register your first project, in four steps tested end to end.">
 <meta property="og:image" content="https://arqux.ai/assets/arqux-map/espacio.webp">
 </head>
 <body data-page="empezar" class="inside page-empezar"><a href="#contenido" class="skip">Skip to content</a>
@@ -19,7 +19,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install ./arqux
 arqux --version</code></pre><button aria-label="Copy commands" type="button" class="copy"><svg aria-hidden="true" class="ic copy" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V4q0-1 1-1h12v1"/></svg><span>Copy</span></button></div><p>Check that the installed version is 1.0.0 before continuing.</p></section><section><h2>Set your identity</h2><div class="snippet"><pre><code>export ARQUX_AGENT_ID=alfred
-export ARQUX_AGENT_ROLE=governor</code></pre><button aria-label="Copy commands" type="button" class="copy"><svg aria-hidden="true" class="ic copy" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V4q0-1 1-1h12v1"/></svg><span>Copy</span></button></div><p>Governed operations need a named actor, and registering a project is governor-only. Without these two variables, <code>arqux init</code> stops with <code>NO_IDENTITY</code> and <code>arqux project init</code> with <code>PERMISSION_DENIED</code>.</p></section><section><h2>Create your workspace</h2><div class="snippet"><pre><code>mkdir mi-espacio
+export ARQUX_AGENT_ROLE=governor</code></pre><button aria-label="Copy commands" type="button" class="copy"><svg aria-hidden="true" class="ic copy" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V4q0-1 1-1h12v1"/></svg><span>Copy</span></button></div><p>Creating your workspace needs a named actor; registering the project needs the governor role. This example sets both before you start. Without <code>ARQUX_AGENT_ID</code>, <code>arqux init</code> stops with <code>NO_IDENTITY</code>. Without the governor role, <code>arqux project init</code> stops with <code>PERMISSION_DENIED</code>.</p></section><section><h2>Create your workspace</h2><div class="snippet"><pre><code>mkdir mi-espacio
 cd mi-espacio
 arqux init</code></pre><button aria-label="Copy commands" type="button" class="copy"><svg aria-hidden="true" class="ic copy" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V4q0-1 1-1h12v1"/></svg><span>Copy</span></button></div><p>You’ll find the instructions in <code>AGENTS.md</code> and the governance files in .arqux/.</p></section><section><h2>Register a project</h2><div class="snippet"><pre><code>mkdir mi-proyecto
 cd mi-proyecto
