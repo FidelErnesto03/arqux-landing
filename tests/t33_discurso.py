@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Contrato del componente discursivo (BLP-001) y controlador de copia.
+
+Cubre: hoja servida y enlazada, once clases del prototipo, tokens no
+redefinidos, movimiento reducido, componente legible sin JavaScript sobre la
+página de prueba, y copia real (botón, icono y etiqueta) en el quickstart.
+
+Requiere `python3 -m http.server 8137` en la raíz del portal.
+"""
+import pathlib
+import re
+import sys
+import urllib.error
+import urllib.request
+
+from playwright.sync_api import sync_playwright
+
+BASE = "http://127.0.0.1:8137"
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SHEET = ROOT / "assets" / "arqux-map" / "funciones.css"
+JS = ROOT / "assets" / "arqux-map" / "mapa.js"
+LEGACY = ROOT / "assets" / "app.js"
+CLASSES = ["ax-flow", "ax-intro", "ax-ask", "ax-path", "ax-num", "ax-limit",
+           "ax-check", "ax-refs", "ax-turn", "ax-related", "ax-next"]
+
+total = failures = 0
+
+
+def check(ok, label):
+    global total, failures
+    total += 1
+    if not ok:
+        failures += 1
+        print(f"FAIL {label}")
+
+
+def status(url):
+    try:
+        with urllib.request.urlopen(url, timeout=6) as r:
+            return r.status
+    except urllib.error.HTTPError as e:
+        return e.code
+    except Exception:
+        return 0
+
+
+def main():
+    check(SHEET.exists(), "funciones.css exists")
+    css = SHEET.read_text(encoding="utf-8")
+    for name in CLASSES:
+        check(re.search(r"\." + re.escape(name) + r"\b", css) is not None, f"class {name} defined")
+    for token in ("--flow:", "--line:", "--ink:", "--blue:"):
+        check(token not in css, f"token {token} not redefined")
+    check("@media (prefers-reduced-motion: reduce)" in css, "reduced motion rule present")
+    check(status(BASE + "/assets/arqux-map/funciones.css") == 200, "sheet served 200")
+
+    for page in ("/start/", "/es/empezar/"):
+        html = urllib.request.urlopen(BASE + page, timeout=6).read().decode("utf-8", "replace")
+        check('href="/assets/arqux-map/funciones.css"' in html, f"sheet linked on {page}")
+        check("assets/style.css" not in html, f"no second style system on {page}")
+
+    js = JS.read_text(encoding="utf-8")
+    check("button.copy, button.copy-btn" in js, "handler binds button.copy and .copy-btn")
+    check("dataset.copy" in js, "handler reads dataset.copy")
+    check(LEGACY.exists() and ".copy-btn" in LEGACY.read_text(encoding="utf-8"),
+          "legacy .copy-btn block preserved in app.js")
+
+    with sync_playwright() as p:
+        try:
+            browser = p.chromium.launch(channel="chrome")
+        except Exception:
+            browser = p.chromium.launch()
+
+        ctx = browser.new_context(java_script_enabled=False, viewport={"width": 1440, "height": 900})
+        page = ctx.new_page()
+        page.goto(BASE + "/tests/fixtures/componente.html", wait_until="domcontentloaded")
+        check(page.locator(".ax-flow").is_visible(), "component visible without JavaScript")
+        check(page.eval_on_selector(".ax-flow", "e => getComputedStyle(e).display") == "grid",
+              "ax-flow lays out as grid without JavaScript")
+        check(page.locator("details.ax-check").count() == 1, "ax-check is a native details")
+        page.locator(".ax-check summary").click()
+        check(page.locator(".ax-check pre code").is_visible(), "details opens without JavaScript")
+        check(page.locator(".ax-num").count() == 3, "three numbered steps")
+        ctx.close()
+
+        ctx = browser.new_context(reduced_motion="reduce", viewport={"width": 1440, "height": 900})
+        page = ctx.new_page()
+        page.goto(BASE + "/tests/fixtures/componente.html", wait_until="load")
+        check(page.locator(".ax-flow").is_visible(), "component visible with reduced motion")
+        check(page.eval_on_selector(".ax-flow", "e => getComputedStyle(e).transitionDuration")
+              in ("0s", ""), "reduced motion nulls transition")
+        ctx.close()
+
+        for route, copied in (("/start/", "Copied"), ("/es/empezar/", "Copiados")):
+            ctx = browser.new_context(permissions=["clipboard-read", "clipboard-write"],
+                                      viewport={"width": 1440, "height": 900})
+            page = ctx.new_page()
+            errors = []
+            page.on("pageerror", lambda e: errors.append(str(e)))
+            page.goto(BASE + route, wait_until="load")
+            buttons = page.locator("button.copy")
+            check(buttons.count() == 4, f"four copy buttons on {route} (got {buttons.count()})")
+            expected = page.locator("button.copy").first.locator("xpath=..").locator("code").inner_text()
+            buttons.first.click()
+            page.wait_for_timeout(250)
+            check(page.evaluate("navigator.clipboard.readText()") == expected,
+                  f"clipboard matches block on {route}")
+            check(page.locator("#notice").inner_text().strip() != "", f"status announced on {route}")
+            check(buttons.first.inner_text().strip() == copied, f"label confirms copy on {route}")
+            page.wait_for_timeout(1900)
+            check(buttons.first.inner_text().strip() in ("Copy", "Copiar"),
+                  f"label restored on {route}")
+            page.locator("button.copy svg").first.click()
+            page.wait_for_timeout(250)
+            check(not errors, f"no page errors on {route}: {errors[:2]}")
+            ctx.close()
+
+        browser.close()
+
+    print(f"TOTAL {total} FAILURES {failures}")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

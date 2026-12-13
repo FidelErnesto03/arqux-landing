@@ -123,6 +123,23 @@ def main():
         check(page.locator("a[href='/you/']").count() >= 1, "reduced motion keeps navigation")
         ctx.close()
 
+        ctx = browser.new_context(permissions=["clipboard-read", "clipboard-write"],
+                                  viewport={"width": 1440, "height": 900})
+        page = ctx.new_page()
+        errs = []
+        page.on("pageerror", lambda e: errs.append(str(e)))
+        page.goto(BASE + "/start/", wait_until="load")
+        btn = page.locator("button.copy").first
+        expected = btn.locator("xpath=..").locator("code").inner_text()
+        btn.click()
+        page.wait_for_timeout(250)
+        check(page.evaluate("navigator.clipboard.readText()") == expected,
+              "copy button copies the block")
+        page.locator("button.copy svg").first.click()
+        page.wait_for_timeout(250)
+        check(not errs, f"copy icon raises no page error: {errs[:1]}")
+        ctx.close()
+
         for width in (320, 375, 768, 1024, 1440):
             page = browser.new_page(viewport={"width": width, "height": 900})
             page.goto(BASE + "/", wait_until="networkidle")

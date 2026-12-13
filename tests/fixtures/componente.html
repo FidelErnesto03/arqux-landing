@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Componente discursivo — página de prueba</title>
+<link rel="stylesheet" href="/assets/arqux-map/mapa.css">
+<link rel="stylesheet" href="/assets/arqux-map/funciones.css">
+</head>
+<body>
+<main class="wrap page">
+<div class="ax-flow">
+  <div class="ax-intro">
+    <h1>¿Terminó la tarea o pasó la prueba?</h1>
+    <p class="lead">Una tarea puede estar terminada con la evidencia pendiente; el criterio es lo que se decide aparte.</p>
+  </div>
+  <section class="ax-path" aria-labelledby="ax-stages">
+    <h2 id="ax-stages">Cómo lo hace ArqUX</h2>
+    <ol role="list">
+      <li><span class="ax-num"></span><strong>El agente ejecuta y registra</strong><p>La tarea queda en el registro con su estado.</p></li>
+      <li><span class="ax-num"></span><strong>La prueba se adjunta</strong><p>El resultado queda junto a la tarea.</p></li>
+      <li><span class="ax-num"></span><strong>La persona contrasta</strong><p>Compara el original con el criterio y decide.</p></li>
+    </ol>
+    <p class="ax-limit">Una tarea terminada puede tener evidencia pendiente; un evento no demuestra el criterio.</p>
+    <details class="ax-check">
+      <summary>Ver la consulta técnica <span></span></summary>
+      <pre><code>arqux blueprint read BLP-001 --format hcortex</code></pre>
+      <div class="ax-refs"><a href="/reference/">Referencia</a></div>
+    </details>
+  </section>
+  <section class="ax-ask">
+    <h2>Puedes pedir</h2>
+    <p>Muéstrame qué probaste, dónde está el resultado y qué criterio queda sin demostrar.</p>
+  </section>
+</div>
+<a class="ax-turn" href="/walkthrough/"><div><h2>Walkthrough · El caso</h2><p>De la tarea al criterio, paso a paso.</p></div><span>Ver el caso →</span></a>
+<nav class="ax-related" aria-label="Funciones de este paso">
+  <strong>Cómo lo hace ArqUX</strong>
+  <a href="/verify/">Verificar</a>
+  <a href="/projects/">Entre proyectos</a>
+</nav>
+<p class="ax-next"><a href="/memory/">Siguiente: Memoria</a></p>
+</main>
+</body>
+</html>
