@@ -91,7 +91,7 @@ claims:
     statement_es: "El portal describe capacidades por grupos y no publica cifras exactas de handlers, dominios ni cobertura."
     statement_en: "The portal describes capabilities by group and does not publish exact handler, domain or coverage counts."
     evidence_type: documented
-    tested_sha: 33ce522c8c6005986f33e6b4ed8200207d4d1976
+    tested_sha: not-applicable   # política editorial, no depende de una revisión del framework
     tested_at: "2026-12-12"
     command: "grep -rin 'handlers' --include='*.html' . (solo apariciones cualitativas)"
     channel: source

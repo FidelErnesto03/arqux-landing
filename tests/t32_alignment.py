@@ -55,6 +55,11 @@ def main():
     check(len(set(descs.values())) == len(routes), f"34 distinct descriptions (got {len(set(descs.values()))})")
 
     # 2. idioma de los documentos raíz
+    expected_en_docs = {
+        "/workspace/": ["ARCHITECTURE"],
+        "/verify/": ["EVIDENCE"],
+        "/reference/": ["ARCHITECTURE", "EVIDENCE", "SECURITY", "THREAT_MODEL", "CONTRIBUTING"],
+    }
     for r in routes:
         s = page(ROOT / file_for(r))
         if r.startswith("/es/"):
@@ -63,6 +68,8 @@ def main():
         else:
             for d in ROOT_DOCS:
                 check(f"master/{d}.md" not in s, f"EN page {r} links the Spanish root doc ({d})")
+            for d in expected_en_docs.get(r, []):
+                check(f"master/docs/en/root/{d}.md" in s, f"EN page {r} links docs/en/root/{d}")
 
     # 3. quickstart: cuatro bloques y dos variables
     for path, word in (("start/index.html", "Set your identity"), ("es/empezar/index.html", "Define tu identidad")):
@@ -79,6 +86,14 @@ def main():
     for cid, body in claims:
         for field in ("tested_sha", "tested_at", "command", "conditions", "result", "evidence_type"):
             check(re.search(rf"\b{field}:", body) is not None, f"{cid}: missing {field}")
+
+    # 5. la página de error no hereda contexto de otra página
+    err = page(ROOT / "404.html")
+    check('class="language" href="/es/"' in err, "404 language switch points to the Spanish home")
+    check("aria-current" not in err, "404 marks no section as the current page")
+    check("assets/arqux-map/mapa.css" in err, "404 uses the current style system")
+    check("assets/style.css" not in err, "404 does not load the legacy stylesheet")
+    check('rel="canonical"' not in err, "404 is not canonicalised")
 
 
 def surface_checks():
