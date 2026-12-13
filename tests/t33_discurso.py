@@ -65,6 +65,27 @@ def main():
     check(LEGACY.exists() and ".copy-btn" in LEGACY.read_text(encoding="utf-8"),
           "legacy .copy-btn block preserved in app.js")
 
+    fichas = ["/you/", "/workspace/", "/agents/", "/define/", "/execute/", "/verify/",
+              "/memory/", "/sessions/", "/projects/", "/es/tu/", "/es/espacio/",
+              "/es/agentes/", "/es/definir/", "/es/ejecutar/", "/es/verificar/",
+              "/es/memoria/", "/es/sesiones/", "/es/proyectos/"]
+    scenes = ["/walkthrough/", "/walkthrough/handoff/", "/walkthrough/evidence/",
+              "/es/caso/", "/es/caso/relevo/", "/es/caso/prueba/"]
+    tables = 0
+    for route in scenes:
+        html = urllib.request.urlopen(BASE + route, timeout=6).read().decode("utf-8", "replace")
+        tables += html.count("<table")
+        check(html.count('class="ax-related"') == 1, f"one return block on {route}")
+        block = re.search(r'<nav class="ax-related".*?</nav>', html, re.S)
+        check(block is not None, f"return block is a nav on {route}")
+        for href in re.findall(r'href="([^"]+)"', block.group(0)) if block else []:
+            check(status(BASE + href) == 200, f"return target {href} from {route}")
+    check(tables == 8, f"eight case tables (got {tables})")
+    for route in fichas:
+        html = urllib.request.urlopen(BASE + route, timeout=6).read().decode("utf-8", "replace")
+        m = re.search(r'class="ax-turn" href="([^"]+)"', html)
+        check(m is not None and status(BASE + m.group(1)) == 200, f"case link from {route}")
+
     with sync_playwright() as p:
         try:
             browser = p.chromium.launch(channel="chrome")
