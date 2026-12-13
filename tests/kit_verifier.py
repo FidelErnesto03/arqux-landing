@@ -1,0 +1,76 @@
+"""Comprueba las rutas del portal. Solo lee archivos, sin red ni dependencias.
+
+Vendorizado del kit del 12-12 y actualizado: el quickstart tiene cuatro bloques
+(instalacion, identidad, espacio, proyecto), en ese orden y con las dos variables
+de identidad. Ejecutar: python3 tests/kit_verifier.py [raiz]"""
+from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urlsplit,urljoin
+import re,csv,sys
+ROOT=Path(__file__).resolve().parent.parent   # raiz del portal
+here=ROOT/'tests'/'fixtures'                   # rutas.csv y anclas.csv vendorizados
+root=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else ROOT
+domain='https://arqux.ai'
+errors=[]
+def check(ok,msg):
+ if not ok: errors.append(msg)
+class Page(HTMLParser):
+ def __init__(self,s):
+  super().__init__();self.tags=[];self.feed(s);self.close()
+ def handle_starttag(self,tag,attrs):self.tags.append((tag,dict(attrs)))
+ def all(self,t):return [d for tag,d in self.tags if tag==t]
+def disk(url):return root/url.strip('/')/('index.html' if url.endswith('/') else '')
+def rows(name):
+ with (here/name).open(encoding='utf8') as f:return list(csv.DictReader(f))
+routes=rows('rutas.csv')
+seen=set()
+for row in routes:
+ for lang,other in [('EN','ES'),('ES','EN')]:
+  route=row[lang];f=disk(route)
+  if not f.is_file():errors.append('Falta '+str(f));continue
+  src=f.read_text(encoding='utf8');p=Page(src);seen.add(route)
+  check([d.get('lang') for d in p.all('html')]==[lang.lower()],route+' idioma')
+  for t in ['title','h1','main']:check(len(p.all(t))==1,route+' '+t)
+  check('0.9.0rc3' not in src and 'chatgpt.site' not in src,route+' contenido anterior o de prueba')
+  check('/docs/'+other.lower()+'/' not in src,route+' documento del otro idioma')
+  links=p.all('link')
+  check([a.get('href') for a in links if a.get('rel')=='canonical']==[domain+route],route+' canonical')
+  alt={a.get('hreflang'):a.get('href') for a in links if a.get('rel')=='alternate'}
+  for key in ['en','es','x-default']:check(alt.get(key)==domain+row['ES' if key=='es' else 'EN'],route+' hreflang '+key)
+  check([d.get('href') for d in p.all('a') if 'language' in d.get('class','').split()]==[row[other]],route+' selector de idioma')
+  ids=[d['id'] for _,d in p.tags if 'id' in d]
+  check(len(ids)==len(set(ids)),route+' IDs duplicados')
+  for tag,d in p.tags:
+   for k in ('href','src'):
+    if k not in d:continue
+    h=d[k];u=urlsplit(urljoin(route,h))
+    if u.netloc or u.scheme:continue
+    check(bool(h) and h!='#' and disk(u.path).is_file(),route+' enlace local '+h)
+    if u.fragment and u.path==route:check(u.fragment in ids,route+' ancla '+h)
+   if 'aria-controls' in d:check(d['aria-controls'] in ids,route+' aria-controls')
+  if route in ('/','/es/'):
+   check(len([d for d in p.all('a') if any(c in d.get('class','').split() for c in ('tower','step','support'))])==9,route+' nueve entradas')
+  if row['original']=='docs.html':check('/docs/'+lang.lower()+'/README.md' in src,route+' índice documental')
+  if row['original']=='empezar.html':
+   h2=[re.sub(r'<[^>]+>','',x) for x in re.findall(r'<h2>.*?</h2>',src)]
+   esperado=['Install the framework','Set your identity','Create your workspace','Register a project'] if lang=='EN' else ['Instala el framework','Define tu identidad','Crea tu espacio de trabajo','Registra un proyecto']
+   check(h2==esperado,route+' orden de los pasos')
+   check(len(p.all('pre'))==4,route+' instalación: cuatro bloques')
+   check('ARQUX_AGENT_ID' in src and 'ARQUX_AGENT_ROLE' in src,route+' variables de identidad')
+check(len(seen)==34,'Se esperaban 34 rutas únicas')
+js=root/'assets/arqux-map/mapa.js'
+check(js.is_file(),'Falta JS')
+s=js.read_text(encoding='utf8') if js.is_file() else ''
+legacy=rows('anclas.csv')
+for row in legacy:
+ h=row['origen'].split('#')[1]
+ check(row['destino'] in seen and ('"'+h+'": "'+row['destino']+'"') in s,row['origen']+' sin regla para '+row['destino'])
+css=root/'assets/arqux-map/mapa.css'
+if css.is_file():
+ for a in re.findall(r'url\(([^)]+)\)',css.read_text(encoding='utf8')):
+  check((css.parent/a.strip(chr(34)+chr(39))).is_file(),'Falta recurso CSS '+a)
+else:errors.append('Falta CSS')
+if errors:sys.exit('\n'.join(errors))
+print('OK |',len(seen),'páginas |',len(legacy),'reglas de anclas | rutas locales, idiomas, metadatos y recursos básicos')
+print('No evalúa la red, la traducción, el aspecto visual ni la ejecución en navegadores.')
+
