@@ -12,9 +12,9 @@ fail=0
 run() { for t in "$@"; do printf '%-18s ' "$t"; python3 "tests/$t.py" || fail=1; done; }
 
 case "${1:-full}" in
-  kit)    run t30_portal_kit t31_acceptance t32_alignment t33_discurso kit_verifier ;;     # ~40s  contract + acceptance walkthrough
+  kit)    run t30_portal_kit t31_acceptance t32_alignment t33_discurso validar_discurso t34_bateria kit_verifier ;;     # ~40s  contract + acceptance walkthrough
   legacy) for f in tests/legacy-preliminar-b/t*.py; do printf '%-18s ' "$(basename "$f" .py)"; python3 "$f" || true; done ;;
-  full)   run t30_portal_kit t31_acceptance t32_alignment t33_discurso kit_verifier ;;     # ~40s  pre-push gate (default)
+  full)   run t30_portal_kit t31_acceptance t32_alignment t33_discurso validar_discurso t34_bateria kit_verifier ;;     # ~40s  pre-push gate (default)
   *) cat <<'EOF'
 usage: ./tests/run.sh [group]
 

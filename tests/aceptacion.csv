@@ -1,0 +1,37 @@
+caso,esperado,observado,comando,fecha
+rutas,34 rutas 200,cumple,urllib status de cada ruta,2026-12-13
+idioma,lang correcto por ruta,cumple,grep lang por ruta,2026-12-13
+paridad,hreflang recíproco en 34 páginas,cumple,grep alternate en cada par,2026-12-13
+canonical,una etiqueta por página con su URL,cumple,grep canonical por ruta,2026-12-13
+identificadores,0 ids duplicados,cumple,conteo de id por página,2026-12-13
+fichas,18 con componente y 0 tablas,cumple,grep ax- y table,2026-12-13
+proceso,ol con tres li y ax-num por ficha,cumple,conteo li y ax-num,2026-12-13
+detalle,"ax-limit, details.ax-check, pre code y ax-refs",cumple,grep por ficha,2026-12-13
+enlace-caso,1 ax-turn por ficha con destino 200,cumple,grep ax-turn y status,2026-12-13
+escenas,6 con nav.ax-related y 8 tablas,cumple,grep ax-related y table,2026-12-13
+simulacion,etiqueta en las 6 y precisión en la comprobación,cumple,grep simul y la nota,2026-12-13
+recorrido,destinos del regreso 200,cumple,status de cada destino,2026-12-13
+discurso,0 cadenas prohibidas,cumple,grep de cifras refutadas,2026-12-13
+descripciones,34 descripciones distintas,cumple,conteo de meta description,2026-12-13
+navegador:/you/@320,sin desbordamiento,cumple,scrollWidth-clientWidth a 320px,2026-12-13
+navegador:/walkthrough/@320,sin desbordamiento,cumple,scrollWidth-clientWidth a 320px,2026-12-13
+navegador:/verify/@320,sin desbordamiento,cumple,scrollWidth-clientWidth a 320px,2026-12-13
+navegador:/you/@390,sin desbordamiento,cumple,scrollWidth-clientWidth a 390px,2026-12-13
+navegador:/walkthrough/@390,sin desbordamiento,cumple,scrollWidth-clientWidth a 390px,2026-12-13
+navegador:/verify/@390,sin desbordamiento,cumple,scrollWidth-clientWidth a 390px,2026-12-13
+navegador:/you/@768,sin desbordamiento,cumple,scrollWidth-clientWidth a 768px,2026-12-13
+navegador:/walkthrough/@768,sin desbordamiento,cumple,scrollWidth-clientWidth a 768px,2026-12-13
+navegador:/verify/@768,sin desbordamiento,cumple,scrollWidth-clientWidth a 768px,2026-12-13
+navegador:/you/@1024,sin desbordamiento,cumple,scrollWidth-clientWidth a 1024px,2026-12-13
+navegador:/walkthrough/@1024,sin desbordamiento,cumple,scrollWidth-clientWidth a 1024px,2026-12-13
+navegador:/verify/@1024,sin desbordamiento,cumple,scrollWidth-clientWidth a 1024px,2026-12-13
+navegador:/you/@1366,sin desbordamiento,cumple,scrollWidth-clientWidth a 1366px,2026-12-13
+navegador:/walkthrough/@1366,sin desbordamiento,cumple,scrollWidth-clientWidth a 1366px,2026-12-13
+navegador:/verify/@1366,sin desbordamiento,cumple,scrollWidth-clientWidth a 1366px,2026-12-13
+navegador:/you/@fuente200,sin desbordamiento,cumple,font-size 200 % a 390px,2026-12-13
+navegador:/walkthrough/@fuente200,sin desbordamiento,cumple,font-size 200 % a 390px,2026-12-13
+navegador:/verify/@fuente200,sin desbordamiento,cumple,font-size 200 % a 390px,2026-12-13
+navegador:teclado,details abre con Enter,cumple,focus summary + Enter,2026-12-13
+navegador:sin-js,componente visible,cumple,JS desactivado a 390px,2026-12-13
+navegador:movimiento-reducido,componente estable,cumple,prefers-reduced-motion,2026-12-13
+navegador:portapapeles-denegado,aviso alternativo y sin errores,cumple,clic sin permiso de portapapeles,2026-12-13
