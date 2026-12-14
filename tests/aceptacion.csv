@@ -13,25 +13,25 @@ simulacion,etiqueta en las 6 y precisión en la comprobación,no cumple,grep sim
 recorrido,destinos del regreso 200,cumple,status de cada destino,2026-12-13
 discurso,0 cadenas prohibidas,cumple,grep de cifras refutadas,2026-12-13
 descripciones,34 descripciones distintas,cumple,conteo de meta description,2026-12-13
-navegador:/you/@320,sin desbordamiento,cumple,scrollWidth-clientWidth a 320px,2026-12-13
-navegador:/walkthrough/@320,sin desbordamiento,cumple,scrollWidth-clientWidth a 320px,2026-12-13
-navegador:/verify/@320,sin desbordamiento,cumple,scrollWidth-clientWidth a 320px,2026-12-13
-navegador:/you/@390,sin desbordamiento,cumple,scrollWidth-clientWidth a 390px,2026-12-13
-navegador:/walkthrough/@390,sin desbordamiento,cumple,scrollWidth-clientWidth a 390px,2026-12-13
-navegador:/verify/@390,sin desbordamiento,cumple,scrollWidth-clientWidth a 390px,2026-12-13
-navegador:/you/@768,sin desbordamiento,cumple,scrollWidth-clientWidth a 768px,2026-12-13
-navegador:/walkthrough/@768,sin desbordamiento,cumple,scrollWidth-clientWidth a 768px,2026-12-13
-navegador:/verify/@768,sin desbordamiento,cumple,scrollWidth-clientWidth a 768px,2026-12-13
-navegador:/you/@1024,sin desbordamiento,cumple,scrollWidth-clientWidth a 1024px,2026-12-13
-navegador:/walkthrough/@1024,sin desbordamiento,cumple,scrollWidth-clientWidth a 1024px,2026-12-13
-navegador:/verify/@1024,sin desbordamiento,cumple,scrollWidth-clientWidth a 1024px,2026-12-13
-navegador:/you/@1366,sin desbordamiento,cumple,scrollWidth-clientWidth a 1366px,2026-12-13
-navegador:/walkthrough/@1366,sin desbordamiento,cumple,scrollWidth-clientWidth a 1366px,2026-12-13
-navegador:/verify/@1366,sin desbordamiento,cumple,scrollWidth-clientWidth a 1366px,2026-12-13
-navegador:/you/@fuente200,sin desbordamiento,cumple,font-size 200 % a 390px,2026-12-13
-navegador:/walkthrough/@fuente200,sin desbordamiento,cumple,font-size 200 % a 390px,2026-12-13
-navegador:/verify/@fuente200,sin desbordamiento,cumple,font-size 200 % a 390px,2026-12-13
-navegador:teclado,details abre con Enter,cumple,focus summary + Enter,2026-12-13
-navegador:sin-js,componente visible,cumple,JS desactivado a 390px,2026-12-13
-navegador:movimiento-reducido,componente estable,cumple,prefers-reduced-motion,2026-12-13
-navegador:portapapeles-denegado,aviso alternativo y sin errores,cumple,clic sin permiso de portapapeles,2026-12-13
+navegador:/you/@320,sin desbordamiento,cumple,scrollWidth-clientWidth a 320px,2026-12-14
+navegador:/walkthrough/@320,sin desbordamiento,cumple,scrollWidth-clientWidth a 320px,2026-12-14
+navegador:/verify/@320,sin desbordamiento,cumple,scrollWidth-clientWidth a 320px,2026-12-14
+navegador:/you/@390,sin desbordamiento,cumple,scrollWidth-clientWidth a 390px,2026-12-14
+navegador:/walkthrough/@390,sin desbordamiento,cumple,scrollWidth-clientWidth a 390px,2026-12-14
+navegador:/verify/@390,sin desbordamiento,cumple,scrollWidth-clientWidth a 390px,2026-12-14
+navegador:/you/@768,sin desbordamiento,cumple,scrollWidth-clientWidth a 768px,2026-12-14
+navegador:/walkthrough/@768,sin desbordamiento,cumple,scrollWidth-clientWidth a 768px,2026-12-14
+navegador:/verify/@768,sin desbordamiento,cumple,scrollWidth-clientWidth a 768px,2026-12-14
+navegador:/you/@1024,sin desbordamiento,cumple,scrollWidth-clientWidth a 1024px,2026-12-14
+navegador:/walkthrough/@1024,sin desbordamiento,cumple,scrollWidth-clientWidth a 1024px,2026-12-14
+navegador:/verify/@1024,sin desbordamiento,cumple,scrollWidth-clientWidth a 1024px,2026-12-14
+navegador:/you/@1366,sin desbordamiento,cumple,scrollWidth-clientWidth a 1366px,2026-12-14
+navegador:/walkthrough/@1366,sin desbordamiento,cumple,scrollWidth-clientWidth a 1366px,2026-12-14
+navegador:/verify/@1366,sin desbordamiento,cumple,scrollWidth-clientWidth a 1366px,2026-12-14
+navegador:/you/@fuente200,sin desbordamiento,cumple,font-size 200 % a 390px,2026-12-14
+navegador:/walkthrough/@fuente200,sin desbordamiento,cumple,font-size 200 % a 390px,2026-12-14
+navegador:/verify/@fuente200,sin desbordamiento,cumple,font-size 200 % a 390px,2026-12-14
+navegador:teclado,details abre con Enter,cumple,focus summary + Enter,2026-12-14
+navegador:sin-js,componente visible,cumple,JS desactivado a 390px,2026-12-14
+navegador:movimiento-reducido,componente estable,cumple,prefers-reduced-motion,2026-12-14
+navegador:portapapeles-denegado,aviso alternativo y sin errores,cumple,clic sin permiso de portapapeles,2026-12-14
