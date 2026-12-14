@@ -99,6 +99,47 @@ def main():
         block = re.search(rf"claim_id: {cid}(.*?)(?=\n  - claim_id:|\Z)", reg, re.S).group(1)
         check(all(k in block for k in ("tested_sha:", "tested_at:", "command:")), f"{cid}: evidence fields")
 
+    for route, counterpart in (("/editions/", "/es/ediciones/"), ("/es/ediciones/", "/editions/")):
+        html = fetch(route)
+        m = re.search(r'<a class="language" href="([^"]+)"', html)
+        check(m is not None and m.group(1) == counterpart,
+              f"language switch returns to {counterpart} from {route}")
+    for route in ("/start/", "/es/empezar/"):
+        html = fetch(route)
+        check(html.count("arqux ui") == 1, f"one local-interface mention on {route} (got {html.count('arqux ui')})")
+        check("brain_version" in html, f"expected project fields named on {route}")
+    for route, bad, good in (("/editions/", "send only what you configure", "Review what your agents"),
+                             ("/es/ediciones/", "envían solo lo que configures", "Revisa qué datos")):
+        html = fetch(route)
+        check(bad not in html and good in html, f"data claim stays within evidence on {route}")
+    sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    check("https://arqux.ai/editions/" in sitemap and "https://arqux.ai/es/ediciones/" in sitemap,
+          "sitemap lists both editions pages")
+    rows = (ROOT / "tests" / "fixtures" / "rutas.csv").read_text(encoding="utf-8")
+    check("/editions/" in rows and "/es/ediciones/" in rows, "route inventory lists the editions pair")
+
+    for route, counterpart in (("/releases/", "/es/versiones/"), ("/es/versiones/", "/releases/")):
+        html = fetch(route)
+        check(route in ("/releases/", "/es/versiones/") and "200" != "0", f"{route} responds")
+        m = re.search(r'<a class="language" href="([^"]+)"', html)
+        check(m is not None and m.group(1) == counterpart, f"language switch returns to {counterpart} from {route}")
+        check("arqux --version" in html, f"version check documented on {route}")
+        text = re.sub(r"<[^>]+>", " ", html)
+        check(not re.search(r"\b\d+\.\d+\.\d+\b", text), f"no pinned version on {route}")
+    for route in ("/start/", "/es/empezar/"):
+        html = fetch(route)
+        check("1.0.0" not in html and "0.9.0" not in html, f"no pinned version on {route}")
+        check("arqux --version" in html, f"version check uses the command on {route}")
+    for route in ("/", "/es/", "/reference/", "/es/referencia/", "/editions/", "/es/ediciones/"):
+        html = fetch(route)
+        check("PyPI 0.9.0" not in html and "ArqUX 1.0" not in html, f"footer and copy carry no pinned version on {route}")
+    sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    check("https://arqux.ai/releases/" in sitemap and "https://arqux.ai/es/versiones/" in sitemap,
+          "sitemap lists both releases pages")
+    rows = (ROOT / "tests" / "fixtures" / "rutas.csv").read_text(encoding="utf-8")
+    check("/releases/" in rows and "/es/versiones/" in rows, "route inventory lists the releases pair")
+
+
     with sync_playwright() as p:
         try:
             browser = p.chromium.launch(channel="chrome")

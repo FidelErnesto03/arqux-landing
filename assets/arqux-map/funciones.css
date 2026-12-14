@@ -115,3 +115,6 @@
 .ed-matrix tbody th{position:sticky;left:0;background:#fff;box-shadow:1px 0 0 var(--line)}
 .ed-matrix thead th:first-child{position:sticky;left:0;background:var(--silver)}
 }
+.ed-page a:not(.cta):not(.return){color:#325d81;text-decoration:underline;text-underline-offset:3px}
+.ed-page pre{background:#10283f;color:#fff;margin:14px 0;padding:14px 16px;border-radius:10px;overflow-x:auto}
+.ed-page pre code{color:#fff}

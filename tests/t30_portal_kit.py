@@ -2,11 +2,11 @@
 """Contrato del portal preliminar-c (nueva visión).
 
 Comprueba, contra el servidor local, lo que el BLP-001 promete:
-- las 34 rutas del kit responden 200;
+- las 38 rutas del kit responden 200;
 - los 9 recursos viven aislados en /assets/arqux-map/;
 - las 19 rutas conservadas siguen sirviendo;
 - las 90 reglas de anclas apuntan a destinos existentes;
-- los 17 pares declaran hreflang recíproco;
+- los 19 pares declaran hreflang recíproco;
 - el discurso no publica las cinco cadenas prohibidas.
 
 Requiere `python3 -m http.server 8137` en la raíz del portal.
@@ -54,7 +54,7 @@ def body(path):
 
 def main():
     pairs = list(csv.DictReader(open(KIT / "rutas.csv", encoding="utf-8")))
-    check(len(pairs) == 17, f"17 route pairs (got {len(pairs)})")
+    check(len(pairs) == 19, f"19 route pairs (got {len(pairs)})")
 
     for row in pairs:
         for lang in ("EN", "ES"):

@@ -4,18 +4,21 @@
 
 ## Version and evidence
 
-- The documented installation and first CLI task were tested at source commit 390333913e0f071a89241187f36cc90289e7e043 (1.0.0). PyPI offered 0.9.0 at the documented check on 2026-11-20; verify the current package version before installation.
-- Current source inspected at a0847d09347356efd9c8cf3dbebed80dfda60d02 declares 1.0.0 and 121 MCP handlers across 19 domains. Source inspection is not a new execution test. Do not attribute the earlier CLI proof to the newer revision.
+- The public index may lag `master`. Check `arqux --version` and the package page before installing; this file does not pin a version.
+- The documented installation and first CLI task were tested at source commit 390333913e0f071a89241187f36cc90289e7e043 (historical). Do not attribute that proof to a newer revision.
+- The catalog size changes with `master`; [HANDLERS.md](https://github.com/FidelErnesto03/arqux/blob/master/HANDLERS.md) is the current source of truth. This file does not pin a count.
 - Identity contracts, workspace/project context, cycles, blueprints, governed tasks, evidence and reviewed lessons are distinct entities. Blueprint checklist items are not automatically governed tasks.
 - `sync-harnesses` projects four instruction conventions (AGENTS.md, CLAUDE.md, GEMINI.md, .opencode/instructions.md). Four conventions are not four supported agents. Individual reported integrations have different evidence levels. MCP stdio requires client configuration; instructions do not guarantee model compliance.
 - CORTEX/HCORTEX provide structured and human-readable representations. Codec certificate results apply to its declared corpus, not model comprehension or ArqUX security.
 - Hash seals support integrity checks against trusted references, not automatic attribution; signing is a separate explicit operation. Journal changes are explicit and version conflicts are detectable.
-- Five `indicators.*` queries exist in current source for workspace, project, cycle, blueprint and task. Their coverage and semantics still require validation. Workspace UI is a local read interface in development, not an approved feature of the earlier pinned demonstration and not a hosted multi-user service.
+- Five `indicators.*` queries exist in current source for workspace, project, cycle, blueprint and task. Their coverage and semantics still require validation. Workspace UI ships with the package and is served by `arqux ui`; it is a single-user read interface, not a hosted multi-user service.
 - No hosted multi-tenant service is offered by this framework. Optional voice and communication extensions are not part of the core adoption promise.
 
 ## Public pages
 
 - [Home EN](https://arqux.ai/) · [Inicio ES](https://arqux.ai/es/)
+- [Editions EN](https://arqux.ai/editions/) · [Ediciones ES](https://arqux.ai/es/ediciones/)
+- [Releases EN](https://arqux.ai/releases/) · [Versiones ES](https://arqux.ai/es/versiones/)
 - [Reference EN](https://arqux.ai/reference/) · [Referencia ES](https://arqux.ai/es/referencia/)
 - [Get started EN](https://arqux.ai/start/) · [Primeros pasos ES](https://arqux.ai/es/empezar/)
 
@@ -23,10 +26,10 @@
 
 - [Framework](https://github.com/FidelErnesto03/arqux)
 - [Tested installation revision](https://github.com/FidelErnesto03/arqux/tree/390333913e0f071a89241187f36cc90289e7e043)
-- [Inspected current handlers](https://github.com/FidelErnesto03/arqux/blob/a0847d09347356efd9c8cf3dbebed80dfda60d02/HANDLERS.md)
-- [Architecture](https://github.com/FidelErnesto03/arqux/blob/a0847d09347356efd9c8cf3dbebed80dfda60d02/ARCHITECTURE.md)
-- [Security](https://github.com/FidelErnesto03/arqux/blob/a0847d09347356efd9c8cf3dbebed80dfda60d02/SECURITY.md)
-- [Threat model](https://github.com/FidelErnesto03/arqux/blob/a0847d09347356efd9c8cf3dbebed80dfda60d02/THREAT_MODEL.md)
+- [Inspected current handlers](https://github.com/FidelErnesto03/arqux/blob/master/HANDLERS.md)
+- [Architecture](https://github.com/FidelErnesto03/arqux/blob/master/ARCHITECTURE.md)
+- [Security](https://github.com/FidelErnesto03/arqux/blob/master/SECURITY.md)
+- [Threat model](https://github.com/FidelErnesto03/arqux/blob/master/THREAT_MODEL.md)
 - [Codec-CORTEX](https://github.com/FidelErnesto03/codec-cortex)
 - [Codec certificate](https://github.com/FidelErnesto03/codec-cortex/blob/f64a8af95d5ae0868d822b645015e347e79b278a/bench/results/certificate.json)
 - [PyPI](https://pypi.org/project/arqux/)
