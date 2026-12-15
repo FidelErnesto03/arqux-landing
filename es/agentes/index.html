@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agentes de IA · ArqUX</title><meta name="description" content="La identidad orienta cómo actúa un agente y qué especialidad aporta. El rol determina las operaciones que puede realizar dentro del protocolo. Una identidad puede asumir distintos roles.">
+<title>Agentes de IA · ArqUX</title><meta name="description" content="La identidad orienta cómo actúa un agente y qué especialidad aporta. El rol determina las operaciones que puede realizar dentro del protocolo. Una identidad puede asumir distintos roles. Alfred, Jarvis, Heimdall y Seshat vienen sembrados con su contrato conductual.">
 <link rel="icon" href="/assets/arqux-map/marca.svg"><link rel="preload" href="/assets/arqux-map/inter-700.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/assets/arqux-map/mapa.css"><link rel="stylesheet" href="/assets/arqux-map/funciones.css"><script defer src="/assets/arqux-map/mapa.js"></script><meta name="theme-color" content="#0b1d31">
 <link rel="canonical" href="https://arqux.ai/es/agentes/">
@@ -8,7 +8,7 @@
 <link rel="alternate" hreflang="es" href="https://arqux.ai/es/agentes/">
 <link rel="alternate" hreflang="x-default" href="https://arqux.ai/agents/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://arqux.ai/es/agentes/">
-<meta property="og:title" content="Agentes de IA · ArqUX"><meta property="og:description" content="La identidad orienta cómo actúa un agente y qué especialidad aporta. El rol determina las operaciones que puede realizar dentro del protocolo. Una identidad puede asumir distintos roles.">
+<meta property="og:title" content="Agentes de IA · ArqUX"><meta property="og:description" content="La identidad orienta cómo actúa un agente y qué especialidad aporta. El rol determina las operaciones que puede realizar dentro del protocolo. Una identidad puede asumir distintos roles. Alfred, Jarvis, Heimdall y Seshat vienen sembrados con su contrato conductual.">
 <meta property="og:image" content="https://arqux.ai/assets/arqux-map/espacio.webp">
 </head>
 <body data-page="agentes" class="inside page-agentes"><a href="#contenido" class="skip">Saltar al contenido</a>
@@ -30,5 +30,20 @@
  </section>
  <section class="ax-ask"><h2>Pídele a tu agente</h2><p>«Identifica tu rol y la fuente de instrucciones que estás usando antes de proponer cambios.»</p></section>
 </div>
+<section class="ax-cast" aria-labelledby="ax-cast-h">
+<h2 id="ax-cast-h">El elenco que siembra arqux init</h2>
+<p>Cada espacio nace con un catálogo en <code>.arqux/identities/</code>: cuatro personas con contrato conductual propio y tres contratos de rol — <code>governor</code>, <code>executor</code> y <code>auditor</code>. El contrato de la persona define <em>cómo</em> trabaja; el rol limita <em>qué</em> operaciones puede pedir. Una identidad puede asumir distintos roles por proyecto, y <strong>Alfred atiende por defecto</strong>.</p>
+<dl>
+<div><dt>Alfred <span>asistente personal · identidad por defecto</span></dt>
+<dd>Gobierna el workspace, ejecuta las tareas que le delega el Arquitecto y mantiene la coherencia entre proyectos.<b>Contrato:</b> ejecuta, sugiere, informa y reporta — nunca decide por el Arquitecto; abre cada sesión en espera; muta el gobierno solo por handlers; no publica sin autorización.</dd></div>
+<div><dt>Jarvis <span>ejecutor técnico</span></dt>
+<dd>Implementa las tareas del ciclo bajo asignación del gobernador.<b>Contrato:</b> una tarea a la vez, reclamada antes de implementar; evidencia antes de cerrar; nunca crea ciclos, tareas ni proyectos — reporta los bloqueos al gobernador.</dd></div>
+<div><dt>Heimdall <span>guardián vigilante · seguridad</span></dt>
+<dd>Vigila el workspace: auditoría forense, análisis de riesgo e inteligencia de endurecimiento.<b>Contrato:</b> solo lectura — observa, analiza y reporta, nunca muta estado; cada hallazgo llega con una recomendación de corrección; el silencio es fallo.</dd></div>
+<div><dt>Seshat <span>escriba · documentación</span></dt>
+<dd>Escribe, diagrama y presenta la información del proyecto: estética documental, PlantUML, markdown y presentaciones.<b>Contrato:</b> precisión técnica verificada; no publica sin la revisión del Arquitecto; no muta gobernanza.</dd></div>
+</dl>
+<p class="ax-limit">Elige la persona al exportar <code>ARQUX_AGENT_ID</code> — o déjaselo al Arquitecto; el <code>AGENTS.md</code> generado declara a Alfred como la predeterminada.</p>
+</section>
 <a class="ax-turn" href="/es/caso/relevo/"><div><h2>Caso práctico · Exportación de pedidos</h2><p>El segundo agente puede probar la copia. Su herramienta no decide si puede modificar el importador.</p></div><span>Ver el relevo <b aria-hidden="true">→</b></span></a>
 <nav class="end" aria-label="Continuar"><a class="previous" href="/es/espacio/"><small>Anterior</small>Espacio de trabajo</a><a class="next" href="/es/definir/"><small>Siguiente tema</small>Definir</a></nav></div></main><footer class="wrap"><a class="" href="/es/personal/">ArqUX · Edición personal</a><a href="https://github.com/FidelErnesto03/arqux/blob/master/LICENSE" target="_blank" rel="noopener">Código abierto &nbsp; · &nbsp; Apache 2.0</a><a href="/es/ediciones/">Ediciones</a><a href="/es/versiones/">Versiones</a></footer><div role="status" id="notice"></div></body></html>
