@@ -179,6 +179,14 @@ def main():
             page.goto(BASE + route, wait_until="load")
             buttons = page.locator("button.copy")
             check(buttons.count() == 7, f"seven copy buttons on {route} (got {buttons.count()})")
+            check(page.locator(".via-pane[data-via-pane='agente']").is_visible()
+                  and not page.locator(".via-pane[data-via-pane='manual']").is_visible(),
+                  f"selector opens on agent path on {route}")
+            page.locator(".via-tab[data-via=manual]").click()
+            check(page.locator(".via-pane[data-via-pane='manual']").is_visible()
+                  and not page.locator(".via-pane[data-via-pane='agente']").is_visible(),
+                  f"selector switches to manual path on {route}")
+            page.locator(".via-tab[data-via=agente]").click()
             expected = page.locator("button.copy").first.locator("xpath=..").locator("code").inner_text()
             buttons.first.click()
             page.wait_for_timeout(250)

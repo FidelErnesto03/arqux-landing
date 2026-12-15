@@ -136,3 +136,17 @@ table{width:100%;border-collapse:collapse;text-align:center;font-size:clamp(.88r
 @media(max-width:390px){.tabs a{overflow-wrap:anywhere}}
 
 .hero-note{margin-top:10px;font-size:.95rem}.hero-note a{color:var(--blue);text-decoration:underline;text-underline-offset:4px;font-weight:600}.hero-note a:hover{color:var(--ink)}
+
+/* Selector de vía (empezar / start): una u otra, no ambas */
+.vias{display:none;margin:2px 0 10px}
+.js .vias{display:block}
+.vias-lead{font-weight:700;margin:0 0 10px}
+.via-tabs{align-items:stretch;max-width:430px}
+.via-tab{appearance:none;font:inherit;border:0;background:none;cursor:pointer;flex:1;display:flex;flex-direction:column;gap:1px;justify-content:center;align-items:center;text-align:center;color:#465b70;font-size:.9rem;font-weight:700;padding:9px 14px;border-radius:9px}
+.via-tab span{font-size:.76rem;font-weight:600;color:var(--mid)}
+.via-tab:hover,.via-tab:hover span{color:var(--orange)}
+.via-tab[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 4px #13293e25}
+.via-tab[aria-pressed="true"] span{color:var(--blue)}
+.via-tab:focus-visible{outline:3px solid #2c608c;outline-offset:2px}
+.via-pane+.via-pane{border-top:1px solid var(--line);padding-top:26px}
+@media print{.via-pane[hidden]{display:block}}

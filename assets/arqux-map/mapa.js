@@ -161,6 +161,17 @@ document.querySelectorAll('button.copy, button.copy-btn').forEach(btn=>{
   setTimeout(()=>{label.textContent=original},2000);
  }
 });
+const viaTabs=document.querySelectorAll('.via-tab');
+if(viaTabs.length){
+ const viaPanes=document.querySelectorAll('.via-pane');
+ const activateVia=name=>{
+  viaTabs.forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.via===name)));
+  viaPanes.forEach(p=>{p.hidden=p.dataset.viaPane!==name});
+ };
+ viaTabs.forEach(t=>t.onclick=()=>activateVia(t.dataset.via));
+ const viaCurrent=document.querySelector('.via-tab[aria-pressed="true"]');
+ activateVia(viaCurrent?viaCurrent.dataset.via:viaTabs[0].dataset.via);
+}
 if(pause){
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
  let manual=false,ended=false;
