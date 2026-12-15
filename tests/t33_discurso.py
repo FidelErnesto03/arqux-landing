@@ -121,8 +121,8 @@ def main():
     for route in ("/start/", "/es/empezar/"):
         html = urllib.request.urlopen(BASE + route, timeout=6).read().decode("utf-8", "replace")
         desc = re.search(r'<meta name="description" content="([^"]*)"', html)
-        check(desc and re.search(r"five steps|cinco pasos", desc.group(1)) is not None,
-              f"description counts the five steps on {route}")
+        check(desc and re.search(r"six steps|seis pasos", desc.group(1)) is not None,
+              f"description counts the six steps on {route}")
 
     with sync_playwright() as p:
         try:
@@ -178,7 +178,7 @@ def main():
             page.on("pageerror", lambda e: errors.append(str(e)))
             page.goto(BASE + route, wait_until="load")
             buttons = page.locator("button.copy")
-            check(buttons.count() == 5, f"five copy buttons on {route} (got {buttons.count()})")
+            check(buttons.count() == 7, f"seven copy buttons on {route} (got {buttons.count()})")
             expected = page.locator("button.copy").first.locator("xpath=..").locator("code").inner_text()
             buttons.first.click()
             page.wait_for_timeout(250)

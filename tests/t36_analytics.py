@@ -273,14 +273,14 @@ def main():
             pg = ctx.new_page()
             pg.goto(BASE + path, wait_until="load")
             wait_signal(pg)
-            for i in range(5):
+            for i in range(pg.locator("button.copy").count()):
                 pg.locator("button.copy").nth(i).click()
                 pg.wait_for_timeout(250)
             ev = rec.events("copy_install")
             check(len(ev) == 1, f"A06 copy-unico {path} (got {len(ev)})")
             if ev:
                 check(ev[0]["data"] == {"lang": lang, "page": "empezar",
-                                        "method": "source"},
+                                        "method": "pypi"},
                       f"A06 props {path} {ev[0]['data']}")
                 check("git clone" not in json.dumps(ev[0]),
                       f"A06 sin-comandos {path}")
@@ -299,7 +299,7 @@ def main():
         pg = ctx.new_page()
         pg.goto(BASE + "/es/empezar/", wait_until="load")
         wait_signal(pg)
-        pg.locator("button.copy").first.click()
+        pg.locator("button.copy[data-copy-kind='install']").first.click()
         pg.wait_for_timeout(400)
         check(not rec.events("copy_install"), "A07 copia-fallida-sin-senal")
         notice = pg.text_content("#notice") or ""
@@ -503,7 +503,7 @@ def main():
             wait_signal(pg)
             pg.goto(BASE + "/es/empezar/", wait_until="load")
             wait_signal(pg, 2)
-            pg.locator("button.copy").first.click()
+            pg.locator("button.copy[data-copy-kind='install']").first.click()
             pg.wait_for_timeout(400)
             v = rec.views()
             ev = rec.events("copy_install")

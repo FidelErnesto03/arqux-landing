@@ -42,7 +42,7 @@
   map_interaction:{keys:['lang','page','node'],vals:{node:['you','workspace','agents','define','execute','verify','memory','sessions','projects']}},
   language_change:{keys:['lang','page','to_lang'],vals:{to_lang:LANGS}},
   click_github:{keys:['lang','page','target','placement'],vals:{target:['root','docs','source','releases','issues','license','other'],placement:['header','content','footer']}},
-  copy_install:{keys:['lang','page','method'],vals:{method:['source']}}
+  copy_install:{keys:['lang','page','method'],vals:{method:['pypi','source']}}
  };
 
  // Atribución AGORA: solo la combinación registrada, una vez por campo.
@@ -124,7 +124,7 @@
  });
 
  document.addEventListener('arqux:install-copied',()=>{
-  if(page==='empezar')send('copy_install',{lang,page,method:'source'});
+  if(page==='empezar')send('copy_install',{lang,page,method:'pypi'});
  });
 
  const load=()=>{
