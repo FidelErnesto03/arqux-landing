@@ -2,9 +2,9 @@
 
 Instructions for an AI agent (harness) asked to install and initialize ArqUX
 for the user ("the Architect"). Work through every step; ask the Architect
-only when a choice is genuinely theirs — workspace name, project name,
-identity. Supported platforms: Linux and macOS; Windows via WSL. Native
-Windows is not supported yet.
+only when a choice is genuinely theirs — workspace location, project name.
+Supported platforms: Linux and macOS; Windows via WSL. Native Windows is
+not supported yet.
 
 ## 1. Preconditions
 
@@ -33,10 +33,15 @@ Windows is not supported yet.
 
 ## 4. Identity
 
-- Governed operations require a named actor. Export before initializing:
-  `export ARQUX_AGENT_ID=<agent-name> ARQUX_AGENT_ROLE=governor`
-- Use your own agent name (e.g. the harness assistant's name) or ask the
-  Architect which identity to use.
+- `arqux init` seeds a catalog of identities. The default attendant is
+  **alfred** — the Architect's steward, marked `default_agent:"true"` in
+  the seeded catalog. Adopt it before initializing:
+  `export ARQUX_AGENT_ID=alfred ARQUX_AGENT_ROLE=governor`
+- The catalog also ships the personas `jarvis`, `heimdall` and `seshat`,
+  plus the role contracts `auditor`, `executor` and `governor`. If the
+  Architect names a different identity, use that one — but it must come
+  from the catalog: invented names get `PERMISSION_DENIED` on governed
+  operations.
 - On PowerShell/CMD the env syntax differs (`$env:ARQUX_AGENT_ID`); prefer
   bash/WSL.
 
@@ -44,7 +49,8 @@ Windows is not supported yet.
 
 - `arqux init` — creates `.arqux/` and `AGENTS.md` inside the workspace.
 - Read the generated `AGENTS.md` and adopt it as your operating contract: it
-  defines the governance protocol for this workspace.
+  defines the governance protocol for this workspace and declares the
+  `alfred` identity as the default attendant.
 
 ## 6. Register a project (when asked)
 
