@@ -24,7 +24,7 @@
 <li><span class="ax-num" aria-hidden="true"></span><strong>Ready for work</strong><p>ArqUX checks the title, cycle, unfinished template fields and required quality checks.</p></li></ol>
  <p class="ax-limit">If an agent tries to claim a draft, the protocol points to the missing step. You judge whether the criteria are adequate.</p>
  <details class="ax-check"><summary>How to check in ArqUX<span aria-hidden="true"></span></summary>
- <p>Run the check from the project directory with an identity configured.</p>
+ <p>Run the check from the project directory with your agent’s identity configured.</p>
  <pre><code>arqux call cycle.list
 arqux call blueprint.list</code></pre>
  <p>Find the cycle and blueprint by ID. Ask your agent to check that blueprint with <code>blueprint.read</code> and <code>lint=true</code>. <code>blueprint.ready</code> checks the conditions for moving from <code>draft</code> to <code>ready</code>. Claiming the plan is a separate operation, <code>blueprint.claim</code>.</p><div class="ax-refs"><a href="https://github.com/FidelErnesto03/arqux/blob/master/src/arqux/handlers/blueprint/lifecycle.py">View source</a><a href="https://github.com/FidelErnesto03/arqux/blob/master/docs/en/tutorial/inicio-rapido.md">Set up the first cycle</a></div></details>

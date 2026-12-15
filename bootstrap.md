@@ -33,13 +33,13 @@ not supported yet.
 
 ## 4. Identity
 
-- `arqux init` seeds a catalog of identities. The default attendant is
+- `arqux init` seeds a catalog of agent identities. The default agent is
   **alfred** — the Architect's steward, marked `default_agent:"true"` in
   the seeded catalog. Adopt it before initializing:
   `export ARQUX_AGENT_ID=alfred ARQUX_AGENT_ROLE=governor`
-- The catalog also ships the personas `jarvis`, `heimdall` and `seshat`,
+- The catalog also ships the agents `jarvis`, `heimdall` and `seshat`,
   plus the role contracts `auditor`, `executor` and `governor`. If the
-  Architect names a different identity, use that one — but it must come
+  Architect names a different agent, use that one — but it must come
   from the catalog: invented names get `PERMISSION_DENIED` on governed
   operations.
 - On PowerShell/CMD the env syntax differs (`$env:ARQUX_AGENT_ID`); prefer
@@ -49,8 +49,8 @@ not supported yet.
 
 - `arqux init` — creates `.arqux/` and `AGENTS.md` inside the workspace.
 - Read the generated `AGENTS.md` and adopt it as your operating contract: it
-  defines the governance protocol for this workspace and declares the
-  `alfred` identity as the default attendant.
+  defines the governance protocol for this workspace and declares
+  `alfred` as the default agent.
 
 ## 6. Register a project (when asked)
 

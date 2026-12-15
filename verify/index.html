@@ -24,7 +24,7 @@
 <li><span class="ax-num" aria-hidden="true"></span><strong>You compare</strong><p>Find the entry by task, inspect the original and compare it with the acceptance criterion.</p></li></ol>
  <p class="ax-limit">A finished task can still lack evidence. Closing the plan checks for required records. You judge the quality of the test.</p>
  <details class="ax-check"><summary>How to check in ArqUX<span aria-hidden="true"></span></summary>
- <p>Run the check from the project directory with an identity configured.</p>
+ <p>Run the check from the project directory with your agent’s identity configured.</p>
  <pre><code>arqux call evidence.list</code></pre>
  <p>Find the task in the trail. <code>task.complete</code> can return both <code>status=done</code> and <code>evidence_status=pending</code>. The agent can add a record with <code>evidence.record</code>. Inspect its contents before accepting the work.</p><div class="ax-refs"><a href="https://github.com/FidelErnesto03/arqux/blob/master/src/arqux/handlers/task.py">View source</a><a href="https://github.com/FidelErnesto03/arqux/blob/master/src/arqux/handlers/blueprint/review.py">Plan completion checks</a><a href="https://github.com/FidelErnesto03/arqux/blob/master/docs/en/root/EVIDENCE.md">Evidence model</a></div></details>
  </section>

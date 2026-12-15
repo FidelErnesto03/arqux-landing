@@ -24,7 +24,7 @@
 <li><span class="ax-num" aria-hidden="true"></span><strong>Prevent duplicate claims</strong><p>Two agents can claim different tasks in parallel. The protocol rejects a second claim on the same task.</p></li></ol>
  <p class="ax-limit">Controls depend on role configuration and use of the protocol. Direct file access falls outside these checks.</p>
  <details class="ax-check"><summary>How to check in ArqUX<span aria-hidden="true"></span></summary>
- <p>Run the check from the project directory with an identity configured.</p>
+ <p>Run the check from the project directory with your agent’s identity configured.</p>
  <pre><code>arqux call blueprint.list
 arqux call task.list</code></pre>
  <p>Inspect the blueprint’s assignments with <code>blueprint.read</code>. Use <code>task.list</code> for project tasks. For scope, <code>blueprint.claim</code> accepts <code>sequential</code> or a blueprint task specified as <code>task:T-N.N</code>.</p><div class="ax-refs"><a href="https://github.com/FidelErnesto03/arqux/blob/master/src/arqux/handlers/blueprint/lifecycle.py">View source</a><a href="https://github.com/FidelErnesto03/arqux/blob/master/src/arqux/permissions.py">Role checks</a></div></details>

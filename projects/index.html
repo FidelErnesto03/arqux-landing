@@ -24,7 +24,7 @@
 <li><span class="ax-num" aria-hidden="true"></span><strong>Consult shared knowledge</strong><p>Once a practice reaches the workspace, another agent can consult it and judge whether it applies.</p></li></ol>
  <p class="ax-limit">Recording a local lesson does not make it a shared rule. Promotion depends on the process and policy in use.</p>
  <details class="ax-check"><summary>How to check in ArqUX<span aria-hidden="true"></span></summary>
- <p>Run the check from the project directory with an identity configured.</p>
+ <p>Run the check from the project directory with your agent’s identity configured.</p>
  <pre><code>arqux lessons --project
 arqux lessons --workspace</code></pre>
  <p>Compare the two lists. <code>cortex.learn</code> finds candidates. The <code>cortex.learn.elevate</code> review path previews changes and requires a confirmation hash. Check the destination before treating anything as shared.</p><div class="ax-refs"><a href="https://github.com/FidelErnesto03/arqux/blob/master/src/arqux/handlers/cortex/learning.py">View source</a><a href="https://github.com/FidelErnesto03/arqux/blob/master/src/arqux/handlers/workspace.py">Workspace lessons</a></div></details>

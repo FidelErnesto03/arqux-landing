@@ -24,7 +24,7 @@
 <li><span class="ax-num" aria-hidden="true"></span><strong>Al retomar</strong><p>El agente consulta el relevo y contrasta lo pendiente con el estado actual del plan antes de continuar.</p></li></ol>
  <p class="ax-limit">Reanudar una sesión existente es otra operación. Si hay varias posibles y ninguna está vinculada, tendrás que identificar cuál.</p>
  <details class="ax-check"><summary>Cómo comprobarlo en ArqUX<span aria-hidden="true"></span></summary>
- <p>Ejecuta la consulta en la carpeta del proyecto con tu identidad configurada.</p>
+ <p>Ejecuta la consulta en la carpeta del proyecto con la identidad de tu agente configurada.</p>
  <pre><code>arqux call cortex.entry.list path=.arqux/brain.cortex sigil=HND</code></pre>
  <p><code>session.handoff</code> escribe la entrada <code>HND</code> del destinatario. Otro relevo al mismo agente actualiza esa entrada. Busca el destinatario y el resumen entre los relevos registrados. <code>session.resume</code> admite <code>session_ref</code> para elegir una sesión.</p><div class="ax-refs"><a href="https://github.com/FidelErnesto03/arqux/blob/master/src/arqux/handlers/session_handoff.py">Ver la fuente</a><a href="https://github.com/FidelErnesto03/arqux/blob/master/HANDLERS.md">Consultar las operaciones</a></div></details>
  </section>
