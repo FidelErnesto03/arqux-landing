@@ -118,3 +118,17 @@
 .ed-page a:not(.cta):not(.return){color:#325d81;text-decoration:underline;text-underline-offset:3px}
 .ed-page pre{background:#10283f;color:#fff;margin:14px 0;padding:14px 16px;border-radius:10px;overflow-x:auto}
 .ed-page pre code{color:#fff}
+
+/* Elenco de personas (pagina agentes) */
+.ax-cast{margin-top:clamp(30px,4.5vh,54px)}
+.ax-cast>h2{font-size:1.36rem;text-wrap:balance;margin:0 0 8px}
+.ax-cast>p{max-width:78ch;color:var(--ink);margin:0}
+.ax-cast dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin:20px 0 0}
+.ax-cast dl>div{background:linear-gradient(137deg,#fff 32%,#f3f7fb);border:1px solid #d6e1eb;border-radius:16px;padding:16px 18px}
+.ax-cast dt{font-weight:700;font-size:1.05rem}
+.ax-cast dt span{display:block;font-size:.83rem;font-weight:400;color:#974900;margin-top:2px}
+.ax-cast dd{margin:9px 0 0;font-size:.94rem;line-height:1.5;color:var(--ink)}
+.ax-cast dd b{color:#386484}
+.ax-cast .ax-limit{border-top:1px solid var(--line);padding-top:15px;margin-top:18px;font-size:.94rem;color:#294760}
+.ax-cast code{font:.915em/1.45 ui-monospace,monospace;color:#23455e;letter-spacing:-.025em}
+@media print{.ax-cast dl{grid-template-columns:1fr 1fr}}

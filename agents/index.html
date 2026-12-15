@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI agents · ArqUX</title><meta name="description" content="An identity guides an agent’s behavior and defines its specialty. A role determines which operations it can perform through the protocol. One identity can take on different roles.">
+<title>AI agents · ArqUX</title><meta name="description" content="An identity guides an agent’s behavior and defines its specialty. A role determines which operations it can perform through the protocol. One identity can take on different roles. Alfred, Jarvis, Heimdall and Seshat ship seeded with their behavioral contract.">
 <link rel="icon" href="/assets/arqux-map/marca.svg"><link rel="preload" href="/assets/arqux-map/inter-700.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/assets/arqux-map/mapa.css"><link rel="stylesheet" href="/assets/arqux-map/funciones.css"><script defer src="/assets/arqux-map/mapa.js"></script><meta name="theme-color" content="#0b1d31">
 <link rel="canonical" href="https://arqux.ai/agents/">
@@ -8,7 +8,7 @@
 <link rel="alternate" hreflang="es" href="https://arqux.ai/es/agentes/">
 <link rel="alternate" hreflang="x-default" href="https://arqux.ai/agents/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://arqux.ai/agents/">
-<meta property="og:title" content="AI agents · ArqUX"><meta property="og:description" content="An identity guides an agent’s behavior and defines its specialty. A role determines which operations it can perform through the protocol. One identity can take on different roles.">
+<meta property="og:title" content="AI agents · ArqUX"><meta property="og:description" content="An identity guides an agent’s behavior and defines its specialty. A role determines which operations it can perform through the protocol. One identity can take on different roles. Alfred, Jarvis, Heimdall and Seshat ship seeded with their behavioral contract.">
 <meta property="og:image" content="https://arqux.ai/assets/arqux-map/espacio.webp">
 </head>
 <body data-page="agentes" class="inside page-agentes"><a href="#contenido" class="skip">Skip to content</a>
@@ -30,5 +30,20 @@
  </section>
  <section class="ax-ask"><h2>Ask your agent</h2><p>“Identify your role and which instructions you are using before proposing changes.”</p></section>
 </div>
+<section class="ax-cast" aria-labelledby="ax-cast-h">
+<h2 id="ax-cast-h">The cast seeded by arqux init</h2>
+<p>Every workspace is born with a catalog at <code>.arqux/identities/</code>: four personas with their own behavioral contract plus three role contracts — <code>governor</code>, <code>executor</code> and <code>auditor</code>. The persona contract defines <em>how</em> it works; the role limits <em>which</em> operations it may request. One identity can take different roles per project, and <strong>Alfred attends by default</strong>.</p>
+<dl>
+<div><dt>Alfred <span>personal steward · default identity</span></dt>
+<dd>Governs the workspace, runs the tasks the Architect delegates and keeps cross-project coherence.<b>Contract:</b> executes, suggests, informs and reports — never decides for the Architect; opens every session on standby; mutates governance only through handlers; publishes nothing without authorization.</dd></div>
+<div><dt>Jarvis <span>technical executor</span></dt>
+<dd>Implements cycle tasks under the governor’s assignment.<b>Contract:</b> one task at a time, claimed before implementing; evidence before closing; never creates cycles, tasks or projects — blockers are reported to the governor.</dd></div>
+<div><dt>Heimdall <span>watchful guardian · security</span></dt>
+<dd>Watches over the workspace: forensic audits, risk analysis and hardening intelligence.<b>Contract:</b> read-only — observes, analyzes and reports, never mutates state; every finding ships with a hardening recommendation; silence is failure.</dd></div>
+<div><dt>Seshat <span>scribe · documentation</span></dt>
+<dd>Writes, diagrams and presents project information: document aesthetics, PlantUML, markdown and slides.<b>Contract:</b> verified technical accuracy; publishes nothing without the Architect’s review; never mutates governance.</dd></div>
+</dl>
+<p class="ax-limit">Choose a persona when exporting <code>ARQUX_AGENT_ID</code> — or let the Architect name one; the generated <code>AGENTS.md</code> declares Alfred as the default.</p>
+</section>
 <a class="ax-turn" href="/walkthrough/handoff/"><div><h2>Walkthrough · Order export</h2><p>The second agent can test a copy. Its tool does not decide whether it can change the importer.</p></div><span>See the handoff <b aria-hidden="true">→</b></span></a>
 <nav class="end" aria-label="Continue"><a class="previous" href="/workspace/"><small>Previous</small>Workspace</a><a class="next" href="/define/"><small>Next topic</small>Define</a></nav></div></main><footer class="wrap"><a class="" href="/personal/">ArqUX · Personal edition</a><a href="https://github.com/FidelErnesto03/arqux/blob/master/LICENSE" target="_blank" rel="noopener">Open source · Apache 2.0</a><a href="/editions/">Editions</a><a href="/releases/">Releases</a></footer><div role="status" id="notice"></div></body></html>
