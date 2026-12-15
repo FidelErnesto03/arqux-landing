@@ -24,7 +24,7 @@
 <li><span class="ax-num" aria-hidden="true"></span><strong>When work resumes</strong><p>The recipient checks the handoff against the current plan before continuing.</p></li></ol>
  <p class="ax-limit">Restoring an existing session is a separate operation. If several sessions match and none is bound, specify which one to resume.</p>
  <details class="ax-check"><summary>How to check in ArqUX<span aria-hidden="true"></span></summary>
- <p>Run the check from the project directory with an identity configured.</p>
+ <p>Run the check from the project directory with your agent’s identity configured.</p>
  <pre><code>arqux call cortex.entry.list path=.arqux/brain.cortex sigil=HND</code></pre>
  <p><code>session.handoff</code> writes the recipient’s <code>HND</code> entry. Another handoff to the same agent updates it. Look for the recipient and summary among the recorded handoffs. Use <code>session_ref</code> with <code>session.resume</code> to select a session.</p><div class="ax-refs"><a href="https://github.com/FidelErnesto03/arqux/blob/master/src/arqux/handlers/session_handoff.py">View source</a><a href="https://github.com/FidelErnesto03/arqux/blob/master/HANDLERS.md">Operation reference</a></div></details>
  </section>

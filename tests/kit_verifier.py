@@ -53,7 +53,7 @@ for row in routes:
   if row['original']=='docs.html':check('/docs/'+lang.lower()+'/README.md' in src,route+' índice documental')
   if row['original']=='empezar.html':
    h2=[re.sub(r'<[^>]+>','',x) for x in re.findall(r'<h2>.*?</h2>',src)]
-   esperado=['The short path: ask your agent','Install the framework','Set your identity','Create your workspace','Register a project','Connect your agent','Check where you’re working'] if lang=='EN' else ['La vía corta: pídeselo a tu agente','Instala el framework','Define tu identidad','Crea tu espacio de trabajo','Registra un proyecto','Conecta tu agente','Comprueba dónde vas a trabajar']
+   esperado=['The short path: ask your agent','Install the framework','Set the agent’s identity','Create your workspace','Register a project','Connect your agent','Check where you’re working'] if lang=='EN' else ['La vía corta: pídeselo a tu agente','Instala el framework','Define la identidad del agente','Crea tu espacio de trabajo','Registra un proyecto','Conecta tu agente','Comprueba dónde vas a trabajar']
    check(h2==esperado,route+' orden de los pasos')
    check(len(p.all('pre'))==7,route+' instalación: siete bloques')
    check('ARQUX_AGENT_ID' in src and 'ARQUX_AGENT_ROLE' in src,route+' variables de identidad')

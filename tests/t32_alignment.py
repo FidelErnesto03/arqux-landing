@@ -72,7 +72,7 @@ def main():
                 check(f"master/docs/en/root/{d}.md" in s, f"EN page {r} links docs/en/root/{d}")
 
     # 3. quickstart: cinco bloques y dos variables
-    for path, word in (("start/index.html", "Set your identity"), ("es/empezar/index.html", "Define tu identidad")):
+    for path, word in (("start/index.html", "Set the agent’s identity"), ("es/empezar/index.html", "Define la identidad del agente")):
         s = page(ROOT / path)
         check(s.count("<section") == 7, f"{path}: seven step blocks (got {s.count('<section')})")
         check(word in s, f"{path}: identity block present")

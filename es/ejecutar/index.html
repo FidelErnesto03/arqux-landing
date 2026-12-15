@@ -24,7 +24,7 @@
 <li><span class="ax-num" aria-hidden="true"></span><strong>Evitar duplicados</strong><p>Dos agentes pueden tomar tareas diferentes en paralelo. El protocolo rechaza una segunda asignación de la misma tarea.</p></li></ol>
  <p class="ax-limit">Los controles dependen de la configuración de roles y del uso del protocolo. El acceso directo al sistema queda fuera de ese control.</p>
  <details class="ax-check"><summary>Cómo comprobarlo en ArqUX<span aria-hidden="true"></span></summary>
- <p>Ejecuta la consulta en la carpeta del proyecto con tu identidad configurada.</p>
+ <p>Ejecuta la consulta en la carpeta del proyecto con la identidad de tu agente configurada.</p>
  <pre><code>arqux call blueprint.list
 arqux call task.list</code></pre>
  <p>Revisa el plan con <code>blueprint.read</code> para ver sus asignaciones. <code>task.list</code> consulta las tareas del proyecto. Para distinguir alcances, <code>blueprint.claim</code> admite <code>sequential</code> o una tarea del plan indicada con <code>task:T-N.N</code>.</p><div class="ax-refs"><a href="https://github.com/FidelErnesto03/arqux/blob/master/src/arqux/handlers/blueprint/lifecycle.py">Ver la fuente</a><a href="https://github.com/FidelErnesto03/arqux/blob/master/src/arqux/permissions.py">Consultar los permisos</a></div></details>

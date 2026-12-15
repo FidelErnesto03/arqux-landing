@@ -123,7 +123,8 @@
 .ax-cast{margin-top:clamp(30px,4.5vh,54px)}
 .ax-cast>h2{font-size:1.36rem;text-wrap:balance;margin:0 0 8px}
 .ax-cast>p{max-width:78ch;color:var(--ink);margin:0}
-.ax-cast dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin:20px 0 0}
+.ax-cast dl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0 0}
+@media(max-width:560px){.ax-cast dl{grid-template-columns:1fr}}
 .ax-cast dl>div{background:linear-gradient(137deg,#fff 32%,#f3f7fb);border:1px solid #d6e1eb;border-radius:16px;padding:16px 18px}
 .ax-cast dt{font-weight:700;font-size:1.05rem}
 .ax-cast dt span{display:block;font-size:.83rem;font-weight:400;color:#974900;margin-top:2px}
