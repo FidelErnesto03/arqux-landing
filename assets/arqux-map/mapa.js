@@ -113,10 +113,16 @@ const aliasMap={
 const names=aliasMap[document.documentElement.lang]?.[page];
 const handleHash=()=>{
  const h=location.hash.slice(1);
- if(names && Object.prototype.hasOwnProperty.call(names,h)) location.replace(names[h]+location.search);
+ if(names && Object.prototype.hasOwnProperty.call(names,h)){location.replace(names[h]+location.search);return true}
+ return false;
 };
-handleHash();
+const aliasRedirect=handleHash();
 window.addEventListener('hashchange',handleHash);
+if(!aliasRedirect){
+ const an=document.createElement('script');
+ an.src='/assets/arqux-map/analytics.js';an.async=true;an.onerror=()=>{};
+ document.head.appendChild(an);
+}
 document.documentElement.classList.add('js');
 const menu=$('#menu'),nav=$('#mainlinks'),pause=$('#pause'),body=document.body;
 function expand(open){
@@ -142,6 +148,9 @@ document.querySelectorAll('button.copy, button.copy-btn').forEach(btn=>{
    await navigator.clipboard.writeText(text);
    label.textContent=isEnglish?'Copied':'Copiados';
    announce(isEnglish?'Commands copied':'Comandos copiados');
+   if(btn.dataset.copyKind==='install'&&page==='empezar'){
+    document.dispatchEvent(new Event('arqux:install-copied'));
+   }
   }catch{
    if(code){
     const range=document.createRange();range.selectNodeContents(code);
