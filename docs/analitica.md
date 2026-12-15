@@ -48,7 +48,7 @@ activación manual probada), `data-domains`, `data-exclude-hash="true"`,
 | `map_interaction` | `lang`,`page`,`node` | Solo portada; los 9 nodos; destino normaliza idioma |
 | `language_change` | `lang`,`page`,`to_lang` | `a.language[hreflang]`; nunca propaga UTM |
 | `click_github` | `lang`,`page`,`target`,`placement` | Solo `github.com/FidelErnesto03/arqux*`; excluye arqux-landing, codec-cortex y otros repos |
-| `copy_install` | `lang`,`page`,`method:'source'` | Solo botón `data-copy-kind="install"` tras `writeText` exitoso |
+| `copy_install` | `lang`,`page`,`method:'pypi'|'source'` | Solo botón `data-copy-kind="install"` tras `writeText` exitoso |
 
 `target`: root (repo raíz) · docs (`docs/` en la ruta) · source (`src/`) ·
 releases (`/releases`) · issues (`/issues`) · license (archivo `LICENSE`/`NOTICE`) · other.
