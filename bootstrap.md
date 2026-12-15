@@ -3,12 +3,12 @@
 Instructions for an AI agent (harness) asked to install and initialize ArqUX
 for the user ("the Architect"). Work through every step; ask the Architect
 only when a choice is genuinely theirs — workspace location, project name.
-Supported platforms: Linux and macOS; Windows via WSL. Native Windows is
-not supported yet.
+Supported platforms: Linux, macOS and Windows, natively.
 
 ## 1. Preconditions
 
-- Python 3.10 or later and pip: `python3 --version`. If missing, stop and
+- Python 3.10 or later and pip: `python3 --version` (on Windows,
+  `python --version` or `py --version`). If missing, stop and
   report to the Architect — do not install Python yourself unless asked.
 - A shell with write access to the directory chosen in step 2.
 
@@ -42,8 +42,8 @@ not supported yet.
   Architect names a different agent, use that one — but it must come
   from the catalog: invented names get `PERMISSION_DENIED` on governed
   operations.
-- On PowerShell/CMD the env syntax differs (`$env:ARQUX_AGENT_ID`); prefer
-  bash/WSL.
+- On PowerShell/CMD the env syntax differs (`$env:ARQUX_AGENT_ID="alfred"`,
+  `set ARQUX_AGENT_ID=alfred`); on bash use `export` as shown.
 
 ## 5. Initialize
 
