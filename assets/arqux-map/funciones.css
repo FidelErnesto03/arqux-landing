@@ -37,7 +37,7 @@
 .ax-check[open] summary span:after{content:"−"}
 .ax-check summary:focus-visible,.ax-turn:focus-visible,.ax-related a:focus-visible{outline:3px solid #2c608c;outline-offset:4px;border-radius:4px}
 .ax-check pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#10283f;margin:8px 0 13px;padding:14px 16px;border-radius:10px}
-.ax-check pre code{color:white}
+.ax-check pre code,.ax-path .snippet code,.ax-next .snippet code{color:white}
 .ax-check .ax-refs,.ax-related{display:flex;align-items:baseline;gap:9px 18px;flex-wrap:wrap;margin-top:15px}
 .ax-refs a,.ax-related a,.ax-next a{color:#325d81;text-decoration:underline;text-underline-offset:4px;font-weight:700}
 .ax-refs a{font-size:.91rem}
