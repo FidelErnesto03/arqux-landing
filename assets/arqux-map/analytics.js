@@ -5,8 +5,8 @@
 (()=>{
  const CONFIG={
   enabled:false,                  // activación externa pendiente (fase CYC-OBJ-3)
-  scriptUrl:'',                   // src público del fragmento emitido por la instancia
-  websiteId:'',                   // id público del sitio en la propiedad Umami
+  scriptUrl:'https://cloud.umami.is/script.js',
+  websiteId:'63ba5f18-963d-455a-a90d-70e09d491af9',
   allowedHosts:['arqux.ai']       // producción limitada a arqux.ai sobre HTTPS
  };
  // Costura de pruebas (t36): window.__ARQUX_ANALYTICS__ sobrescribe CONFIG antes
