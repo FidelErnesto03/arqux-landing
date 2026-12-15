@@ -14,8 +14,12 @@ Windows is not supported yet.
 
 ## 2. Choose the workspace directory
 
-- Do NOT assume the current working directory is the intended one. If the
-  Architect has not named a directory, propose `<cwd>/arqux-workspace` or ask.
+- Do NOT assume the current working directory is the intended one.
+- The default workspace location is a directory named `arqux-workspace`
+  inside the user's home (base) directory — resolve that base directory per
+  the agent's own shell (`~` on POSIX shells, `%USERPROFILE%` /
+  `$env:USERPROFILE` on Windows); do not hardcode an absolute path.
+- Only deviate if the Architect names a different location — then use that.
 - `mkdir -p <dir> && cd <dir>` — all governance artifacts live inside it.
 - A fresh, dedicated directory is recommended; `arqux init` also works in a
   non-empty directory, but the workspace then governs whatever is there.
