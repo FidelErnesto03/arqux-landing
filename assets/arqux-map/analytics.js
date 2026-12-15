@@ -4,7 +4,7 @@
 'use strict';
 (()=>{
  const CONFIG={
-  enabled:false,                  // activación externa pendiente (fase CYC-OBJ-3)
+  enabled:true,                   // activado por GO del Arquitecto (CYC-OBJ-3, T-001)
   scriptUrl:'https://cloud.umami.is/script.js',
   websiteId:'63ba5f18-963d-455a-a90d-70e09d491af9',
   allowedHosts:['arqux.ai']       // producción limitada a arqux.ai sobre HTTPS
