@@ -71,7 +71,7 @@
 .ax-flow{display:block}
 .ax-path{margin:18px 0;box-shadow:none}
 .ax-check>*{display:block}
-.ax-check pre code{color:black}
+.ax-check pre code,.ax-path .snippet code,.ax-next .snippet code{color:black}
 }
 
 /* Movimiento reducido */
