@@ -57,7 +57,7 @@ for row in routes:
    check(h2==esperado,route+' orden de los pasos')
    check(len(p.all('pre'))==7,route+' instalación: siete bloques')
    check('ARQUX_AGENT_ID' in src and 'ARQUX_AGENT_ROLE' in src,route+' variables de identidad')
-check(len(seen)==38,'Se esperaban 38 rutas únicas')
+check(len(seen)==40,'Se esperaban 40 rutas únicas')
 js=root/'assets/arqux-map/mapa.js'
 check(js.is_file(),'Falta JS')
 s=js.read_text(encoding='utf8') if js.is_file() else ''

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evalúa el relevo entre agentes de IA · ArqUX</title><meta name="description" content="Ejecuta una prueba de ArqUX con una versión fijada para verificar el contexto del relevo, la autoría, la evidencia y los permisos.">
+<link rel="icon" href="/assets/arqux-map/marca.svg"><link rel="preload" href="/assets/arqux-map/inter-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/arqux-map/mapa.css"><link rel="stylesheet" href="/assets/arqux-map/funciones.css"><script defer src="/assets/arqux-map/mapa.js"></script><meta name="theme-color" content="#0b1d31">
+<link rel="canonical" href="https://arqux.ai/es/evaluacion/">
+<link rel="alternate" hreflang="en" href="https://arqux.ai/evaluation/">
+<link rel="alternate" hreflang="es" href="https://arqux.ai/es/evaluacion/">
+<link rel="alternate" hreflang="x-default" href="https://arqux.ai/evaluation/">
+<meta property="og:type" content="article"><meta property="og:url" content="https://arqux.ai/es/evaluacion/">
+<meta property="og:title" content="Evalúa el relevo entre agentes de IA · ArqUX"><meta property="og:description" content="Ejecuta una prueba de ArqUX con una versión fijada para verificar el contexto del relevo, la autoría, la evidencia y los permisos.">
+<meta property="og:image" content="https://arqux.ai/assets/arqux-map/espacio.webp">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://arqux.ai/es/evaluacion/#page",
+      "url": "https://arqux.ai/es/evaluacion/",
+      "name": "¿Puede un segundo agente recuperar tu decisión?",
+      "description": "Ejecuta una prueba de ArqUX con una versión fijada para verificar el contexto del relevo, la autoría, la evidencia y los permisos.",
+      "inLanguage": "es",
+      "isPartOf": {
+        "@id": "https://arqux.ai/#website"
+      },
+      "about": {
+        "@id": "https://arqux.ai/#arqux"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="evaluacion" class="inside page-editions"><a href="#contenido" class="skip">Saltar al contenido</a>
+<header><div class="wrap bar"><a class="brand" href="/es/" aria-label="ArqUX · Inicio"><img width="42" height="46" alt="" src="/assets/arqux-map/marca.svg">ArqUX</a>
+<nav id="mainlinks" aria-label="Principal"><a class="" href="/es/">Mapa interactivo</a><a class="" href="/es/caso/">Caso práctico</a><a class="" href="/es/referencia/">Documentación</a></nav>
+<div class="actions"><a class="language" href="/evaluation/" hreflang="en" lang="en" aria-label="View in English">EN</a><a class="gitlink" href="https://github.com/FidelErnesto03/arqux" target="_blank" rel="noopener" aria-label="GitHub de ArqUX"><svg aria-hidden="true" class="ic git" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.26.79-.56v-2.23c-3.23.7-3.91-1.38-3.91-1.38-.52-1.34-1.29-1.69-1.29-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.19 1.78 1.19 1.03 1.77 2.71 1.25 3.37.96.1-.75.4-1.26.73-1.54-2.58-.29-5.28-1.29-5.28-5.73 0-1.27.45-2.31 1.19-3.12-.12-.29-.51-1.48.11-3.08 0 0 .98-.31 3.19 1.19a11.2 11.2 0 0 1 5.82 0c2.22-1.5 3.19-1.19 3.19-1.19.62 1.6.23 2.79.11 3.08.74.81 1.19 1.85 1.19 3.12 0 4.45-2.71 5.43-5.29 5.72.42.36.79 1.06.79 2.14v3.27c0 .3.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg><span>GitHub</span></a><a class="cta" href="/es/empezar/">Empezar</a><button type="button" id="menu" aria-label="Menú" aria-expanded="false" aria-controls="mainlinks"><svg aria-hidden="true" class="ic burger" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg aria-hidden="true" class="ic close" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></div></header><main id="contenido" tabindex="-1"><div class="wrap ed-page">
+<div class="ax-intro"><h1>¿Puede un segundo agente recuperar tu decisión?</h1><p class="lead">En el caso de pedidos, el operador conserva el formato CSV porque el importador existente lee el importe de la tercera columna. El siguiente agente necesita recuperar esa decisión y su motivo antes de modificar el formato.</p></div>
+<section><h2>Qué comprueba la prueba por CLI</h2><ul class="ed-list"><li>Una segunda identidad lee la decisión original y su motivo desde el proyecto local en un proceso nuevo.</li><li>El registro de relevo conserva la autoría.</li><li>Un auditor puede recuperar el evento de relevo desde el registro de evidencia.</li><li>El protocolo rechaza una escritura del auditor y conserva el resultado registrado.</li></ul></section>
+<section><h2>Repite la comprobación</h2><p>Verificado con ArqUX 1.0.0.post3 desde PyPI en Linux y Python 3.12 el 19 de diciembre de 2026. El proyecto y las identidades son de ejemplo. Puedes repetir la prueba sin modelo ni clave de API.</p><p><a class="cta" href="https://github.com/FidelErnesto03/arqux/tree/master/examples/handoff-evaluation">Ejecutar la prueba desde GitHub</a></p></section>
+<section><h2>Compáralo con tu forma actual de trabajar</h2><p>Dale a cada flujo la misma tarea, la restricción del CSV y la misma información inicial. Abre una sesión nueva para el segundo agente. Registra si recupera el motivo, identifica quién entregó el trabajo y encuentra la evidencia original. Cuenta cuántas aclaraciones y cuánto tiempo necesita antes de retomar el trabajo con seguridad.</p><p>La prueba cubre el protocolo local y los roles declarados. Evalúa por separado el comportamiento de los modelos, la compatibilidad de los clientes MCP, la importación real del CSV y el aislamiento del sistema operativo.</p></section>
+<nav class="ax-related" aria-label="Fuentes"><strong>Fuentes</strong><a href="https://github.com/FidelErnesto03/arqux/tree/v1.0.0.post3">Código de la versión v1.0.0.post3</a><a href="/es/caso/">Caso ilustrativo de pedidos</a><a href="/es/referencia/">Documentación</a></nav>
+</div></main><footer class="wrap"><a class="" href="/es/personal/">ArqUX · Edición personal</a><a href="https://github.com/FidelErnesto03/arqux/blob/master/LICENSE" target="_blank" rel="noopener">Código abierto &nbsp; · &nbsp; Apache 2.0</a><a href="/es/ediciones/">Ediciones</a><a href="/es/versiones/">Versiones</a></footer><div role="status" id="notice"></div></body></html>

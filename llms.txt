@@ -1,6 +1,6 @@
 # ArqUX
 
-> ArqUX is an open-source framework for governing projects with AI agents. Your agents change. Your projects evolve. Your judgment endures. Each project retains its context, decisions and evidence in a local-first workspace. Reviewed findings may inform future work according to policy and review.
+> ArqUX is an open-source framework for governing projects with AI agents. Your agents change. Your projects evolve. Your judgment endures. The operator sets limits and reviews evidence. Agents execute the work. Each local project retains context, decisions and their rationale. Personal serves one operator with multiple agents; Team and Enterprise are in design.
 
 ## Version and evidence
 
@@ -11,8 +11,16 @@
 - `sync-harnesses` projects four instruction conventions (AGENTS.md, CLAUDE.md, GEMINI.md, .opencode/instructions.md). Four conventions are not four supported agents. Individual reported integrations have different evidence levels. MCP stdio requires client configuration; instructions do not guarantee model compliance.
 - CORTEX/HCORTEX provide structured and human-readable representations. Codec certificate results apply to its declared corpus, not model comprehension or ArqUX security.
 - Hash seals support integrity checks against trusted references, not automatic attribution; signing is a separate explicit operation. Journal changes are explicit and version conflicts are detectable.
-- Five `indicators.*` queries exist in current source for workspace, project, cycle, blueprint and task. Their coverage and semantics still require validation. Workspace UI ships with the package and is served by `arqux ui`; it is a single-user read interface, not a hosted multi-user service.
+- Five `indicators.*` queries exist in current source for workspace, project, cycle, blueprint and task. Their coverage and semantics still require validation. The Personal workbench ships with the package and is served by `arqux ui`. It focuses on local review; administrative writes depend on the available governed routes.
 - No hosted multi-tenant service is offered by this framework. Optional voice and communication extensions are not part of the core adoption promise.
+
+## Evaluate a session handoff
+
+- [Evaluation EN](https://arqux.ai/evaluation/): what a second identity can recover, what the auditor can review and how to compare against an existing workflow.
+- [Evaluación ES](https://arqux.ai/es/evaluacion/): cómo comprobar el relevo, la autoría, el evento y el permiso.
+- [Reproducible exercise](https://github.com/FidelErnesto03/arqux/tree/master/examples/handoff-evaluation): temporary project using the actual CLI and a package version pinned in the exercise.
+- [Illustrated walkthrough EN](https://arqux.ai/walkthrough/): sample project that explains why preserving a CSV decision matters.
+- [Caso ilustrativo ES](https://arqux.ai/es/caso/): la misma historia de pedidos en español.
 
 ## Public pages
 

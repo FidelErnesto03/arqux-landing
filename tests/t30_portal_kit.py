@@ -2,7 +2,7 @@
 """Contrato del portal preliminar-c (nueva visión).
 
 Comprueba, contra el servidor local, lo que el BLP-001 promete:
-- las 38 rutas del kit responden 200;
+- las 40 rutas del kit responden 200;
 - los 9 recursos viven aislados en /assets/arqux-map/;
 - las 19 rutas conservadas siguen sirviendo;
 - las 90 reglas de anclas apuntan a destinos existentes;
@@ -54,7 +54,7 @@ def body(path):
 
 def main():
     pairs = list(csv.DictReader(open(KIT / "rutas.csv", encoding="utf-8")))
-    check(len(pairs) == 19, f"19 route pairs (got {len(pairs)})")
+    check(len(pairs) == 20, f"20 route pairs (got {len(pairs)})")
 
     for row in pairs:
         for lang in ("EN", "ES"):

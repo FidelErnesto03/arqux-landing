@@ -5,8 +5,7 @@ Receptor simulado: intercepta el script del proveedor (scriptUrl de prueba) y el
 endpoint de recolección, inyecta la configuración mediante la costura
 window.__ARQUX_ANALYTICS__ y valida las señales: una vista manual por documento
 válido, los cuatro eventos declarados, la atribución UTM permitida y los gates
-de privacidad/configuración. El sitio de producción queda intacto: la config
-real mantiene enabled=false.
+de privacidad/configuración. El stub solo actúa en el entorno local de prueba.
 
 Requiere `python3 -m http.server 8137` en la raíz del portal.
 """
@@ -136,7 +135,7 @@ def main():
     with sync_playwright() as p:
         browser = launch(p)
 
-        # ---------- A01: una vista manual por cada una de las 38 rutas ----------
+        # ---------- A01: una vista manual por cada una de las rutas canónicas ----------
         ctx = browser.new_context()
         rec = Rec(ctx)
         pg = ctx.new_page()
@@ -449,21 +448,20 @@ def main():
         pg.close()
         ctx.close()
 
-        # ---------- A11: sin duplicar en bfcache; demora del proveedor tolerada ----------
-        ctx = browser.new_context()
+        # ---------- A11: sin duplicar al volver desde el historial ----------
+        # Aísla la señal de analítica de las transiciones visuales del navegador.
+        ctx = browser.new_context(reduced_motion="reduce")
         rec = Rec(ctx)
         pg = ctx.new_page()
         pg.on("pageerror", lambda e: errors.append(f"A11 {e}"))
         pg.goto(BASE + "/es/", wait_until="load")
         wait_signal(pg)
         pg.click("nav.diagram a.t-tu")
-        try:
-            pg.wait_for_url("**/es/tu/**", timeout=5000)
-        except Exception:
-            pass
+        pg.wait_for_url(BASE + "/es/tu/")
         wait_signal(pg)
         n_before = len(rec.calls)
         pg.go_back()
+        pg.wait_for_url(BASE + "/es/")
         pg.wait_for_timeout(800)
         extra = len(rec.calls) - n_before
         check(extra <= 1, f"A11 bfcache-sin-duplicar (extra={extra})")

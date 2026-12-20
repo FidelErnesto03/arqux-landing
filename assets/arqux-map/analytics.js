@@ -26,7 +26,8 @@
   '/es/definir/':'definir','/es/ejecutar/':'ejecutar','/es/verificar/':'verificar','/es/memoria/':'memoria',
   '/es/sesiones/':'sesiones','/es/proyectos/':'proyectos','/es/caso/':'caso','/es/caso/relevo/':'acuerdo',
   '/es/caso/prueba/':'prueba','/es/referencia/':'docs','/es/empezar/':'empezar','/es/personal/':'alcance',
-  '/es/ediciones/':'ediciones','/es/versiones/':'releases'
+  '/es/ediciones/':'ediciones','/es/versiones/':'releases',
+  '/evaluation/':'evaluacion','/es/evaluacion/':'evaluacion'
  };
  // Nodo del mapa por ruta de destino, en ambos idiomas.
  const NODES={

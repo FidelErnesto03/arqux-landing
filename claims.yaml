@@ -6,9 +6,8 @@
 # result observed. A claim without those fields is not publishable.
 #
 #
-# link_policy: every code link in the portal follows `master`; the frozen
-# revision is recorded here, never in the link. `tracking: master` above states
-# the policy once.
+# link_policy: navigation to living source follows master. Links documenting
+# a reproducible evaluation may use an explicit release tag.
 # examined_sources: revisions whose source was read to write the statement, as
 # distinct from tested_sha (the revision where the command actually ran). Reading
 # a revision never promotes a claim to verified-in-execution.
@@ -28,8 +27,8 @@ framework:
   tested_at: "2026-12-12"
   examined_sha: bb040379d4922f7554509a50b0170ac34474d3d6
   examined_at: "2026-12-13"
-  pypi_latest_observed: "0.9.0"
-  pypi_checked_at: "2026-12-12"
+  pypi_latest_observed: "1.0.0.post3"
+  pypi_checked_at: "2026-12-19"
 
 claims:
   - claim_id: arqux_public_version_1_0_0
@@ -45,7 +44,7 @@ claims:
     conditions: "Linux, Python 3.12, clean virtualenv, network for dependencies"
     result: "arqux 1.0.0"
     evidence_url: "https://github.com/FidelErnesto03/arqux/blob/master/docs/en/tutorial/inicio-rapido.md"
-    scope: "Instalación desde código fuente; PyPI no publica 1.0.0 todavía."
+    scope: "Prueba histórica de instalación desde código fuente, 2026-12-12."
     status: verified-in-execution
     surface: ["/", "/es/", "/start/", "/es/empezar/"]
 
@@ -68,18 +67,18 @@ claims:
 
   - claim_id: arqux_pypi_status
     component: arqux-framework
-    statement_es: "PyPI ofrece hoy arqux 0.9.0; 1.0.0 aún no está publicada en el índice público."
-    statement_en: "PyPI currently serves arqux 0.9.0; 1.0.0 is not yet published to the public index."
+    statement_es: "PyPI ofrecía arqux 1.0.0.post3 en la consulta del 19 de diciembre de 2026."
+    statement_en: "PyPI served arqux 1.0.0.post3 when checked on December 19, 2026."
     evidence_type: verified-in-execution
     tested_sha: not-applicable
     examined_sources: []
-    tested_at: "2026-12-12"
-    command: "curl -s https://pypi.org/pypi/arqux/json"
+    tested_at: "2026-12-19"
+    command: "curl -fsS https://pypi.org/pypi/arqux/json (inspect info.version)"
     channel: pypi
     conditions: "Estado del índice público en el momento de la lectura"
-    result: "version 0.9.0; releases hasta 0.9.0; sin 1.0.0"
+    result: "info.version = 1.0.0.post3"
     evidence_url: "https://pypi.org/project/arqux/"
-    scope: "Estado del índice observado; puede cambiar antes del lanzamiento."
+    scope: "Estado del índice en la fecha de consulta."
     status: verified-in-execution
     surface: ["/start/", "/es/empezar/"]
 
@@ -193,7 +192,7 @@ claims:
     tested_sha: bb040379d4922f7554509a50b0170ac34474d3d6
     examined_sources: [bb040379d4922f7554509a50b0170ac34474d3d6]
     tested_at: "2026-12-13"
-    command: "head -2 ARQUX/LICENSE; grep -rl 'Personal edition\|Edición personal' --include=*.html landing | wc -l"
+    command: "head -2 ARQUX/LICENSE; grep -rl 'Personal edition\\|Edición personal' --include=*.html landing | wc -l"
     channel: source
     conditions: "Lectura del archivo de licencia del framework y del pie del portal"
     result: "Apache License 2.0; 35 páginas HTML con el pie Personal edition / Edición personal"
@@ -320,3 +319,21 @@ claims:
     scope: "Componente separado del framework; sus métricas no se extrapolan a ArqUX."
     status: documented
     surface: ["/verify/", "/es/verificar/", "/reference/", "/es/referencia/"]
+
+
+  - claim_id: evaluation_handoff_cli_post3
+    component: arqux-personal
+    statement_es: "En un proyecto temporal, la CLI de ArqUX 1.0.0.post3 permitió recuperar el motivo del relevo, conservar autoría y consultar evidencia. Rechazó una escritura por el rol auditor."
+    statement_en: "In a temporary project, the ArqUX 1.0.0.post3 CLI recovered the handoff reason, preserved authorship and let an auditor read the evidence. It denied a write under the auditor role."
+    evidence_type: verified-in-execution
+    tested_sha: not-applicable   # published wheel, not a source checkout
+    examined_sources: [62aa3f994e99c65fa54b122cf4e1a1ec012d4ba4]
+    tested_at: "2026-12-19"
+    command: "python examples/handoff-evaluation/run.py"
+    channel: pypi
+    conditions: "Linux, Python 3.12, arqux 1.0.0.post3, synthetic temporary project, version validated by CLI."
+    result: "4 PASS: decision_reason_recovered, handoff_author_preserved, handoff_event_reviewable, auditor_write_denied."
+    evidence_url: "https://github.com/FidelErnesto03/arqux/tree/master/examples/handoff-evaluation"
+    scope: "Local CLI protocol and exercise identities. No model, import, third-party MCP client, benchmark, or host isolation claim."
+    status: verified-in-execution
+    surface: ["/evaluation/", "/es/evaluacion/"]

@@ -2,7 +2,7 @@
 """Invariantes editoriales del portal (auditoría A05/A06/A07/A09).
 
 Comprueba sin navegador:
-- una descripción distinta por ruta (34/34);
+- una descripción distinta por ruta;
 - las páginas EN enlazan las versiones inglesas de los documentos raíz;
 - el quickstart conserva los siete bloques y las dos variables de identidad;
 - el registro de afirmaciones lleva evidencia fechada por ficha;
@@ -52,7 +52,7 @@ def main():
         m = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', s)
         descs[r] = m.group(1) if m else ""
     check(all(descs.values()), "every route has a description")
-    check(len(set(descs.values())) == len(routes), f"34 distinct descriptions (got {len(set(descs.values()))})")
+    check(len(set(descs.values())) == len(routes), f"distinct descriptions (got {len(set(descs.values()))})")
 
     # 2. idioma de los documentos raíz
     expected_en_docs = {

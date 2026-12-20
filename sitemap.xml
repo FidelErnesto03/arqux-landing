@@ -228,4 +228,16 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/versiones/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/releases/"/>
   </url>
+  <url>
+    <loc>https://arqux.ai/evaluation/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/evaluation/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/evaluacion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/evaluation/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/evaluacion/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/evaluation/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/evaluacion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/evaluation/"/>
+  </url>
 </urlset>
