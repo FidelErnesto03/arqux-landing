@@ -55,7 +55,7 @@ SECTIONS = {
     ],
     "start": [
         ("intro", "Qué vas a conseguir", "What you will get"),
-        ("channels", "Instalar 1.0.0", "Install 1.0.0"),
+        ("channels", "Instalar 1.0.1", "Install 1.0.1"),
         ("first-task", "Tu primera tarea", "Your first task"),
         ("connect", "Conectar tu agente", "Connect your agent"),
         ("handoff", "Continuar con otro agente", "Continue with another agent"),

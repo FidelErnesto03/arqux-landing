@@ -21,30 +21,30 @@ version: 3
 portal_commit_baseline: 291f5fb   # published 2026-12-13; full sha in git log
 framework:
   repo: https://github.com/FidelErnesto03/arqux
-  source_version: "1.0.0"
+  source_version: "1.0.1"
   tracking: master            # the portal's links always follow the latest commit
-  tested_sha: 33ce522c8c6005986f33e6b4ed8200207d4d1976
-  tested_at: "2026-12-12"
-  examined_sha: bb040379d4922f7554509a50b0170ac34474d3d6
-  examined_at: "2026-12-13"
+  tested_sha: 1bfcc450ea34ace407a61fe0e26c50f21cc416fa
+  tested_at: "2026-12-21"
+  examined_sha: 1bfcc450ea34ace407a61fe0e26c50f21cc416fa
+  examined_at: "2026-12-21"
   pypi_latest_observed: "1.0.0.post3"
-  pypi_checked_at: "2026-12-19"
+  pypi_checked_at: "2026-12-21"
 
 claims:
-  - claim_id: arqux_public_version_1_0_0
+  - claim_id: arqux_public_version_1_0_1
     component: arqux-framework
-    statement_es: "El sitio presenta ArqUX 1.0.0 como versión objetivo; la instalación declarada entrega esa versión desde el código fuente."
-    statement_en: "The site presents ArqUX 1.0.0 as the target version; the declared install delivers that version from source."
+    statement_es: "El sitio presenta ArqUX 1.0.1 como versión objetivo; la instalación declarada entrega esa versión desde el código fuente."
+    statement_en: "The site presents ArqUX 1.0.1 as the target version; the declared install delivers that version from source."
     evidence_type: verified-in-execution
-    tested_sha: 33ce522c8c6005986f33e6b4ed8200207d4d1976
-    examined_sources: [33ce522c8c6005986f33e6b4ed8200207d4d1976]
-    tested_at: "2026-12-12"
+    tested_sha: 1bfcc450ea34ace407a61fe0e26c50f21cc416fa
+    examined_sources: [1bfcc450ea34ace407a61fe0e26c50f21cc416fa]
+    tested_at: "2026-12-21"
     command: "git clone <repo> && python3 -m venv .venv && . .venv/bin/activate && pip install ./arqux && arqux --version"
     channel: source
     conditions: "Linux, Python 3.12, clean virtualenv, network for dependencies"
-    result: "arqux 1.0.0"
+    result: "arqux 1.0.1"
     evidence_url: "https://github.com/FidelErnesto03/arqux/blob/master/docs/en/tutorial/inicio-rapido.md"
-    scope: "Prueba histórica de instalación desde código fuente, 2026-12-12."
+    scope: "Prueba de instalación desde código fuente 1.0.1, 2026-12-21."
     status: verified-in-execution
     surface: ["/", "/es/", "/start/", "/es/empezar/"]
 
@@ -67,12 +67,12 @@ claims:
 
   - claim_id: arqux_pypi_status
     component: arqux-framework
-    statement_es: "PyPI ofrecía arqux 1.0.0.post3 en la consulta del 19 de diciembre de 2026."
-    statement_en: "PyPI served arqux 1.0.0.post3 when checked on December 19, 2026."
+    statement_es: "PyPI ofrecía arqux 1.0.0.post3 en la consulta del 21 de diciembre de 2026."
+    statement_en: "PyPI served arqux 1.0.0.post3 when checked on December 21, 2026."
     evidence_type: verified-in-execution
     tested_sha: not-applicable
     examined_sources: []
-    tested_at: "2026-12-19"
+    tested_at: "2026-12-21"
     command: "curl -fsS https://pypi.org/pypi/arqux/json (inspect info.version)"
     channel: pypi
     conditions: "Estado del índice público en el momento de la lectura"
@@ -321,19 +321,19 @@ claims:
     surface: ["/verify/", "/es/verificar/", "/reference/", "/es/referencia/"]
 
 
-  - claim_id: evaluation_handoff_cli_post3
+  - claim_id: evaluation_handoff_cli_1_0_1
     component: arqux-personal
-    statement_es: "En un proyecto temporal, la CLI de ArqUX 1.0.0.post3 permitió recuperar el motivo del relevo, conservar autoría y consultar evidencia. Rechazó una escritura por el rol auditor."
-    statement_en: "In a temporary project, the ArqUX 1.0.0.post3 CLI recovered the handoff reason, preserved authorship and let an auditor read the evidence. It denied a write under the auditor role."
+    statement_es: "En un proyecto temporal, la CLI de ArqUX 1.0.1 permitió recuperar el motivo del relevo, conservar autoría y consultar evidencia. Rechazó una escritura por el rol auditor."
+    statement_en: "In a temporary project, the ArqUX 1.0.1 CLI recovered the handoff reason, preserved authorship and let an auditor read the evidence. It denied a write under the auditor role."
     evidence_type: verified-in-execution
-    tested_sha: not-applicable   # published wheel, not a source checkout
-    examined_sources: [62aa3f994e99c65fa54b122cf4e1a1ec012d4ba4]
-    tested_at: "2026-12-19"
+    tested_sha: 1bfcc450ea34ace407a61fe0e26c50f21cc416fa
+    examined_sources: [1bfcc450ea34ace407a61fe0e26c50f21cc416fa]
+    tested_at: "2026-12-21"
     command: "python examples/handoff-evaluation/run.py"
-    channel: pypi
-    conditions: "Linux, Python 3.12, arqux 1.0.0.post3, synthetic temporary project, version validated by CLI."
+    channel: source
+    conditions: "Linux, Python 3.12, arqux 1.0.1 (tag v1.0.1), synthetic temporary project, version validated by CLI."
     result: "4 PASS: decision_reason_recovered, handoff_author_preserved, handoff_event_reviewable, auditor_write_denied."
-    evidence_url: "https://github.com/FidelErnesto03/arqux/tree/master/examples/handoff-evaluation"
+    evidence_url: "https://github.com/FidelErnesto03/arqux/tree/v1.0.1/examples/handoff-evaluation"
     scope: "Local CLI protocol and exercise identities. No model, import, third-party MCP client, benchmark, or host isolation claim."
     status: verified-in-execution
     surface: ["/evaluation/", "/es/evaluacion/"]
