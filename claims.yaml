@@ -23,11 +23,11 @@ framework:
   repo: https://github.com/FidelErnesto03/arqux
   source_version: "1.0.1"
   tracking: master            # the portal's links always follow the latest commit
-  tested_sha: 1bfcc450ea34ace407a61fe0e26c50f21cc416fa
+  tested_sha: 417434d01b12e0c25eb73b766474573bf25ccf1d
   tested_at: "2026-12-21"
-  examined_sha: 1bfcc450ea34ace407a61fe0e26c50f21cc416fa
+  examined_sha: 417434d01b12e0c25eb73b766474573bf25ccf1d
   examined_at: "2026-12-21"
-  pypi_latest_observed: "1.0.0.post3"
+  pypi_latest_observed: "1.0.1"
   pypi_checked_at: "2026-12-21"
 
 claims:
@@ -36,8 +36,8 @@ claims:
     statement_es: "El sitio presenta ArqUX 1.0.1 como versión objetivo; la instalación declarada entrega esa versión desde el código fuente."
     statement_en: "The site presents ArqUX 1.0.1 as the target version; the declared install delivers that version from source."
     evidence_type: verified-in-execution
-    tested_sha: 1bfcc450ea34ace407a61fe0e26c50f21cc416fa
-    examined_sources: [1bfcc450ea34ace407a61fe0e26c50f21cc416fa]
+    tested_sha: 417434d01b12e0c25eb73b766474573bf25ccf1d
+    examined_sources: [417434d01b12e0c25eb73b766474573bf25ccf1d]
     tested_at: "2026-12-21"
     command: "git clone <repo> && python3 -m venv .venv && . .venv/bin/activate && pip install ./arqux && arqux --version"
     channel: source
@@ -67,8 +67,8 @@ claims:
 
   - claim_id: arqux_pypi_status
     component: arqux-framework
-    statement_es: "PyPI ofrecía arqux 1.0.0.post3 en la consulta del 21 de diciembre de 2026."
-    statement_en: "PyPI served arqux 1.0.0.post3 when checked on December 21, 2026."
+    statement_es: "PyPI sirve arqux 1.0.1 en la consulta del 21 de diciembre de 2026."
+    statement_en: "PyPI serves arqux 1.0.1 as checked on December 21, 2026."
     evidence_type: verified-in-execution
     tested_sha: not-applicable
     examined_sources: []
@@ -76,7 +76,7 @@ claims:
     command: "curl -fsS https://pypi.org/pypi/arqux/json (inspect info.version)"
     channel: pypi
     conditions: "Estado del índice público en el momento de la lectura"
-    result: "info.version = 1.0.0.post3"
+    result: "info.version = 1.0.1"
     evidence_url: "https://pypi.org/project/arqux/"
     scope: "Estado del índice en la fecha de consulta."
     status: verified-in-execution
@@ -326,8 +326,8 @@ claims:
     statement_es: "En un proyecto temporal, la CLI de ArqUX 1.0.1 permitió recuperar el motivo del relevo, conservar autoría y consultar evidencia. Rechazó una escritura por el rol auditor."
     statement_en: "In a temporary project, the ArqUX 1.0.1 CLI recovered the handoff reason, preserved authorship and let an auditor read the evidence. It denied a write under the auditor role."
     evidence_type: verified-in-execution
-    tested_sha: 1bfcc450ea34ace407a61fe0e26c50f21cc416fa
-    examined_sources: [1bfcc450ea34ace407a61fe0e26c50f21cc416fa]
+    tested_sha: 417434d01b12e0c25eb73b766474573bf25ccf1d
+    examined_sources: [417434d01b12e0c25eb73b766474573bf25ccf1d]
     tested_at: "2026-12-21"
     command: "python examples/handoff-evaluation/run.py"
     channel: source
