@@ -49,7 +49,7 @@ for u,(es,en) in items.items():
         # La portada conserva la oficina interactiva y las escenas de introduccion;
         # el mapa funcional se separo a su propia pagina (T-001).
         assert len([a for t,a in p.tags if 'data-scene' in a])==6
-        assert {'paso1','paso2','paso3','actividades'} <= p.ids and '/assets/work/oficina.webp' in p.assets
+        assert {'paso1','paso2','paso3','actividades'} <= p.ids and '/assets/work/oficina-compartida.webp' in p.assets
         assert 'map' not in p.ids
         assert len([a for t,a in p.tags if a.get('class','').startswith(('step t-','tower t-','support t-'))])==0
     if u in ['/map/','/es/mapa/']:

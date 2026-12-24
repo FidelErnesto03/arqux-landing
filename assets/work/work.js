@@ -10,11 +10,11 @@
    seen.add(name);
    document.dispatchEvent(new CustomEvent('arqux:work',{detail:{name,path}}));
  }
- const episodes=all('.episode'), pins=all('.pin');
+ const episodes=all('.episode'), pins=all('.pin'), herodetails=one('.heroexample details');
  let opener;
  function story(hash,focus){
    if(!episodes.length)return;
-   const current=episodes.find(e=>e.id===hash);
+   const current=episodes.find(e=>e.id===hash)||(herodetails&&herodetails.open?episodes[0]:undefined);
    episodes.forEach(e=>e.hidden=e!==current);
    pins.forEach(a=>{
      a.setAttribute('aria-controls',a.hash.slice(1));
@@ -58,7 +58,7 @@
    lang.hash=(steps.includes(hash)||/^paso[123]$/.test(hash)||['map','channels','actividades','portal'].includes(hash))?hash:'';
  }
  function sync(){
-   const hash=location.hash.slice(1);
+   const hash=location.hash.slice(1);if(herodetails&&/^paso[123]$/.test(hash))herodetails.open=true;
    story(hash,true);reveal(hash);updateLang();
    if(casePage&&steps.includes(hash))one('#'+hash).scrollIntoView({block:'start'});
  }
@@ -121,5 +121,7 @@
  document.addEventListener('keydown',e=>{
    if(e.key==='Escape'&&one('.episode:not([hidden])'))one('.episode:not([hidden]) .endstory').click();
  });
+ if(herodetails)herodetails.addEventListener('toggle',()=>{if(herodetails.open&&!/^paso[123]$/.test(location.hash.slice(1)))history.replaceState(null,'','#paso1');sync()});
+ const hv=one('video.hero-video');if(hv){if(matchMedia('(prefers-reduced-motion: reduce)').matches){hv.pause();hv.removeAttribute('autoplay');}else{hv.play().catch(()=>{});}}
  resetPick();sync();window.addEventListener('hashchange',sync);window.addEventListener('popstate',sync);
 })();
