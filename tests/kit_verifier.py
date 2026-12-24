@@ -51,7 +51,7 @@ for row in routes:
   if route in ('/','/es/'):
    check(len([a for a in p.all('a') if 'data-scene' in a])==6,route+' seis tareas')
    check('workbench.png' in src and 'class="brandband"' in src,route+' portal y marca')
-   check(('Tu criterio permanece.' if lang=='ES' else 'Your judgment remains.') in re.search('<h1>(.*?)</h1>',src)[1],route+' lema')
+   check(('sin perder el contexto.' if lang=='ES' else 'without losing context.') in re.search('<h1>(.*?)</h1>',src)[1],route+' lema')
   if route in ('/map/','/es/mapa/'):
 
    check(len([d for d in p.all('a') if any(c in d.get('class','').split() for c in ('tower','step','support'))])==9,route+' nueve entradas')
