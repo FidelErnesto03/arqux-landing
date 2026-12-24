@@ -55,7 +55,7 @@
  function updateLang(){
    if(!lang)return;
    const hash=location.hash.slice(1);
-   lang.hash=(steps.includes(hash)||/^paso[123]$/.test(hash)||['map','channels','actividades'].includes(hash))?hash:'';
+   lang.hash=(steps.includes(hash)||/^paso[123]$/.test(hash)||['map','channels','actividades','portal'].includes(hash))?hash:'';
  }
  function sync(){
    const hash=location.hash.slice(1);
@@ -118,5 +118,8 @@
    });ob.observe(one('#map'));
  }
  document.documentElement.classList.add('work-js');
+ document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&one('.episode:not([hidden])'))one('.episode:not([hidden]) .endstory').click();
+ });
  resetPick();sync();window.addEventListener('hashchange',sync);window.addEventListener('popstate',sync);
 })();

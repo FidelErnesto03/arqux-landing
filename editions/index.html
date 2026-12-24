@@ -50,7 +50,7 @@
 <tr><th scope="row">Personal</th><td>Core, local interface, evidence and skills</td><td>Harden and document what exists</td><td>—</td></tr>
 <tr><th scope="row">Team</th><td>—</td><td>Team server, seats, roles, shared skills, audit, SSO</td><td>Managed backup</td></tr>
 <tr><th scope="row">Enterprise</th><td>—</td><td>—</td><td>Federation, SCIM, SIEM, BYOK, air-gapped, SLA</td></tr>
-</tbody></table></div><p>Team comes first because it reuses the workspace, agents and roles that already exist. Enterprise depends on federation and audit guarantees that build on Team.</p></section>
+</tbody></table></div><p>The design plans Team before Enterprise. Enterprise depends on federation and audit guarantees that build on Team.</p></section>
 
 <section><h2>Our commitments</h2><ol class="ed-list">
 <li data-commitment="1">The license of a published version does not change.</li>
@@ -58,9 +58,9 @@
 <li data-commitment="3">Your data can be exported without a paid plan.</li>
 <li data-commitment="4">Editions add coordination and control; they do not change the governance model.</li>
 <li data-commitment="5">Personal does not lose capabilities when Team or Enterprise exist.</li>
-<li data-commitment="6">Standard SSO belongs to Team; it is not reserved for the most expensive plan.</li>
+<li data-commitment="6">The Team design includes standard SSO. Availability depends on a published edition.</li>
 <li data-commitment="7">We publish no prices or dates until the edition is ready.</li>
-<li data-commitment="8">Pricing counts people or instances, never agents or executions.</li>
+<li data-commitment="8">Pricing is under consideration. Check the terms when an edition is published.</li>
 </ol></section>
 
 <section><h2>Questions</h2>
@@ -68,7 +68,7 @@
 <details class="ax-check"><summary>Can my company use the core?<span></span></summary><p>Yes. The protocol, the formats, the CLI and the MCP server are Apache 2.0 for everyone.</p></details>
 <details class="ax-check"><summary>What license will Team and Enterprise use?<span></span></summary><p>New coordination modules are licensed commercially. Where we publish that source, we use FSL-1.1-ALv2, which becomes Apache 2.0 two years after each release.</p></details>
 <details class="ax-check"><summary>Will you relicense what is already published?<span></span></summary><p>No. A published version keeps its license. New decisions apply to new modules only.</p></details>
-<details class="ax-check"><summary>Is SSO only in Enterprise?<span></span></summary><p>No. Standard SSO belongs to Team. Enterprise adds federation, provisioning and retention.</p></details>
+<details class="ax-check"><summary>Is SSO only in Enterprise?<span></span></summary><p>The Team design includes standard SSO. The Enterprise design also includes federation, provisioning and retention.</p></details>
 <details class="ax-check"><summary>Where does my data live?<span></span></summary><p>In local files you own. The local interface reads them; it does not upload them. Review what your agents and connected integrations share.</p></details>
 </section>
 

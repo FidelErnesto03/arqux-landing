@@ -49,15 +49,20 @@ for row in routes:
     if u.fragment and u.path==route:check(u.fragment in ids,route+' ancla '+h)
    if 'aria-controls' in d:check(d['aria-controls'] in ids,route+' aria-controls')
   if route in ('/','/es/'):
+   check(len([a for a in p.all('a') if 'data-scene' in a])==6,route+' seis tareas')
+   check('workbench.png' in src and 'class="brandband"' in src,route+' portal y marca')
+   check(('Tu criterio permanece.' if lang=='ES' else 'Your judgment remains.') in re.search('<h1>(.*?)</h1>',src)[1],route+' lema')
+  if route in ('/map/','/es/mapa/'):
+
    check(len([d for d in p.all('a') if any(c in d.get('class','').split() for c in ('tower','step','support'))])==9,route+' nueve entradas')
   if row['original']=='docs.html':check('/docs/'+lang.lower()+'/README.md' in src,route+' índice documental')
   if row['original']=='empezar.html':
    h2=[re.sub(r'<[^>]+>','',x) for x in re.findall(r'<h2>.*?</h2>',src)]
-   esperado=['The short path: ask your agent','Install the framework','Set the agent’s identity','Create your workspace','Register a project','Connect your agent','Check where you’re working'] if lang=='EN' else ['La vía corta: pídeselo a tu agente','Instala el framework','Define la identidad del agente','Crea tu espacio de trabajo','Registra un proyecto','Conecta tu agente','Comprueba dónde vas a trabajar']
+   esperado=['Do you already use an AI tool that can work with files on your computer?', 'Setup with a compatible agent','Install the framework','Set the agent’s identity','Create your workspace','Register a project','Connect your agent','Check where you’re working'] if lang=='EN' else ['¿Ya usas una herramienta de IA que puede trabajar con archivos en tu computadora?', 'Instalación con un agente compatible','Instala el framework','Define la identidad del agente','Crea tu espacio de trabajo','Registra un proyecto','Conecta tu agente','Comprueba dónde vas a trabajar']
    check(h2==esperado,route+' orden de los pasos')
    check(len(p.all('pre'))==7,route+' instalación: siete bloques')
    check('ARQUX_AGENT_ID' in src and 'ARQUX_AGENT_ROLE' in src,route+' variables de identidad')
-check(len(seen)==40,'Se esperaban 40 rutas únicas')
+check(len(seen)==58,'Se esperaban 58 rutas únicas')
 js=root/'assets/arqux-map/mapa.js'
 check(js.is_file(),'Falta JS')
 s=js.read_text(encoding='utf8') if js.is_file() else ''
