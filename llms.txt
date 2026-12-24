@@ -42,3 +42,15 @@
 - [Codec certificate](https://github.com/FidelErnesto03/codec-cortex/blob/f64a8af95d5ae0868d822b645015e347e79b278a/bench/results/certificate.json)
 - [PyPI](https://pypi.org/project/arqux/)
 - [Sitemap](https://arqux.ai/sitemap.xml)
+
+## Internal work scenarios · Fictional simulations, not customer deployments
+
+Personal is for one operator. People discuss priorities and decide. Agents assist with permitted tasks. The guidance brief is local, with no contact form.
+
+- [Plan the week](https://arqux.ai/cases/planning/) / [Organizar la semana](https://arqux.ai/es/casos/planificar/)
+- [Resume a project](https://arqux.ai/cases/resume/) / [Retomar un proyecto](https://arqux.ai/es/casos/retomar/)
+- [Explain a discrepancy](https://arqux.ai/cases/accounts/) / [Aclarar una diferencia](https://arqux.ai/es/casos/conciliar/)
+- [Check stock](https://arqux.ai/cases/stock/) / [Revisar existencias](https://arqux.ai/es/casos/inventario/)
+- [Coordinate transfers](https://arqux.ai/cases/freight/) / [Coordinar entregas internas](https://arqux.ai/es/casos/logistica/)
+- [Review a report](https://arqux.ai/cases/report/) / [Validar un informe](https://arqux.ai/es/casos/informe/)
+- [Guidance](https://arqux.ai/guidance/) / [Acompañamiento](https://arqux.ai/es/acompanamiento/)

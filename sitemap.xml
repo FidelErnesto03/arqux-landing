@@ -240,4 +240,112 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/evaluacion/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/evaluation/"/>
   </url>
+  <url>
+    <loc>https://arqux.ai/cases/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/cases/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/casos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/cases/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/casos/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/cases/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/casos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/cases/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/guidance/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/guidance/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/acompanamiento/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/guidance/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/acompanamiento/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/guidance/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/acompanamiento/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/guidance/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/map/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/map/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/mapa/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/map/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/mapa/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/map/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/mapa/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/map/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/cases/planning/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/cases/planning/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/casos/planificar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/cases/planning/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/casos/planificar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/cases/planning/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/casos/planificar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/cases/planning/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/cases/resume/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/cases/resume/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/casos/retomar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/cases/resume/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/casos/retomar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/cases/resume/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/casos/retomar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/cases/resume/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/cases/accounts/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/cases/accounts/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/casos/conciliar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/cases/accounts/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/casos/conciliar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/cases/accounts/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/casos/conciliar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/cases/accounts/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/cases/stock/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/cases/stock/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/casos/inventario/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/cases/stock/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/casos/inventario/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/cases/stock/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/casos/inventario/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/cases/stock/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/cases/freight/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/cases/freight/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/casos/logistica/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/cases/freight/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/casos/logistica/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/cases/freight/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/casos/logistica/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/cases/freight/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/cases/report/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/cases/report/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/casos/informe/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/cases/report/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/casos/informe/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/cases/report/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/casos/informe/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/cases/report/"/>
+  </url>
 </urlset>

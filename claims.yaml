@@ -337,3 +337,19 @@ claims:
     scope: "Local CLI protocol and exercise identities. No model, import, third-party MCP client, benchmark, or host isolation claim."
     status: verified-in-execution
     surface: ["/evaluation/", "/es/evaluacion/"]
+  - claim_id: internal_work_examples_v2
+    component: arqux-landing-preview
+    statement_es: "Seis simulaciones estáticas bilingües comparan información ficticia. La decisión y las conversaciones corresponden a las personas."
+    statement_en: "Six bilingual static simulations compare fictional inputs. People decide and communicate."
+    evidence_type: illustrative
+    tested_sha: null
+    examined_sources: ["432599feb00ca5b441ad37ee73d2a40e053ddd46", "Documento rector 2.0, páginas 10–21"]
+    tested_at: null
+    command: "python verificar.py"
+    channel: local-preview
+    conditions: "Paquete local de exploración con analítica desactivada."
+    result: "La comprobación local se documenta por separado. Pendiente de evaluación con usuarios."
+    evidence_url: null
+    scope: "Sin inferencia, multiusuario, formularios ni operaciones externas. La evidencia de relevo de Personal 1.0.1 se conserva por separado."
+    status: draft
+    surface: ["/es/casos/", "/cases/", "/es/acompanamiento/", "/guidance/", "/es/mapa/", "/map/", "/es/casos/planificar/", "/cases/planning/", "/es/casos/retomar/", "/cases/resume/", "/es/casos/conciliar/", "/cases/accounts/", "/es/casos/inventario/", "/cases/stock/", "/es/casos/logistica/", "/cases/freight/", "/es/casos/informe/", "/cases/report/"]

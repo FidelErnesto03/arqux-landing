@@ -1,4 +1,2 @@
 User-agent: *
-Allow: /
-
-Sitemap: https://arqux.ai/sitemap.xml
+Disallow: /

@@ -4,9 +4,9 @@
 'use strict';
 (()=>{
  const CONFIG={
-  enabled:true,                   // activado por GO del Arquitecto (CYC-OBJ-3, T-001)
+  enabled:false,                   // bloqueado en esta versión exploratoria
   scriptUrl:'https://cloud.umami.is/script.js',
-  websiteId:'63ba5f18-963d-455a-a90d-70e09d491af9',
+  websiteId:'',
   allowedHosts:['arqux.ai']       // producción limitada a arqux.ai sobre HTTPS
  };
  // Costura de pruebas (t36): window.__ARQUX_ANALYTICS__ sobrescribe CONFIG antes
@@ -17,6 +17,7 @@
  // Tabla canónica: ruta -> page = columna `original` de tests/fixtures/rutas.csv sin extensión.
  // No se deriva de data-page: `editions`/`ediciones` diverge y 404.html declara data-page="docs".
  const ROUTES={
+  '/es/casos/':'casos','/cases/':'casos','/es/acompanamiento/':'ayuda','/guidance/':'ayuda','/es/mapa/':'map','/map/':'map','/es/casos/planificar/':'planning','/cases/planning/':'planning','/es/casos/retomar/':'resume','/cases/resume/':'resume','/es/casos/conciliar/':'accounts','/cases/accounts/':'accounts','/es/casos/inventario/':'stock','/cases/stock/':'stock','/es/casos/logistica/':'freight','/cases/freight/':'freight','/es/casos/informe/':'report','/cases/report/':'report',
   '/':'index','/topics/':'indice','/you/':'tu','/workspace/':'espacio','/agents/':'agentes',
   '/define/':'definir','/execute/':'ejecutar','/verify/':'verificar','/memory/':'memoria',
   '/sessions/':'sesiones','/projects/':'proyectos','/walkthrough/':'caso','/walkthrough/handoff/':'acuerdo',
@@ -40,6 +41,11 @@
  const PAGES=Object.values(ROUTES);
  const LANGS=['es','en'];
  const EVENTS={
+  case_start:{keys:['lang','page'],vals:{}},
+  rule_open:{keys:['lang','page'],vals:{}},
+  case_resolution:{keys:['lang','page'],vals:{}},
+  brief_copy:{keys:['lang','page'],vals:{}},
+  next_path:{keys:['lang','page','path'],vals:{path:['start','technical','help']}},
   map_interaction:{keys:['lang','page','node'],vals:{node:['you','workspace','agents','define','execute','verify','memory','sessions','projects']}},
   language_change:{keys:['lang','page','to_lang'],vals:{to_lang:LANGS}},
   click_github:{keys:['lang','page','target','placement'],vals:{target:['root','docs','source','releases','issues','license','other'],placement:['header','content','footer']}},
@@ -128,6 +134,11 @@
   if(page==='empezar')send('copy_install',{lang,page,method:'pypi'});
  });
 
+ document.addEventListener('arqux:work',e=>{
+   const {name,path}=e.detail||{};
+   if(['case_start','rule_open','case_resolution','brief_copy'].includes(name))send(name,{lang,page});
+   if(name==='next_path'&&EVENTS.next_path.vals.path.includes(path))send(name,{lang,page,path});
+ });
  const load=()=>{
   try{
    const s=document.createElement('script');

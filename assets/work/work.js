@@ -1,0 +1,122 @@
+'use strict';
+(()=>{
+ const one=(sel,root=document)=>root.querySelector(sel);
+ const all=sel=>Array.from(document.querySelectorAll(sel));
+ const en=document.documentElement.lang==='en';
+ const lang=one('a.language');
+ const seen=new Set();
+ function signal(name,path){
+   if(seen.has(name))return;
+   seen.add(name);
+   document.dispatchEvent(new CustomEvent('arqux:work',{detail:{name,path}}));
+ }
+ const episodes=all('.episode'), pins=all('.pin');
+ let opener;
+ function story(hash,focus){
+   if(!episodes.length)return;
+   const current=episodes.find(e=>e.id===hash);
+   episodes.forEach(e=>e.hidden=e!==current);
+   pins.forEach(a=>{
+     a.setAttribute('aria-controls',a.hash.slice(1));
+     a.setAttribute('aria-expanded',String(a.hash==='#'+hash));
+   });
+   if(current&&focus){
+     current.focus({preventScroll:true});
+     current.scrollIntoView({block:'nearest'});
+   }
+ }
+ all('[data-role]').forEach(a=>a.addEventListener('click',e=>{
+   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+   e.preventDefault();
+   if(!a.closest('.episode'))opener=a;
+   if(location.hash!==a.hash)history.pushState(null,'',a.hash);
+   sync();
+ }));
+ all('.endstory').forEach(b=>b.addEventListener('click',()=>{
+   history.pushState(null,'','#top');
+   sync();(opener||pins[0]).focus();
+ }));
+ const steps=['task','review','update','decision','brief'];
+ const casePage=one('.wcase');
+ const picks=all('[data-pick]');
+ function resetPick(){
+   picks.forEach(b=>{b.setAttribute('aria-pressed','false');b.nextElementSibling.hidden=true});
+ }
+ function reveal(h){
+   if(!casePage)return;
+   const i=Math.max(0,steps.indexOf(h));
+   steps.forEach((s,k)=>one('#'+s).hidden=k>i&&!(i===3&&k===4));
+   one('.wexit').hidden=i<3;
+   if(i<2)resetPick();
+   if(i===2)one('#update [data-jump]').hidden=!picks.some(b=>b.getAttribute('aria-pressed')==='true');
+   if(i>=3)one('#update [data-jump]').hidden=false;
+   if(i===0&&h==='task'){seen.clear();all('details.source').forEach(d=>d.open=false)}
+ }
+ function updateLang(){
+   if(!lang)return;
+   const hash=location.hash.slice(1);
+   lang.hash=(steps.includes(hash)||/^paso[123]$/.test(hash)||['map','channels','actividades'].includes(hash))?hash:'';
+ }
+ function sync(){
+   const hash=location.hash.slice(1);
+   story(hash,true);reveal(hash);updateLang();
+   if(casePage&&steps.includes(hash))one('#'+hash).scrollIntoView({block:'start'});
+ }
+ all('[data-jump]').forEach(link=>link.addEventListener('click',e=>{
+    e.preventDefault();
+    const key=link.hash.slice(1);
+    signal('case_start');if(key==='decision')signal('case_resolution');
+    history.pushState(null,'',link.hash);sync();one('#'+key).focus({preventScroll:true});
+ }));
+ all('.source').forEach(d=>d.addEventListener('toggle',()=>{if(d.open){signal('case_start');signal('rule_open')}}));
+ picks.forEach(b=>b.onclick=()=>{
+   resetPick();b.setAttribute('aria-pressed','true');b.nextElementSibling.hidden=false;
+   one('#update [data-jump]').hidden=false;
+   one('.woptions').setAttribute('aria-live','polite');
+ });
+ if(casePage)one('[data-reset]').onclick=()=>{history.pushState(null,'','#task');sync();one('#task').focus();window.scrollTo(0,0)};
+ all('[data-path]').forEach(a=>a.addEventListener('click',()=>signal('next_path',a.dataset.path)));
+ const maker=one('.wmaker');
+ if(maker){
+   const update=()=>{
+     const [task,source,rule]=all('.wmaker select').map(x=>x.value.charAt(0).toLowerCase()+x.value.slice(1));
+     one('.wpre',maker).textContent=en?
+       'Prepare '+task+'. Use only '+source+' that I authorize. Please '+rule+'. Cite a source for each finding and list what I need to confirm with the team. Keep originals intact. Leave decisions and communication to me.':
+       'Prepara '+task+'. Usa solo '+source+' que yo autorice. El criterio principal es '+rule+'. Indica de dónde sale cada conclusión y qué debo confirmar con el equipo. Conserva los originales. Yo tomaré las decisiones y las comunicaré.';
+     one('.wfeedback',maker).textContent='';
+   };
+   maker.addEventListener('change',update);update();
+ }
+ all('[data-copy-brief],[data-address]').forEach(b=>b.onclick=async()=>{
+   const text=b.previousElementSibling;
+   const brief=b.hasAttribute('data-copy-brief');
+   const result=one('.wfeedback',b.closest('.wbrief,.wstart,.wmaker'));
+   const str=brief?text.textContent:location.href.split(/[?#]/)[0];
+   try{
+     await navigator.clipboard.writeText(str);
+     result.textContent=en?'Copied to clipboard.':'Copiado al portapapeles.';
+     if(brief)signal('brief_copy');
+   }catch{
+     result.textContent=brief?(en?'Text selected. Copy manually.':'Texto seleccionado. Usa la opción Copiar.'):(en?'Copy this address manually. ':'Copia este enlace manualmente. ')+str;
+     const range=document.createRange();range.selectNodeContents(brief?text:result);
+     getSelection().removeAllRanges();getSelection().addRange(range);
+   }
+ });
+ all('[data-print]').forEach(b=>b.onclick=()=>{
+   const fields=all('.wbrief details');const previous=fields.map(d=>d.open);
+   fields.forEach(d=>d.open=true);document.body.classList.add('brief-only');
+   window.addEventListener('afterprint',()=>{document.body.classList.remove('brief-only');fields.forEach((d,i)=>d.open=previous[i])},{once:true});
+   window.print();
+ });
+ if(one('#map')&&'IntersectionObserver' in window){
+   const ob=new IntersectionObserver(items=>{
+     if(items[0].isIntersecting&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+       const btn=one('#pause');
+       if(btn&&/Replay|Repetir/.test(btn.title))btn.click();
+       ob.disconnect();
+     }
+   });ob.observe(one('#map'));
+ }
+ document.documentElement.classList.add('work-js');
+ resetPick();sync();window.addEventListener('hashchange',sync);window.addEventListener('popstate',sync);
+})();
