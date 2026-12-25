@@ -18,7 +18,7 @@
     },
     {
       "ok": true,
-      "label": "1440-es: hub LCP <= 2500ms (got 100)"
+      "label": "1440-es: hub LCP <= 2500ms (got 108)"
     },
     {
       "ok": true,
@@ -58,7 +58,7 @@
     },
     {
       "ok": true,
-      "label": "1440-es: search result shows category and language (['Empezar', 'Español'])"
+      "label": "1440-es: search result shows category and language (['Guías', 'Español'])"
     },
     {
       "ok": true,
@@ -82,7 +82,7 @@
     },
     {
       "ok": true,
-      "label": "1440-es: result links are local (['/es/referencia/tutorial/inicio-rapido/', '/es/referencia/guias/arranque-agente/', '/reference/especificacion/'])"
+      "label": "1440-es: result links are local (['/es/referencia/guias/arranque-agente/', '/reference/especificacion/', '/es/referencia/tutorial/inicio-rapido/'])"
     },
     {
       "ok": true,
@@ -234,7 +234,7 @@
     },
     {
       "ok": true,
-      "label": "1440-en: hub LCP <= 2500ms (got 60)"
+      "label": "1440-en: hub LCP <= 2500ms (got 64)"
     },
     {
       "ok": true,
@@ -298,7 +298,7 @@
     },
     {
       "ok": true,
-      "label": "1440-en: result links are local (['/es/referencia/referencia/tiers/', '/reference/tutorial/inicio-rapido/', '/reference/guias/arranque-agente/'])"
+      "label": "1440-en: result links are local (['/es/referencia/referencia/tiers/', '/reference/guias/arranque-agente/', '/reference/guias/proyectar-agentes/'])"
     },
     {
       "ok": true,
@@ -450,7 +450,7 @@
     },
     {
       "ok": true,
-      "label": "375-es: hub LCP <= 2500ms (got 52)"
+      "label": "375-es: hub LCP <= 2500ms (got 48)"
     },
     {
       "ok": true,
@@ -490,7 +490,7 @@
     },
     {
       "ok": true,
-      "label": "375-es: search result shows category and language (['Empezar', 'Español'])"
+      "label": "375-es: search result shows category and language (['Guías', 'Español'])"
     },
     {
       "ok": true,
@@ -514,7 +514,7 @@
     },
     {
       "ok": true,
-      "label": "375-es: result links are local (['/es/referencia/tutorial/inicio-rapido/', '/es/referencia/guias/arranque-agente/', '/reference/especificacion/'])"
+      "label": "375-es: result links are local (['/es/referencia/guias/arranque-agente/', '/reference/especificacion/', '/es/referencia/tutorial/inicio-rapido/'])"
     },
     {
       "ok": true,
@@ -666,7 +666,7 @@
     },
     {
       "ok": true,
-      "label": "375-en: hub LCP <= 2500ms (got 44)"
+      "label": "375-en: hub LCP <= 2500ms (got 52)"
     },
     {
       "ok": true,
@@ -730,7 +730,7 @@
     },
     {
       "ok": true,
-      "label": "375-en: result links are local (['/es/referencia/referencia/tiers/', '/reference/tutorial/inicio-rapido/', '/reference/guias/arranque-agente/'])"
+      "label": "375-en: result links are local (['/es/referencia/referencia/tiers/', '/reference/guias/arranque-agente/', '/reference/guias/proyectar-agentes/'])"
     },
     {
       "ok": true,
@@ -940,19 +940,19 @@
   "requests_external": [],
   "metrics": {
     "hub-1440-es": {
-      "lcp_ms": 100,
+      "lcp_ms": 108,
       "cls": 0.0002
     },
     "hub-1440-en": {
-      "lcp_ms": 60,
+      "lcp_ms": 64,
       "cls": 0.0093
     },
     "hub-375-es": {
-      "lcp_ms": 52,
+      "lcp_ms": 48,
       "cls": 0.0065
     },
     "hub-375-en": {
-      "lcp_ms": 44,
+      "lcp_ms": 52,
       "cls": 0.0064
     }
   },
@@ -964,5 +964,5 @@
   ],
   "total": 234,
   "failures": 0,
-  "evidence_dir": "/tmp/prod-evid"
+  "evidence_dir": "/tmp/hub-evid"
 }

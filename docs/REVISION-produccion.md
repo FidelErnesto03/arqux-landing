@@ -68,7 +68,16 @@ ARQUX_ENV=preprod python3 fuente/build.py ../base-31-clean ../out-preprod
 python3 verificar.py ../out-preprod --env preprod
 ```
 
-## 5. Límites y notas
+## 5. Corrección de etiqueta: «Inicio rápido» vía agente vs tutorial manual
+
+- El hub de documentación presentaba como primera tarjeta de «Empezar» el tutorial del snapshot `docs/es/tutorial/inicio-rapido.md`, que es la **ejecución manual** heredada de ArqUX, no la petición para entregar al agente.
+- Corrección de presentación (sin editar el Markdown fuente ni el lock):
+  - En `/es/referencia/` y `/reference/`, bajo «Empezar», aparecen primero las tarjetas **«Inicio rápido con tu agente»** → `/es/empezar/#via-agente` (EN `/start/#via-agente`) y **«Guía para tu agente (bootstrap.md)»** → `/bootstrap.md`.
+  - El tutorial del snapshot se etiqueta con el título de presentación «Tutorial manual paso a paso: inicio rápido» / «Step-by-step manual tutorial: quick start» (override de renderizado; el `index.md` crudo y el sha256 del snapshot permanecen intactos) y muestra un aviso cruzado hacia la vía agente y `bootstrap.md`.
+  - `/es/empezar/` y `/start/` enlazan al tutorial manual desde la pestaña «Paso a paso».
+- `verificar.py` comprueba las tarjetas de agente en ambos hubs, el aviso cruzado en el tutorial y el enlace desde las páginas de inicio.
+
+## 6. Límites y notas
 
 - No se ha modificado el diseño, el contenido aprobado, el sitemap ni los assets; solo metadatos robots de las 157 rutas indexables, `robots.txt` y los verificadores.
 - El 404 y los 18 redirects heredados conservan `noindex` (no están en el sitemap).

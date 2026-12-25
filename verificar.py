@@ -292,6 +292,9 @@ for _f in _dm['files']:
     assert not re.search(r'<link\b[^>]+rel="(?:stylesheet|preload|icon)"[^>]+href="https?://',_src),(_route,'external asset')
     assert _src.count('id="docs-search-dialog"')==1 and 'id="docs-search-input"' in _src and 'id="docs-search-results"' in _src,(_route,'search ui')
     if 'class="docs-exercise"' in _src:_exercise_count+=1
+    if _f['rel']=='tutorial/inicio-rapido.md':
+        assert 'docs-callout-manual' in _src and 'href="/bootstrap.md"' in _src,(_route,'manual tutorial cross notice')
+        assert ('Inicio rápido con tu agente' in _src if _f['lang']=='es' else 'Quick start with your agent' in _src),(_route,'agent quickstart link')
     if _f['pair_route']:
         assert f'href="{_f["pair_route"]}"' in _src,(_route,'language switch')
 assert _exercise_count==8,('exercise blocks expected 8, got',_exercise_count)
@@ -307,6 +310,8 @@ for _hub in ('/es/referencia/','/reference/'):
     for _cat in ('start','guides','reference','concepts','operations','contribute'):
         assert f'id="cat-{_cat}"' in _hs,(_hub,'category '+_cat)
     assert _hs.count('class="docs-card"')>=45,(_hub,'cards')
+    _agent_href = 'href="/es/empezar/#via-agente"' if _hub.startswith('/es/') else 'href="/start/#via-agente"'
+    assert _agent_href in _hs and 'href="/bootstrap.md"' in _hs,(_hub,'agent quickstart cards')
     for _needle in ('id="docs-command-builder"','id="docs-validator"','id="docs-glossary"','data-docs-checklist','data-docs-search','id="docs-search-dialog"','llms-full.txt','llms.txt','data-pagefind-meta="title"','data-pagefind-meta="category"','data-pagefind-meta="lang"'):
         assert _needle in _hs,(_hub,'hub missing '+_needle)
     assert 'github.com/FidelErnesto03/arqux/blob/master' not in _hs and 'github.com/FidelErnesto03/arqux/tree/master' not in _hs,(_hub,'master link')
@@ -318,6 +323,9 @@ for _hub in ('/es/referencia/','/reference/'):
     assert _hs.count('data-docs-search')>=2,(_hub,'search openers')
 _p404=Page(get('404.html'))
 assert any('noindex' in c.lower() for c in _p404.robots),('404 must remain noindex',)
+for _sp,_tut in (('/es/empezar/','/es/referencia/tutorial/inicio-rapido/'),('/start/','/reference/tutorial/inicio-rapido/')):
+    _ss=get(_sp.strip('/')+'/index.html')
+    assert f'href="{_tut}"' in _ss,(_sp,'manual tutorial link')
 _llms=get('llms-full.txt')
 assert _dm['commit'] in _llms and _llms.count('<!-- doc: docs/')==99,('llms-full',_llms.count('<!-- doc: docs/'))
 _llms_txt=get('llms.txt')
