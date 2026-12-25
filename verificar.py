@@ -141,7 +141,7 @@ for u in ('/','/es/'):
     assert 'brand/og-image.png' in sh and '/assets/work/oficina-compartida.webp' in sh,(u,'social/poster v5')
 for u in ('/es/acompanamiento/','/guidance/'):
     sh=pages[u].read_text(encoding='utf-8')
-    assert 'id="consulta"' in sh and 'id="prepare"' in sh and 'hello@arqux.ai' in sh and 'mailto:hello@arqux.ai' in sh,(u,'oferta/contacto')
+    assert 'id="consulta"' in sh and 'id="prepare"' in sh and 'contacto@arqux.ai' in sh and 'mailto:contacto@arqux.ai' in sh,(u,'oferta/contacto')
     assert 'Cómo comprobamos' in sh or 'How we check' in sh,(u,'micro-protocolo')
 for u in ('/es/casos/','/cases/'):
     sh=pages[u].read_text(encoding='utf-8')

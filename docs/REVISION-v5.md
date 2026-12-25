@@ -13,7 +13,7 @@ Implementa el dictamen `docs/ArqUX-Landing-147ca45-Alfred.md` (todos los OBJ P0 
 |---|---|---|
 | `base` | Rama aislada `release/v5` desde `147ca45`; fuente reproducible en `fuente/`; build determinista | `diff -r out out2` = 0; `verificar.py`, `kit_verifier.py` verdes |
 | `oferta` | Acompañamiento/guidance reestructurado: H1 «¿Qué tarea te gustaría simplificar?» + párrafo literal del dictamen; dos caminos separados `#consulta` (Solicitar asesoría) y `#prepare` (Preparar una ficha por mi cuenta) | `verificar.py` v5: `id="consulta"`, `id="prepare"`; captura `v5/acomp.png` |
-| `contacto` | Bloque de contacto con `hello@arqux.ai`: botón `Abrir mi correo` (`mailto` con asunto `ArqUX · Primera consulta` y cuerpo opcional `Trabajo en ___ y necesito revisar ___.`), dirección visible `#contact-email`, botón copiar con fallback, aviso de que el envío se completa en el correo, sin ficha automática y sin datos de clientes/adjuntos | Playwright: mailto literal, copia al portapapeles y feedback «Dirección copiada.» |
+| `contacto` | Bloque de contacto con `contacto@arqux.ai`: botón `Abrir mi correo` (`mailto` con asunto `ArqUX · Primera consulta` y cuerpo opcional `Trabajo en ___ y necesito revisar ___.`), dirección visible `#contact-email`, botón copiar con fallback, aviso de que el envío se completa en el correo, sin ficha automática y sin datos de clientes/adjuntos | Playwright: mailto literal, copia al portapapeles y feedback «Dirección copiada.» |
 | `hero` | Antetítulo `ArqUX · Tu espacio de trabajo con IA`; H1 `Retoma tu trabajo sin volver a explicarlo todo.`; bajada nueva; CTA `Ver un ejemplo → #paso1`; secundario `Solicitar asesoría → /es/acompanamiento/#consulta`; `Explorar tareas` movido al cierre del ejemplo; nota «Ejemplo ficticio · Sin registro ni instalación» solo junto al ejemplo; ES/EN | `verificar.py` + `kit_verifier.py` actualizados a H1 v5; captura `v5/home.png` |
 | `ejemplo` | Paso 1 `Plano revisado 1,20 m · Visita 1,12 m · Diferencia 8 cm.`; Paso 2 `Tú decides mantener el plano en revisión y pedir otra medición.`; Paso 3 registro con ambas fuentes, motivo y pendiente, cierre `Así lo retomas mañana.` + enlace a `/es/casos/retomar/` (EN `/cases/resume/`); Escape, atrás, enlaces directos, foco de retorno y sin JS verificados | Playwright: `#paso1` abre details; pasos 1→2→3; `Cerrar` devuelve foco a `data-role=1` y hash `#top` |
 | `confianza` | Sustituido en todo el árbol (61 apariciones, ES/EN): `Tus archivos de proyecto se guardan localmente. Revisa qué datos compartes con tu herramienta de IA.` / `Your project files stay on your computer. Check what you share with your AI tool.`; ediciones separa Personal / asesoría de procesos / futura colaboración en diseño | Barrido completo sin ocurrencias antiguas; `verificar.py` v5; captura `v5/ediciones.png` |
@@ -38,7 +38,7 @@ Implementa el dictamen `docs/ArqUX-Landing-147ca45-Alfred.md` (todos los OBJ P0 
 - `ergonomia`: CTA de cierre por sección; «Ver todos los casos» al final; objetivos táctiles ≥44 px en controles nuevos; sin sticky que tape contenido.
 - `confianza`: registro del paso 3 como prueba; micro-protocolo «Cómo comprobamos» (3 líneas) en acompañamiento/guidance; sin badges ni claims nuevos.
 - `persona`: portada habla al dueño del problema; casos/empezar ofrecen la ficha reutilizable para consultores.
-- `medicion`: señales de comprensión (ejemplo/caso/ficha/canal) antes que conversión; canal de correo discreto; dirección `hello@arqux.ai` tomada de la documentación del proyecto (pendiente confirmación del Arquitecto antes de publicar).
+- `medicion`: señales de comprensión (ejemplo/caso/ficha/canal) antes que conversión; canal de correo discreto; dirección `contacto@arqux.ai` tomada de la documentación del proyecto (pendiente confirmación del Arquitecto antes de publicar).
 
 ## 4. Verificación
 
@@ -58,7 +58,7 @@ Capturas: `scratchpad/hypatia-shots/v5/{home,home-m,home-en,acomp,casos,edicione
 ## 5. Limitaciones y pendientes
 
 1. **Paridad EN del arte animado**: el MP4 lleva rótulos en español; se añadió nota plegable EN. Requiere variante inglesa o aceptación explícita del Arquitecto.
-2. **Dirección institucional**: se usó `hello@arqux.ai` (documentada en `docs/` del proyecto); confirmar antes de publicar.
+2. **Buzón institucional**: `contacto@arqux.ai` operativo vía Email Forwarding gratuito de Namecheap → buzón de cuenta (alta 2026-12-25; MX `eforward*` + SPF `include:spf.efwd.registrar-servers.com`; solo recepción, no envía como `contacto@`; para responder como `contacto@` haría falta Private Email).
 3. **Analítica**: sigue desactivada (noindex, robots Disallow, `enabled:false`); los hooks quedan listos sin activar.
 4. **Validación humana**: test de 10 segundos con 5 personas ajenas a IA y mediciones de laboratorio/campo (LCP/CLS/INP) no ejecutados aquí.
 5. **Tests obsoletos**: t31 (9 topics en portada, reduced motion keaps nav) y t36 (nav.diagram) esperan el mapa embebido anterior a v3.1; fallan igual en baseline.

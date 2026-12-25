@@ -124,7 +124,7 @@
  window.addEventListener('hashchange',()=>{if(location.hash==='#paso3')signal('example_finish')});
  if(location.hash==='#paso3')signal('example_finish');
  all('[data-copy-email]').forEach(b=>b.addEventListener('click',async()=>{
-   const addr=one('#contact-email');const txt=addr?addr.textContent.trim():'hello@arqux.ai';
+   const addr=one('#contact-email');const txt=addr?addr.textContent.trim():'contacto@arqux.ai';
    const fb=one('.contactaddr .wfeedback')||one('.wfeedback',b.closest('section')||document);
    try{await navigator.clipboard.writeText(txt);if(fb)fb.textContent=en?'Address copied.':'Dirección copiada.';}
    catch{if(fb)fb.textContent=txt;}
