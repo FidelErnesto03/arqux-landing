@@ -185,3 +185,18 @@ for u in ('/es/empezar/','/start/'):
     else:
         assert 'guide in English' in sh and 'run the entire process in English' in sh,(u,'idioma ejecucion EN')
 print('bootstrap: unica guia CORTEX en bootstrap.md, ultima version PyPI resuelta y guia 1.1.0 OK.')
+
+# ---- T-011: guia para principiantes + busquedas neutras gratis/pago ----
+for u in ('/es/empezar/','/start/','/es/agentes/','/agents/'):
+    sh=pages[u].read_text(encoding='utf-8')
+    assert 'class="agenthelp"' in sh and 'id="elegir-agente"' in sh,(u,'agenthelp')
+    assert sh.count('https://www.google.com/search?q=')==2,(u,'dos busquedas')
+    assert 'rel="noopener noreferrer"' in sh,(u,'rel externo')
+    for bad in ('Codex','Claude Code','Gemini CLI','OpenCode'):
+        assert bad not in sh,(u,'marca '+bad)
+assert '¿No usas todavía un agente de IA?' in pages['/es/empezar/'].read_text(encoding='utf-8') and 'no patrocina' in pages['/es/empezar/'].read_text(encoding='utf-8')
+assert 'Not using an AI agent yet?' in pages['/start/'].read_text(encoding='utf-8') and 'does not sponsor' in pages['/start/'].read_text(encoding='utf-8')
+assert 'plan+gratuito+o+de+prueba' in pages['/es/empezar/'].read_text(encoding='utf-8') and 'plan+de+pago' in pages['/es/empezar/'].read_text(encoding='utf-8')
+assert 'free+plan+or+trial' in pages['/start/'].read_text(encoding='utf-8') and 'paid+plan' in pages['/start/'].read_text(encoding='utf-8')
+assert 'agenthelp' in css and '.agenthelp' in css
+print('v5.1 agentes: guia para principiantes, criterios y busquedas neutras gratis/pago OK.')
