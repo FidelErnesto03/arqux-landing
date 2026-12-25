@@ -523,7 +523,9 @@ footer.wrap .brandsig{flex:0 0 100%;margin:10px 0 0;color:var(--mid);font-size:.
 .offerpath{border:1px solid var(--line);border-radius:12px;padding:18px;background:#fff}
 .offerpath h2{margin:4px 0 10px;font-size:1.32rem;letter-spacing:-.02em}
 .offerpath p{color:var(--mid);line-height:1.55}
+.contacttask{margin:10px 0 0;font-weight:700;color:var(--ink)}
 .contactline{margin:14px 0 10px}
+html:not(.work-js) .heroexample details[open] .episode{display:block}
 .contactaddr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.95rem}
 .contactaddr code{font-size:.95rem;color:var(--ink);font-weight:700}
 .contactaddr .wt{min-height:44px}

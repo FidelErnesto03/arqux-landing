@@ -11,10 +11,15 @@
    document.dispatchEvent(new CustomEvent('arqux:work',{detail:{name,path,lang:document.documentElement.lang}}));
  }
  const episodes=all('.episode'), pins=all('.pin'), herodetails=one('.heroexample details');
+ const heroSummary=herodetails?one('summary',herodetails):null;
  let opener;
+ let summaryY=null;
+ let sequenceArmed=false, exampleStarted=false;
+ function exampleHash(h){return /^paso[123]$/.test(h);}
  function story(hash,focus){
    if(!episodes.length)return;
-   const current=episodes.find(e=>e.id===hash)||(herodetails&&herodetails.open?episodes[0]:undefined);
+   const step=exampleHash(hash);
+   const current=(step&&(!herodetails||herodetails.open))?episodes.find(e=>e.id===hash):undefined;
    episodes.forEach(e=>e.hidden=e!==current);
    pins.forEach(a=>{
      a.setAttribute('aria-controls',a.hash.slice(1));
@@ -25,6 +30,10 @@
      current.scrollIntoView({block:'nearest'});
    }
  }
+ function focusReturn(target){
+   if(!target||!document.contains(target)||typeof target.focus!=='function')target=heroSummary||one('a[data-role="1"]');
+   if(target&&typeof target.focus==='function')target.focus({preventScroll:target===heroSummary});
+ }
  all('[data-role]').forEach(a=>a.addEventListener('click',e=>{
    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
    e.preventDefault();
@@ -33,8 +42,13 @@
    sync();
  }));
  all('.endstory').forEach(b=>b.addEventListener('click',()=>{
+   const target=opener||heroSummary;
+   const y=window.scrollY;
    history.pushState(null,'','#top');
-   sync();(opener||pins[0]).focus();
+   sync();
+   focusReturn(target);
+   if(target===heroSummary)window.scrollTo(0,y);
+   opener=null;
  }));
  const steps=['task','review','update','decision','brief'];
  const casePage=one('.wcase');
@@ -58,7 +72,20 @@
    lang.hash=(steps.includes(hash)||/^paso[123]$/.test(hash)||['map','channels','actividades','portal'].includes(hash))?hash:'';
  }
  function sync(){
-   const hash=location.hash.slice(1);if(herodetails&&/^paso[123]$/.test(hash))herodetails.open=true;
+   const hash=location.hash.slice(1);
+   const step=exampleHash(hash);
+   if(herodetails){
+     if(step&&!herodetails.open)herodetails.open=true;
+     else if(!step&&herodetails.open)herodetails.open=false;
+   }
+   const showing=step&&(!herodetails||herodetails.open);
+   if(showing){
+     if(!exampleStarted){exampleStarted=true;signal('example_start');}
+     if(hash!=='paso3')sequenceArmed=true;
+     else if(sequenceArmed)signal('example_finish');
+   }else{
+     sequenceArmed=false;
+   }
    story(hash,true);reveal(hash);updateLang();
    if(casePage&&steps.includes(hash))one('#'+hash).scrollIntoView({block:'start'});
  }
@@ -119,10 +146,51 @@
  }
  document.documentElement.classList.add('work-js');
 
- if(herodetails)herodetails.addEventListener('toggle',()=>{if(herodetails.open&&!/^paso[123]$/.test(location.hash.slice(1)))history.replaceState(null,'','#paso1');if(herodetails.open)signal('example_start');sync()});
+ if(heroSummary)heroSummary.addEventListener('click',()=>{summaryY=window.scrollY;});
+ if(herodetails)herodetails.addEventListener('toggle',()=>{
+   if(herodetails.open){
+     summaryY=null;
+     if(!exampleHash(location.hash.slice(1))){
+       opener=heroSummary||opener;
+       history.replaceState(null,'','#paso1');
+       sync();
+     }
+   }else if(exampleHash(location.hash.slice(1))){
+     const y=summaryY!==null?summaryY:window.scrollY;
+     history.replaceState(null,'',location.pathname+location.search);
+     sync();
+     if(summaryY!==null){window.scrollTo(0,y);summaryY=null;}
+   }else{
+     const y=summaryY;
+     story(location.hash.slice(1),false);updateLang();
+     if(y!==null){window.scrollTo(0,y);summaryY=null;}
+   }
+ });
+ document.addEventListener('keydown',e=>{
+   if(e.key!=='Escape')return;
+   if(herodetails&&herodetails.open){
+     const b=one('.episode:not([hidden]) .endstory');
+     if(b){b.click();return;}
+     history.pushState(null,'','#top');sync();focusReturn(opener||heroSummary);
+   }else if(one('.episode:not([hidden])'))one('.episode:not([hidden]) .endstory').click();
+ });
  all('.tasks a').forEach(a=>a.addEventListener('click',()=>signal('case_open')));
- window.addEventListener('hashchange',()=>{if(location.hash==='#paso3')signal('example_finish')});
- if(location.hash==='#paso3')signal('example_finish');
+ (()=>{
+   const mail=one('#consulta a[href^="mailto:"]');
+   if(!mail)return;
+   const TASKS={
+     'caso-planificar':'Reorganizar la producción','caso-retomar':'Retomar un proyecto','caso-conciliar':'Aclarar una diferencia','caso-inventario':'Revisar existencias','caso-logistica':'Coordinar entregas','caso-informe':'Comprobar un informe',
+     'case-planning':'Reschedule production','case-resume':'Resume a project','case-accounts':'Explain a discrepancy','case-stock':'Check inventory','case-freight':'Coordinate deliveries','case-report':'Review a report'
+   };
+   const id=new URLSearchParams(location.search).get('tarea');
+   if(!id||!Object.prototype.hasOwnProperty.call(TASKS,id))return;
+   const task=TASKS[id];
+   const subject=(en?'ArqUX · First consultation · ':'ArqUX · Primera consulta · ')+task;
+   const body=(en?'Task: '+task+'\n\nI work in ___ and need to review ___.':'Tarea: '+task+'\n\nTrabajo en ___ y necesito revisar ___.');
+   mail.setAttribute('href','mailto:contacto@arqux.ai?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body));
+   const ctx=one('#contact-task');
+   if(ctx){ctx.hidden=false;ctx.textContent=(en?'Question about: ':'Consulta sobre: ')+task;}
+ })();
  all('[data-copy-email]').forEach(b=>b.addEventListener('click',async()=>{
    const addr=one('#contact-email');const txt=addr?addr.textContent.trim():'contacto@arqux.ai';
    const fb=one('.contactaddr .wfeedback')||one('.wfeedback',b.closest('section')||document);

@@ -154,3 +154,16 @@ for u in ('/es/ediciones/','/editions/'):
     sh=pages[u].read_text(encoding='utf-8')
     assert 'Asesoría de procesos' in sh or 'Process advisory' in sh,(u,'separacion ediciones')
 print('v5 publicacion: hero, ejemplo, confianza, video, movil, casos, jerarquia, contacto y prueba OK.')
+
+# ---- v5.1 control final (T-008) ----
+sh_es=pages['/es/'].read_text(encoding='utf-8'); sh_en=pages['/'].read_text(encoding='utf-8')
+assert 'El borrador del plano 7 indica 1,20 m.' in sh_es and 'Mantienes el plano 6 como referencia porque la minuta confirma que fue el revisado.' in sh_es and 'Mañana, otro asistente puede recuperar tu decisión.' in sh_es
+assert 'The draft of plan 7 shows 1.20 m.' in sh_en and 'You keep plan 6 as the reference because the meeting notes confirm it was reviewed.' in sh_en and 'Tomorrow, another assistant can retrieve your decision.' in sh_en
+assert 'Plano revisado 1,20 m' not in sh_es and 'Reviewed plan 1.20 m' not in sh_en
+assert 'id="contact-task"' in pages['/es/acompanamiento/'].read_text(encoding='utf-8') and 'id="contact-task"' in pages['/guidance/'].read_text(encoding='utf-8')
+assert 'html:not(.work-js) .heroexample details[open] .episode' in css
+TID={'/es/casos/planificar/':'caso-planificar','/es/casos/retomar/':'caso-retomar','/es/casos/conciliar/':'caso-conciliar','/es/casos/inventario/':'caso-inventario','/es/casos/logistica/':'caso-logistica','/es/casos/informe/':'caso-informe','/cases/planning/':'case-planning','/cases/resume/':'case-resume','/cases/accounts/':'case-accounts','/cases/stock/':'case-stock','/cases/freight/':'case-freight','/cases/report/':'case-report'}
+for u,tid in TID.items():
+    assert ('?tarea='+tid+'#consulta') in pages[u].read_text(encoding='utf-8'),(u,'tarea')
+assert "'caso-planificar':'Reorganizar la producción'" in get('assets/work/work.js') and "'case-report':'Review a report'" in get('assets/work/work.js')
+print('v5.1 control final: ejemplo coherente, cierre/navegacion, tareas validadas y sin-JS OK.')
