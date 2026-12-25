@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning Engine — sources, candidates, router and dynamics · ArqUX</title><meta name="description" content="Learning Engine — sources, candidates, router and dynamics — English translation — canonical source: docs/es/especificacion/aprendizaje.md">
+<link rel="icon" href="/assets/arqux-map/marca.svg"><link rel="preload" href="/assets/arqux-map/inter-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/arqux-map/mapa.css"><script defer src="/assets/arqux-map/mapa.js"></script><meta name="theme-color" content="#0b1d31">
+<link rel="canonical" href="https://arqux.ai/reference/especificacion/aprendizaje/">
+
+<link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/aprendizaje/">
+<link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/aprendizaje/">
+<link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/aprendizaje/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://arqux.ai/reference/especificacion/aprendizaje/">
+<meta property="og:title" content="Learning Engine — sources, candidates, router and dynamics · ArqUX"><meta property="og:description" content="Learning Engine — sources, candidates, router and dynamics — English translation — canonical source: docs/es/especificacion/aprendizaje.md">
+<meta property="og:image" content="https://arqux.ai/assets/brand/og-image.png">
+<link rel="stylesheet" href="/assets/arqux-map/funciones.css">
+<link rel="stylesheet" href="/assets/work/work.css"><script defer src="/assets/work/work.js"></script>
+<link rel="stylesheet" href="/assets/docs/docs.css"><script defer src="/assets/docs/docs.js"></script></head>
+<body data-page="docs" class="inside page-docs"><a href="#contenido" class="skip">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="/" aria-label="ArqUX · Home"><img width="42" height="46" alt="" src="/assets/arqux-map/marca.svg">ArqUX</a>
+<nav id="mainlinks" aria-label="Main navigation"><a href="/">Home</a><a href="/cases/">Work examples</a><a href="/map/">Map</a><a href="/reference/" class="is-section">Docs</a><a href="/guidance/">Guidance</a></nav>
+<div class="actions"><a class="language" href="/es/referencia/especificacion/aprendizaje/" hreflang="es" lang="es" aria-label="Ver en español">ES</a><a class="gitlink" href="https://github.com/FidelErnesto03/arqux" target="_blank" rel="noopener" aria-label="ArqUX on GitHub"><svg aria-hidden="true" class="ic git" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.26.79-.56v-2.23c-3.23.7-3.91-1.38-3.91-1.38-.52-1.34-1.29-1.69-1.29-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.19 1.78 1.19 1.03 1.77 2.71 1.25 3.37.96.1-.75.4-1.26.73-1.54-2.58-.29-5.28-1.29-5.28-5.73 0-1.27.45-2.31 1.19-3.12-.12-.29-.51-1.48.11-3.08 0 0 .98-.31 3.19 1.19a11.2 11.2 0 0 1 5.82 0c2.22-1.5 3.19-1.19 3.19-1.19.62 1.6.23 2.79.11 3.08.74.81 1.19 1.85 1.19 3.12 0 4.45-2.71 5.43-5.29 5.72.42.36.79 1.06.79 2.14v3.27c0 .3.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg><span>GitHub</span></a><a class="cta" href="/start/">Get started</a><button type="button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="mainlinks"><svg aria-hidden="true" class="ic burger" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg aria-hidden="true" class="ic close" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></div></header><main id="contenido" tabindex="-1"><div class="page wrap topic docs-shell"><div class="docs-top"><nav class="docs-breadcrumb" aria-label="Breadcrumb"><a href="/reference/">Documentation</a> <span aria-hidden="true">/</span><span>Reference</span> <span aria-hidden="true">/</span><span>Learning Engine — sources, candidates, router and dynamics</span></nav><button type="button" class="docs-search-btn" data-docs-search aria-haspopup="dialog" aria-controls="docs-search-dialog">Search documentation</button></div><div class="docs-grid"><aside class="docs-sidebar" data-pagefind-ignore><details class="docs-nav-details" open><summary>Documentation index</summary><nav aria-label="Documentation index"><ul class="docs-nav-cats"><li class="docs-nav-cat"><p class="docs-nav-cat-title">Get started</p><ul><li><a href="/reference/tutorial/inicio-rapido/">Quick start — your first governed workspace in 10 minutes</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Guides</p><ul><li><a href="/reference/guias/actualizar-a-1-0/">Upgrading a workspace from 0.9.0 to 1.0.0</a></li><li><a href="/reference/guias/arranque-agente/">Booting an agent with governed context</a></li><li><a href="/reference/guias/auditar-trabajo/">Auditing an agent&#x27;s work</a></li><li><a href="/reference/guias/despliegue/">Deploying ArqUX in your environment</a></li><li><a href="/reference/guias/evidencia-y-cumplimiento/">Evidence and compliance — CISO guide</a></li><li><a href="/reference/guias/primeros-pasos/">Getting started with ArqUX</a></li><li><a href="/reference/guias/proyectar-agentes/">Projecting governance to every agent</a></li><li><a href="/reference/guias/sincronizar-equipo/">Synchronizing policies across a team</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Reference</p><ul><li><a href="/reference/formato-documental/">ArqUX document format — official documentation presentation</a></li><li><a href="/reference/referencia/cli/">arqux CLI reference</a></li><li><a href="/reference/referencia/configuracion/">ArqUX configuration</a></li><li><a href="/reference/referencia/errores/">Failure contract catalog</a></li><li><a href="/reference/referencia/formatos/">Product artifact formats</a></li><li><a href="/reference/referencia/handler-guides/">Handler → GDE guide map</a></li><li><a href="/reference/referencia/tiers/">Handler tier × role matrix</a></li><li><a href="/reference/referencia/vault/">Per-project credential vault</a></li><li class="docs-nav-sub">Especificación</li><li><a href="/reference/especificacion/">docs/en/especificacion/ — the .cortex domain of the ArqUX framework</a></li><li><a href="/reference/especificacion/aprendizaje/" aria-current="page">Learning Engine — sources, candidates, router and dynamics</a></li><li><a href="/reference/especificacion/artefactos/">Census of .cortex artifacts in the ArqUX framework</a></li><li><a href="/reference/especificacion/cerebro-canon/">Section Canon — brain.cortex (Level 3 / BRAIN)</a></li><li><a href="/reference/especificacion/conformidad/">Code ↔ canon conformance — review matrix</a></li><li><a href="/reference/especificacion/coordinacion-canon/">Canon — COORDINATION-CORTEX 1.0</a></li><li><a href="/reference/especificacion/eventos-timelog/">Event lifecycle — timelog $5 EVENTS</a></li><li><a href="/reference/especificacion/formato/">.cortex format — transversal physical rules</a></li><li><a href="/reference/especificacion/gobernanza-canon/">Canon — lifecycle artifacts (cycles/, issues/)</a></li><li><a href="/reference/especificacion/habilidad-canon/">Canon — SKILL-CORTEX 1.1 (skills/.skill.md)</a></li><li><a href="/reference/especificacion/identidad-canon/">Canon — IDENTITY-CORTEX 1.0 (identities/.cortex)</a></li><li><a href="/reference/especificacion/meta-cerebro-canon/">Canon — meta-brain.cortex (Level 3 / workspace META-BRAIN)</a></li><li><a href="/reference/especificacion/migracion/">Reconciliation and migration debt — GRADIENT-12</a></li><li><a href="/reference/especificacion/niveles-cortex-arqux/">CORTEX Document Levels — ArqUX Framework</a></li><li><a href="/reference/especificacion/operaciones-canon/">Canon — operative artifacts (audits, reports, archive, backups, contexts, templates, scripts, sidecars)</a></li><li><a href="/reference/especificacion/registro-canon/">Canon — learn-policies.cortex (learning engine config)</a></li><li><a href="/reference/especificacion/timelog-canon/">Canon — timelog/SESNNN.cortex (session / episodic)</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Concepts</p><ul><li><a href="/reference/explicacion/">docs/en/explicacion/ — the why of the system</a></li><li><a href="/reference/explicacion/alias-y-solapamientos/">Handler aliases and overlaps (ADR)</a></li><li><a href="/reference/explicacion/casos-limite/">System edge cases</a></li><li><a href="/reference/explicacion/coordinacion-esencial/">Essential coordination: simple session, timelog and evidence</a></li><li><a href="/reference/explicacion/coordinacion-ui/">Coordination in the portal and session retention</a></li><li><a href="/reference/explicacion/frontera-codec/">Codec boundary — codec-cortex 1.0.x</a></li><li><a href="/reference/explicacion/journal-y-orden/">Why the journal exists and how it orders</a></li><li><a href="/reference/explicacion/piloto-coordinacion/">Coordination pilot — ROOM, adapter and RUN</a></li><li><a href="/reference/explicacion/room-worker/">Harness-agnostic ROOM worker</a></li><li><a href="/reference/explicacion/sync/">arqux.sync module documentation</a></li><li><a href="/reference/explicacion/test-suite-framework/">TEST-SUITE-FRAMEWORK — Evidence-derived test suite</a></li><li><a href="/reference/root/architecture/">ArqUX architecture</a></li><li><a href="/reference/root/evidence/">ArqUX evidence model</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Operations and security</p><ul><li><a href="/reference/root/permissions/">ArqUX permissions model</a></li><li><a href="/reference/root/security/">Security policy</a></li><li><a href="/reference/root/threat_model/">ArqUX threat model</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Contribute</p><ul><li><a href="/reference/root/code_of_conduct/">Contributor Covenant Code of Conduct</a></li><li><a href="/reference/root/contributing/">Contributing to ArqUX</a></li><li><a href="/reference/root/">⬡ ArqUX</a></li></ul></li></ul></nav></details></aside><article class="docs-content" data-pagefind-body><span hidden data-pagefind-meta="title">Learning Engine — sources, candidates, router and dynamics</span><span hidden data-pagefind-meta="category">Reference</span><span hidden data-pagefind-meta="lang">en</span><p class="kicker" data-pagefind-ignore>Documentation · Reference</p><header class="docs-head" data-pagefind-ignore><p class="docs-meta">Source: <code>docs/en/especificacion/aprendizaje.md</code> @ <a href="https://github.com/FidelErnesto03/arqux/tree/18abadec0f0546b91b5c1208ac6b517607900628" target="_blank" rel="noopener">18abadec0f</a></p><div class="docs-badges"><span class="docs-badge docs-badge-type">Specification</span><span class="docs-badge">Version 1.1.0</span><span class="docs-badge">normative</span><span class="docs-meta-text">Verified 2026-11-15</span></div><h1>Learning Engine — sources, candidates, router and dynamics</h1><p class="docs-lead">English translation — canonical source: docs/es/especificacion/aprendizaje.md</p><div class="docs-source-links"><a href="https://github.com/FidelErnesto03/arqux/blob/18abadec0f0546b91b5c1208ac6b517607900628/docs/en/especificacion/aprendizaje.md" target="_blank" rel="noopener">View on GitHub</a> · <a href="/reference/especificacion/aprendizaje/index.md">Markdown</a> · <a href="/es/referencia/especificacion/aprendizaje/" hreflang="es" lang="es">Ver en español</a></div></header><div class="docs-body"><p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="/assets/docs/source/brand/arqux-logo-primary-dark.svg">
+    <img alt="ArqUX" src="/assets/docs/source/brand/arqux-logo-primary-light.svg" width="240">
+  </picture>
+</p>
+<p align="center"><sub>Canon · Normative · ArqUX 1.1.0</sub></p>
+
+
+<p><em>English translation — canonical source: <code>docs/es/especificacion/aprendizaje.md</code></em></p>
+<p><strong>Status:</strong> current canon + proposal pending directive (ALFRED ·
+CYCLE-16 · 2026-11-15).
+<strong>Folder:</strong> <code>docs/es/especificacion/</code> — this document answers <em>"how
+does the system learn?"</em>. Brain structure in <code>cerebro-canon.md</code>;
+events in <code>eventos-timelog.md</code>.</p>
+<hr />
+<h2 id="1-the-learning-funnel">1. The learning funnel</h2>
+<h3 id="2-canonical-flow-router-by-nature-scope">2 Canonical flow — router by nature × scope</h3>
+<p>From <code>$8 LESSONS</code> a lesson has <strong>parallel destinations, not a
+chain</strong>: the gate is the lesson's <strong>nature</strong> (operational /
+behavioral) crossed with its <strong>scope</strong> (this project / transversal).
+The project's <code>AXM</code> is NOT the identity's door — they are sibling
+destinations reachable directly from <code>$8</code>.</p>
+<pre><code class="language-plantuml">@startuml
+skinparam monochrome true
+start
+:timelog SES[EVENTS] + $10 SESSIONS (SES)
+ — sources, raw signal;
+-&gt; detect_candidates: thematic patterns;
+:$8 LESSONS (LNG) — staging;
+if (lesson scope?) then (this project)
+  :$3 KNOWLEDGE (KNW) — brain contract
+   operational **or** project-scoped behavioral;
+  note right
+    e.g. regular behavioral dynamic
+    but only in this project
+    (immediate attention requested
+    by the Architect) → stays KNW
+  end note
+  if (becomes non-negotiable mandate?) then (yes)
+    :$2 AXIOMS (AXM) — apex, constitution;
+    note right
+      repeated correction /
+      Architect mandate
+    end note
+  endif
+else (transversal — outgrows the project)
+  :behavioral AXM/LIM or operative AXM
+   — agent.cortex (level 1, by nature);
+  note right
+    ALWAYS under human supervision:
+    propose + Architect confirmation,
+    never self-elevation to level 1
+  end note
+endif
+stop
+@enduml
+</code></pre>
+<p>Router rules:</p>
+<table>
+<thead>
+<tr>
+<th>Nature \ Scope</th>
+<th>This project</th>
+<th>Transversal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Operational</strong></td>
+<td><code>$3 KNW</code> (brain)</td>
+<td>operative <code>AXM</code> → <code>&lt;agent&gt;.cortex</code> <em>(supervised)</em></td>
+</tr>
+<tr>
+<td><strong>Behavioral</strong></td>
+<td><code>$3 KNW</code> (brain)</td>
+<td><code>AXM</code>/<code>LIM</code> → <code>&lt;agent&gt;.cortex</code> <em>(supervised)</em></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Scope decides whether it leaves the project; nature decides the
+  destination sigil</strong> (the contract of the receiving artifact: <code>KNW</code>
+  in brain, <code>AXM</code>/<code>LIM</code> in identity).</li>
+<li><strong><code>$2 AXIOMS</code> is not an intermediate step</strong> — it is the graduation
+  of a <code>KNW</code> that becomes a mandate, or direct Architect insertion.</li>
+<li><strong>Every projection to identity is <code>propose</code> + human confirmation</strong> —
+  the engine never self-elevates to level 1.</li>
+<li>Inside the brain, promotion still follows decreasing <code>N</code>
+  (<code>$8→$3→$2</code>); the identity path is a <strong>horizontal exit</strong> — it
+  leaves the brain, it does not climb <code>$N</code>.</li>
+</ul>
+<h3 id="3-8-drainage-declared-policy-dynamics-pending">3 <code>$8</code> drainage (declared policy — dynamics pending)</h3>
+<p><code>$8</code> is a queue: an <code>LNG</code> has three legitimate exits — promotion
+(<code>KNW</code>/<code>AXM</code>/identity), consolidation (thematic compaction), or
+cooling (documented decay). The exact dynamics (thresholds,
+window, dedup against existing lessons) is defined with the
+algorithm specification — <strong>pending the Architect's directive</strong>.</p>
+<h3 id="4-signal-and-candidate-redefinition-pending">4 Signal and candidate (redefinition pending)</h3>
+<p>The current detector groups by sigil (every <code>SES</code> = 1 cluster) and
+the score penalizes size (<code>score − (n−1)</code>) — which inverts intuition
+(more evidence, worse score) and structurally closes the <code>$8→$3</code>
+drain. Under this canon, a <strong>candidate</strong> is redefined as: <em>a repeated
+thematic pattern with corroborating evidence and no equivalent
+lesson already recorded</em>. The scoring/clustering dynamics is defined
+with the algorithm specification — <strong>pending the Architect's
+directive</strong>.</p>
+<h3 id="5-the-engine-as-it-works-today-real-state-2026-11-15">5 The engine as it works today (real state, 2026-11-15)</h3>
+<p>Implementation: <code>core/learning/algorithms/{candidates,scoring,policy}.py</code>
++ <code>elevation/{plan,aggregate}.py</code>. Exact flow:</p>
+<p><strong>1. Clustering</strong> — <code>detect_candidates</code> groups <strong>all</strong> brain entries
+by full sigil: one cluster = one sigil. Only two sources exist
+(<code>_TARGET_BY_SOURCE</code>, candidates.py:62): <code>SES→LNG</code> and
+<code>LNG→KNW</code>. <code>AUD</code>/<code>DEC</code> (events, today in <code>$7</code>) <strong>are not sources</strong>.
+Note: <code>POL:candidate_detection</code> declares
+<code>scan_sigils:"WRK|SES|LNG|RSK|NXT|CLAIM|LIM"</code> — the code does not
+read it; the real source is the hardcoded table.</p>
+<p><strong>2. Signal counting</strong> — per cluster, <strong>field keys</strong> are counted:
+<code>outcome</code>/<code>decision</code>/<code>fail</code>/any key with <code>"decision"</code> or <code>"block"</code>
+→ <code>decisions</code>; <code>blocked_outcome:true</code> → <code>blocked</code>; <code>user_validated</code>
+truthy → <code>evidence</code>. <code>hints</code> is always 0. The fields that actually
+carry lesson (<code>lesson</code>, <code>cause</code>, <code>fix</code>, <code>prevention</code>, <code>evidence_ref</code>)
+<strong>score zero</strong> — the engine does not distinguish content, only key
+presence. <strong>Real defect</strong> (candidates.py:138): <code>bool(value_item)</code> —
+<code>user_validated:"false"</code> (string) evaluates true; counting is lax
+in <code>detect_candidates</code> even though <code>_count_signals</code> (:102) is strict.</p>
+<p><strong>3. Minimum gates</strong> — a lone <code>LNG</code> without signal is silenced (not
+a pattern); if there is a signal-less cluster, <code>decisions=min(3,n)</code>
+is synthesized. Per-destination minimum: <code>LNG</code>≥1 signal, <code>KNW</code>≥2.</p>
+<p><strong>4. Score</strong> — <code>3·dec + 2·blocked + hints + evidence − (n_entries−1)</code>.
+The "age" penalty <strong>is the cluster size</strong>: the more accumulated
+evidence, the worse the score. Measured effect on the real brain:
+<code>SES</code> cluster (~24 entries, ~45 <code>outcome</code>) → <strong>112</strong> (P0); <code>LNG</code>
+cluster (<strong>233 total entries</strong> — 227 in <code>$8</code> + 6 outside, 3
+synthetic decisions) → <strong>−223</strong> → discarded. The <code>$8→$3</code> drain is
+closed by arithmetic, not policy.</p>
+<p><strong>5. Policy (gate)</strong> — <code>plan_patch</code> (elevation/plan.py) operates as:</p>
+<ul>
+<li><strong>Protection = source, not destination</strong> (<code>_PROTECTED_SIGILS</code>
+  <code>plan.py:11</code>; helper <code>:26-34</code>; call-site <code>:59</code>): <code>CNST,IDN,AXM,CLAIM,LIM</code>
+  — if the candidate's <strong>source sigil</strong> is protected (<code>CNST</code> only
+  with <code>severity:"blocking"</code>), the patch is born <code>mode:"block"</code>.
+  Since sources are only <code>SES</code>/<code>LNG</code>, protection never fires in
+  practice.</li>
+<li>Then the <strong>first</strong> <code>POL</code> rule matching <code>source→target</code>:
+  <code>action:block</code> → <code>block</code>; <code>requires:"admin_policy"</code> → <code>apply</code> only
+  if <code>admin_confirmed</code>; <code>action:"apply"</code> → <code>apply</code> only with
+  confirmation; rest → <code>propose</code>.</li>
+<li><strong>Undocumented fallback</strong> (:114): if no rule matches but
+  <strong>any</strong> <code>action:"block"</code> rule exists in the set → <code>block</code>.
+  Matching runs first, so <code>LNG→KNW</code> does reach
+  <code>POL:auto_lng_to_knw</code>; the fallback only catches rule-less pairs.</li>
+<li><code>plan_patch</code> does not consume parsed <code>protected_targets</code>/<code>PRT</code> —
+  it uses its own hardcoded <code>_PROTECTED_SIGILS</code>. And the file's <code>PRT</code>
+  does not even parse: <code>parse_policy_document</code> reads <code>sigils|targets|
+  protected</code>, but <code>PRT:critical_sigils</code> uses <code>items:</code> → ignored
+  (falls to the default, which coincidentally matches).</li>
+</ul>
+<p><strong>6. Materialization</strong> — <code>aggregate_value</code> merges fields and produces
+the lesson (<code>lesson:"Recurring pattern across N sessions: &lt;outcomes&gt;"</code>
++ <code>evidence_ref</code> with the sources); the name inherits from the
+<strong>first</strong> source entry. Sources remain intact (not consumed) and
+<code>candidate_id</code> is a deterministic hash of the names → <strong>the same
+cluster re-candidatures on every run</strong> (no dedup nor <code>elevated_to</code>).</p>
+<p><strong>7. Real entrypoint</strong> — <code>elevate_candidate</code>
+(<code>core/learning/_elevate.py:123-207</code>) wraps <code>plan_patch</code> with:
+<code>dry_run</code> + <code>confirm_hash</code> (confirmation requires the plan's hash),
+<strong>anti-boilerplate</strong> validation (<code>:44-71</code> — rejects lessons that
+repeat the literal outcome, the cause of the <code>POL:block_ses_to_lng</code>
+block), and governed write <code>_apply_patch_governed</code> (<code>:85-120</code>).</p>
+<p><strong>Current decision diagram:</strong></p>
+<pre><code class="language-plantuml">@startuml
+skinparam monochrome true
+start
+:brain entries;
+:group by **SIGIL** (1 cluster = 1 sigil);
+if (source ∈ {SES, LNG}?) then (no)
+  :∅ — not a conveyor source;
+  stop
+else (yes)
+endif
+:count key-signals
+(outcome/decision/fail/block → dec
+ blocked_outcome:true → blk
+ user_validated → evid);
+if (signal ≥ destination minimum?
+  LNG≥1 · KNW≥2) then (no)
+  :silent;
+  stop
+else (yes)
+endif
+:score = 3·dec + 2·blk + evid − (n_entries−1);
+if (score ≥ 1?) then (no)
+  :discarded;
+  stop
+else (yes)
+endif
+switch (first POL matching src→dst)
+case (action=block)
+  :mode=block;
+case (action=apply + confirmation)
+  :mode=applied;
+case (rest)
+  :mode=propose;
+endswitch
+:aggregate_value → LNG/KNW entry
+ name inherited from 1st source;
+note right
+  sources remain intact
+  no dedup nor elevated_to
+end note
+stop
+@enduml
+</code></pre>
+<p><strong>Config declared but inert</strong> on this path: <code>THR</code> thresholds,
+<code>fibonacci</code> series, <code>cooling</code> (3 sessions), <code>detection.min_cluster_size</code>,
+<code>feedback</code>, <code>protected_patterns</code> — they parse (<code>policy.py</code>) without
+effect. <code>MIN_SESSIONS_FOR_LNG</code> and <code>MAX_CANDIDATES</code> are hardcoded
+constants.</p>
+<p><strong>Declared gaps</strong> (alignment pending — G-5 (see <code>migracion.md</code>)):
+clustering by sigil ≠ thematic pattern; score punishes accumulated
+evidence; semantic fields ignored; sources limited to <code>SES</code>/<code>LNG</code>;
+no dedup nor consumption; weak inherited name; lax <code>user_validated</code>
+(<code>bool("false")</code>=True); <code>PRT</code> does not parse <code>items:</code>; <code>plan_patch</code>
+ignores parsed policy and uses its own list; <code>plan_patch</code> positional
+fallback <code>or "$9"</code> (<code>plan.py:55</code>) = LOOPS under new canon — if title
+resolution fails, the patch lands in the wrong section (G-2).
+<code>POL:block_ses_to_lng</code> <strong>is alive and intentional</strong> (installed
+2026-11-15 against <code>aggregate_value</code> boilerplate;
+<code>lift_when:"aggregation fix shipped"</code>) — not a stale policy: it is
+the active gate.</p>
+<h3 id="6-the-expected-engine-dynamics-proposal-to-validate">6 The expected engine — dynamics proposal (to validate)</h3>
+<p><strong>Status: Alfred's proposal pending the Architect's directive.</strong>
+Under the §2 router and the <code>eventos-timelog.md</code> sources, the
+destination machine:</p>
+<p><strong>6.1 Sources</strong> — <code>timelog[*].$5 EVENTS</code> (AUD/DEC/ERR) + <code>$10 SES</code> +
+<code>$8 LNG</code>. The learning document is the <strong>union</strong> of brain + project
+timelogs (enumerable, cacheable by <code>revision</code>).</p>
+<p><strong>6.2 Thematic clustering</strong> (replaces "1 cluster = 1 sigil") —
+a theme key extracted from <strong>content</strong>, not type:</p>
+<ul>
+<li>Referenced entity: <code>BLP-NNN</code>, <code>T-NNN</code>, <code>E-NNNN</code>, <code>issue-*</code>,
+  handler, path.</li>
+<li>Shared semantic field: same <code>cause</code>, same <code>type</code>, same
+  <code>lesson</code>/<code>topic</code> topics.</li>
+<li>A cluster = same-theme entries with <strong>≥2 corroborating sources</strong>
+  (≥2 distinct sessions for any recurrence claim).</li>
+</ul>
+<p><strong>6.3 Signal-density score</strong> (replaces the size penalty) —
+accumulated evidence <strong>helps with diminishing returns</strong>, never
+subtracts:</p>
+<pre><code>score = 3·decisions + 2·blocked + 2·architect_corrections
+      + 1·user_validated + 1·semantic_fields_present
+      + ⌊log2(n_corroborators)⌋           ← more evidence adds, never subtracts
+</code></pre>
+<p><code>semantic_fields</code> = real presence of <code>lesson</code>/<code>cause</code>/<code>fix</code>/
+<code>prevention</code>/<code>evidence_ref</code> — the engine finally reads content, not
+just keys. Explicit Architect correction is the heaviest signal after
+decisions: it is a forced behavioral pattern.</p>
+<p><strong>6.4 Modes</strong> — unchanged in form, adjusted in scope:</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Applies to</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>auto</code></td>
+<td>registering <code>LNG</code> in <code>$8</code> from sources</td>
+<td>staging is cheap — free capture</td>
+</tr>
+<tr>
+<td><code>propose</code></td>
+<td><code>LNG→KNW</code>, <code>LNG→AXM</code>($2), consolidation</td>
+<td>always with confirmation</td>
+</tr>
+<tr>
+<td><code>propose</code> <strong>strong</strong></td>
+<td>any projection to <code>&lt;agent&gt;.cortex</code></td>
+<td><strong>human confirmation only</strong> — never <code>apply</code></td>
+</tr>
+<tr>
+<td><code>block</code></td>
+<td>protected destinations, active policies</td>
+<td>first match wins</td>
+</tr>
+</tbody>
+</table>
+<p><strong>6.5 <code>$8</code> drainage</strong> — <code>LNG</code> has a review horizon = <code>cooling.sessions</code> (3 by default). Exits:</p>
+<ol>
+<li><strong>Elevation</strong> → <code>KNW</code>/<code>AXM</code>/identity (with <code>elevated_to</code> on the
+   source).</li>
+<li><strong>Consolidation</strong> → merges into an existing <code>LNG</code>/<code>KNW</code> (dedup by
+   theme similarity, not name).</li>
+<li><strong>Cooling</strong> → horizon passed without elevation: <code>status:"cooled"</code>
+   is noted and compacted — a cooled <code>LNG</code> may be archived to its
+   origin session's timelog (append-only, zero loss).</li>
+</ol>
+<p>An <code>LNG</code> marked <code>elevated_to</code>/<code>cooled</code> <strong>leaves the candidate
+universe</strong> — dedup is by state, not name hash.</p>
+<p><strong>6.6 Knobs</strong> — the ones that today parse without effect gain their
+role:</p>
+<table>
+<thead>
+<tr>
+<th>Knob (real corpus keys)</th>
+<th>Assigned role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>THR</code> + <code>fibonacci_thresholds</code></td>
+<td>corroboration bands: 2=repeated, 3=pattern, 5=candidate, 8=strong, 13=critical (for high-volume auto-LNG)</td>
+</tr>
+<tr>
+<td><code>cooling</code> (<code>half_life_days</code>, <code>min_score_to_survive</code>)</td>
+<td><code>$8</code> drainage horizon (§6.5)</td>
+</tr>
+<tr>
+<td><code>detection</code> (<code>same_sigil_in_window</code>, <code>window_hours</code>, <code>cross_session</code>)</td>
+<td>minimum corroborating sources + window</td>
+</tr>
+<tr>
+<td><code>feedback</code></td>
+<td>record accept/reject of proposals (tunes future scoring)</td>
+</tr>
+<tr>
+<td><code>protected_patterns</code></td>
+<td>topics that never auto-elevate</td>
+</tr>
+<tr>
+<td><code>POL</code></td>
+<td>gates per <code>source→target</code> + condition (<code>when</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>6.7 Activation — asymmetric frontier</strong> — the engine does NOT run
+at close; it runs where a human is. Session close is cheap by law
+(<code>SES</code> card + <code>learn.last_processed</code> watermark, zero detection):
+a heavy close imposes waiting when the operator is already gone, and
+every proposal generated there lands without a decider. <strong>Opening</strong>
+(<code>session.open</code> / bootstrap, <code>AXM:brain_first</code> already reads the
+brain) is the natural moment: detection over the <strong>delta</strong> since
+<code>last_processed</code>, <code>$8</code> sweep, and proposals surface on the startup
+dashboard — with the human seated and attentive. The queue (<code>$8</code>,
+timelog) absorbs the deference without loss: nothing demands
+processing at close. Auto-capture to <code>$8</code> runs in the same open, or
+incrementally per event if it proves trivial.</p>
+<pre><code class="language-plantuml">@startuml
+skinparam monochrome true
+||in session|
+:events → timelog[$5 EVENTS]
+ (incremental, ~0 cost);
+||close|
+:SES card + last_processed watermark
+ — cheap by law, zero detection;
+||open / bootstrap|
+:detection over DELTA (from watermark);
+:sweep $8 (cooled/elevated_to);
+:proposals → startup dashboard;
+note right
+  the human is present:
+  here it is decided, here it elevates
+end note
+@enduml
+</code></pre>
+<p>General rule: <strong>everything that requires a human happens where one
+is; everything mechanical stays incremental during the session.</strong></p>
+<p><strong>Destination decision diagram:</strong></p>
+<pre><code class="language-plantuml">@startuml
+skinparam monochrome true
+start
+:union brain + timelogs[EVENTS];
+:cluster by THEME (entity/semantic fields);
+if (≥2 corroborating sources?) then (no)
+  :silent;
+  stop
+endif
+:signal-density score + log2(n);
+if (dedup: theme already elevated?) then (yes)
+  :skip — cluster drained;
+  stop
+endif
+switch (destination per §2 router)
+case ($8 — LNG capture)
+  :auto — free staging;
+case ($3 KNW / $2 AXM)
+  :propose — operator confirms;
+case (&lt;agent&gt;.cortex)
+  :propose — human ONLY;
+endswitch
+:mark sources elevated_to/cooled;
+stop
+@enduml
+</code></pre>
+<hr />
+<!-- DOC-FOOT -->
+<hr>
+<p align="center"><sub>ArqUX 1.1.0 · verified 2026-11-15 · <a href="/reference/">documentation index</a></sub></p>
+<!-- /DOC-FOOT --></div><nav class="docs-prevnext" data-pagefind-ignore aria-label="Documents"><a class="docs-prev" href="/reference/especificacion/"><small>Previous</small><span>docs/en/especificacion/ — the .cortex domain of the ArqUX framework</span></a><a class="docs-next" href="/reference/especificacion/artefactos/"><small>Next</small><span>Census of .cortex artifacts in the ArqUX framework</span></a></nav></article><aside class="docs-toc" data-pagefind-ignore><details class="docs-toc-details" open><summary>On this page</summary><nav aria-label="On this page"><ol class="docs-toc-list"><li class="toc-l2"><a href="#1-the-learning-funnel">1. The learning funnel</a></li><li class="toc-l3"><a href="#2-canonical-flow-router-by-nature-scope">2 Canonical flow — router by nature × scope</a></li><li class="toc-l3"><a href="#3-8-drainage-declared-policy-dynamics-pending">3 $8 drainage (declared policy — dynamics pending)</a></li><li class="toc-l3"><a href="#4-signal-and-candidate-redefinition-pending">4 Signal and candidate (redefinition pending)</a></li><li class="toc-l3"><a href="#5-the-engine-as-it-works-today-real-state-2026-11-15">5 The engine as it works today (real state, 2026-11-15)</a></li><li class="toc-l3"><a href="#6-the-expected-engine-dynamics-proposal-to-validate">6 The expected engine — dynamics proposal (to validate)</a></li></ol></nav></details></aside></div></div><dialog id="docs-search-dialog" class="docs-search-dialog" aria-labelledby="docs-search-title"><div class="docs-search-head"><h2 id="docs-search-title">Search documentation</h2><button type="button" class="docs-search-close" data-docs-search-close>Close</button></div><div class="docs-search-body"><label class="docs-sr" for="docs-search-input">Search documentation</label><input type="search" id="docs-search-input" class="docs-search-input" autocomplete="off" spellcheck="false" placeholder="Search documentation…" aria-controls="docs-search-results" aria-describedby="docs-search-status"><p id="docs-search-status" class="docs-search-status" role="status" aria-live="polite"></p><ul id="docs-search-results" class="docs-search-results" aria-label="Search results"></ul></div><noscript><p class="docs-search-note">Search needs JavaScript; use the category index instead.</p></noscript><p class="docs-search-note">Local search with Pagefind. Queries never leave your browser.</p></dialog><script type="application/json" id="docs-glossary-data">[{"key": "workspace", "term": "workspace", "definition": "Governed ArqUX working space (default ~/arqux-workspace): holds .arqux/, AGENTS.md and the EMPIEZA-AQUI.md guide."}, {"key": "proyecto", "term": "project", "definition": "A user work unit registered inside a workspace; its data is private."}, {"key": "ciclo", "term": "cycle", "definition": "A work period with purpose, scope, objectives and control points."}, {"key": "blueprint", "term": "blueprint", "definition": "Detailed plan for an initiative: context, design, tasks, acceptance criteria and risks."}, {"key": "brain", "term": "brain", "definition": "Project CORTEX file (brain.cortex) with focus, objectives, decisions, lessons and sessions; read and written through handlers."}, {"key": "evidencia", "term": "evidence", "definition": "Verifiable record of decisions, tasks and audits showing what happened."}, {"key": "sesion", "term": "session", "definition": "An agent work unit with context, timelog and recorded closure."}, {"key": "timelog", "term": "timelog", "definition": "Native record of a session's activity blocks."}, {"key": "skill", "term": "skill", "definition": "Reusable knowledge and procedure module (.arqux/skills)."}, {"key": "handler", "term": "handler", "definition": "MCP/CLI operation that reads or changes governed state."}, {"key": "mcp", "term": "MCP", "definition": "Model Context Protocol: standard channel for an agent to use ArqUX handlers; it is optional (Level 1 = files and terminal)."}, {"key": "identidad", "term": "identity", "definition": "Named catalog actor (alfred, jarvis, heimdall, seshat) that signs operations."}, {"key": "rol", "term": "role", "definition": "governor, executor or auditor; limits the operations an actor may request."}, {"key": "gobernador", "term": "governor", "definition": "Role that can register projects and approve governance changes."}, {"key": "ficha", "term": "brief", "definition": "Reusable document summarizing sources, decision, reason and pending items for a task."}]</script></main><footer class="wrap"><a href="/personal/">ArqUX · Personal edition</a><a href="https://github.com/FidelErnesto03/arqux/blob/18abadec0f0546b91b5c1208ac6b517607900628/LICENSE" target="_blank" rel="noopener">Open source · Apache 2.0</a><a href="/editions/">Editions</a><a href="/releases/">Releases</a><p class="brandsig">Audit. Replay. Query. · Your project files stay on your computer. Check what you share with your AI tool.</p></footer><div role="status" id="notice"></div></body></html>

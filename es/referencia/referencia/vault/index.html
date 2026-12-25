@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="es"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vault de credenciales por proyecto · ArqUX</title><meta name="description" content="Vault de credenciales por proyecto — Caja de seguridad cifrada para las credenciales de un proyecto. El valor vive solo en /.arqux/vault/vault.enc; el índice (vault.index) y los handlers MCP exponen metadatos, nunc...">
+<link rel="icon" href="/assets/arqux-map/marca.svg"><link rel="preload" href="/assets/arqux-map/inter-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/arqux-map/mapa.css"><script defer src="/assets/arqux-map/mapa.js"></script><meta name="theme-color" content="#0b1d31">
+<link rel="canonical" href="https://arqux.ai/es/referencia/referencia/vault/">
+
+<link rel="alternate" hreflang="en" href="https://arqux.ai/reference/referencia/vault/">
+<link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/referencia/vault/">
+<link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/referencia/vault/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://arqux.ai/es/referencia/referencia/vault/">
+<meta property="og:title" content="Vault de credenciales por proyecto · ArqUX"><meta property="og:description" content="Vault de credenciales por proyecto — Caja de seguridad cifrada para las credenciales de un proyecto. El valor vive solo en /.arqux/vault/vault.enc; el índice (vault.index) y los handlers MCP exponen metadatos, nunc...">
+<meta property="og:image" content="https://arqux.ai/assets/brand/og-image.png">
+<link rel="stylesheet" href="/assets/arqux-map/funciones.css">
+<link rel="stylesheet" href="/assets/work/work.css"><script defer src="/assets/work/work.js"></script>
+<link rel="stylesheet" href="/assets/docs/docs.css"><script defer src="/assets/docs/docs.js"></script></head>
+<body data-page="docs" class="inside page-docs"><a href="#contenido" class="skip">Saltar al contenido</a>
+<header><div class="wrap bar"><a class="brand" href="/es/" aria-label="ArqUX · Inicio"><img width="42" height="46" alt="" src="/assets/arqux-map/marca.svg">ArqUX</a>
+<nav id="mainlinks" aria-label="Principal"><a href="/es/">Inicio</a><a href="/es/casos/">Casos de trabajo</a><a href="/es/mapa/">Mapa</a><a href="/es/referencia/" class="is-section">Documentación</a><a href="/es/acompanamiento/">Acompañamiento</a></nav>
+<div class="actions"><a class="language" href="/reference/referencia/vault/" hreflang="en" lang="en" aria-label="View in English">EN</a><a class="gitlink" href="https://github.com/FidelErnesto03/arqux" target="_blank" rel="noopener" aria-label="GitHub de ArqUX"><svg aria-hidden="true" class="ic git" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.26.79-.56v-2.23c-3.23.7-3.91-1.38-3.91-1.38-.52-1.34-1.29-1.69-1.29-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.19 1.78 1.19 1.03 1.77 2.71 1.25 3.37.96.1-.75.4-1.26.73-1.54-2.58-.29-5.28-1.29-5.28-5.73 0-1.27.45-2.31 1.19-3.12-.12-.29-.51-1.48.11-3.08 0 0 .98-.31 3.19 1.19a11.2 11.2 0 0 1 5.82 0c2.22-1.5 3.19-1.19 3.19-1.19.62 1.6.23 2.79.11 3.08.74.81 1.19 1.85 1.19 3.12 0 4.45-2.71 5.43-5.29 5.72.42.36.79 1.06.79 2.14v3.27c0 .3.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg><span>GitHub</span></a><a class="cta" href="/es/empezar/">Empezar</a><button type="button" id="menu" aria-label="Menú" aria-expanded="false" aria-controls="mainlinks"><svg aria-hidden="true" class="ic burger" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg aria-hidden="true" class="ic close" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></div></header><main id="contenido" tabindex="-1"><div class="page wrap topic docs-shell"><div class="docs-top"><nav class="docs-breadcrumb" aria-label="Migas de pan"><a href="/es/referencia/">Documentación</a> <span aria-hidden="true">/</span><span>Referencia</span> <span aria-hidden="true">/</span><span>Vault de credenciales por proyecto</span></nav><button type="button" class="docs-search-btn" data-docs-search aria-haspopup="dialog" aria-controls="docs-search-dialog">Buscar en la documentación</button></div><div class="docs-grid"><aside class="docs-sidebar" data-pagefind-ignore><details class="docs-nav-details" open><summary>Índice de documentación</summary><nav aria-label="Índice de documentación"><ul class="docs-nav-cats"><li class="docs-nav-cat"><p class="docs-nav-cat-title">Empezar</p><ul><li><a href="/es/referencia/tutorial/inicio-rapido/">Inicio rápido — tu primer workspace gobernado en 10 minutos</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Guías</p><ul><li><a href="/es/referencia/guias/actualizar-a-1-0/">Actualizar un workspace de 0.9.0 a 1.0.0</a></li><li><a href="/es/referencia/guias/arranque-agente/">Arrancar un agente con contexto gobernado</a></li><li><a href="/es/referencia/guias/auditar-trabajo/">Auditar el trabajo de un agente</a></li><li><a href="/es/referencia/guias/despliegue/">Desplegar ArqUX en tu entorno</a></li><li><a href="/es/referencia/guias/evidencia-y-cumplimiento/">Evidencia y cumplimiento — guía para CISO</a></li><li><a href="/es/referencia/guias/primeros-pasos/">Primeros pasos con ArqUX</a></li><li><a href="/es/referencia/guias/proyectar-agentes/">Proyectar el gobierno a cada agente</a></li><li><a href="/es/referencia/guias/sincronizar-equipo/">Sincronizar políticas en equipo</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Referencia</p><ul><li><a href="/es/referencia/formato-documental/">Formato documental ArqUX — presentación oficial de la documentación</a></li><li><a href="/es/referencia/referencia/cli/">Referencia CLI arqux</a></li><li><a href="/es/referencia/referencia/configuracion/">Configuración de ArqUX</a></li><li><a href="/es/referencia/referencia/errores/">Catálogo del contrato de fallos</a></li><li><a href="/es/referencia/referencia/formatos/">Formatos de artefactos de producto</a></li><li><a href="/es/referencia/referencia/handler-guides/">Mapa handler → guía GDE</a></li><li><a href="/es/referencia/referencia/tiers/">Matriz tier × rol de handlers</a></li><li><a href="/es/referencia/referencia/vault/" aria-current="page">Vault de credenciales por proyecto</a></li><li class="docs-nav-sub">Especificación</li><li><a href="/es/referencia/especificacion/">docs/es/especificacion/ — el dominio .cortex del framework ArqUX</a></li><li><a href="/es/referencia/especificacion/aprendizaje/">Motor de Aprendizaje — fuentes, candidatos, router y dinámica</a></li><li><a href="/es/referencia/especificacion/artefactos/">Censo de artefactos .cortex del framework ArqUX</a></li><li><a href="/es/referencia/especificacion/cerebro-canon/">Canon de Secciones — brain.cortex (Nivel 3 / BRAIN)</a></li><li><a href="/es/referencia/especificacion/conformidad/">Conformidad código ↔ canon — matriz de revisión</a></li><li><a href="/es/referencia/especificacion/coordinacion-canon/">Canon — COORDINATION-CORTEX 1.0</a></li><li><a href="/es/referencia/especificacion/eventos-timelog/">Ciclo de vida de los eventos — timelog $5 EVENTS</a></li><li><a href="/es/referencia/especificacion/formato/">Formato .cortex — reglas físicas transversales</a></li><li><a href="/es/referencia/especificacion/gobernanza-canon/">Canon — artefactos de ciclo de vida (cycles/, issues/)</a></li><li><a href="/es/referencia/especificacion/habilidad-canon/">Canon — SKILL-CORTEX 1.1 (skills/.skill.md)</a></li><li><a href="/es/referencia/especificacion/identidad-canon/">Canon — IDENTITY-CORTEX 1.0 (identities/.cortex)</a></li><li><a href="/es/referencia/especificacion/meta-cerebro-canon/">Canon — meta-brain.cortex (Nivel 3 / META-BRAIN del workspace)</a></li><li><a href="/es/referencia/especificacion/migracion/">Deuda de reconciliación y migración — GRADIENT-12</a></li><li><a href="/es/referencia/especificacion/niveles-cortex-arqux/">Niveles de Documento CORTEX — ArqUX Framework</a></li><li><a href="/es/referencia/especificacion/operaciones-canon/">Canon — artefactos operativos (audits, reports, archive, backups, contexts, templates, scripts, sidecars)</a></li><li><a href="/es/referencia/especificacion/registro-canon/">Canon — learn-policies.cortex (config del motor de aprendizaje)</a></li><li><a href="/es/referencia/especificacion/secciones-cerebro-canon/">Canon de Secciones — brain.cortex (Nivel 3 / BRAIN)</a></li><li><a href="/es/referencia/especificacion/timelog-canon/">Canon — timelog/SESNNN.cortex (sesión / episódico)</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Conceptos</p><ul><li><a href="/es/referencia/explicacion/">docs/es/explicacion/ — el por qué del sistema</a></li><li><a href="/es/referencia/explicacion/alias-y-solapamientos/">Aliases y solapamientos de handlers (ADR)</a></li><li><a href="/es/referencia/explicacion/casos-limite/">Casos límite del sistema</a></li><li><a href="/es/referencia/explicacion/coordinacion-esencial/">Coordinación esencial: sesión simple, timelog y evidencia</a></li><li><a href="/es/referencia/explicacion/coordinacion-ui/">Coordinación en el portal y retención de sesiones</a></li><li><a href="/es/referencia/explicacion/frontera-codec/">Frontera del codec — codec-cortex 1.0.x</a></li><li><a href="/es/referencia/explicacion/journal-y-orden/">Por qué existe el journal y cómo ordena</a></li><li><a href="/es/referencia/explicacion/piloto-coordinacion/">Piloto de coordinación — ROOM, adaptador y RUN</a></li><li><a href="/es/referencia/explicacion/room-worker/">Worker de ROOM harness-agnóstico</a></li><li><a href="/es/referencia/explicacion/sync/">Documentación del Módulo arqux.sync</a></li><li><a href="/es/referencia/explicacion/test-suite-framework/">TEST-SUITE-FRAMEWORK — Suite de pruebas derivada de la evidencia</a></li><li><a href="/reference/root/architecture/">ArqUX architecture</a><span class="docs-nav-lang">EN</span></li><li><a href="/reference/root/evidence/">ArqUX evidence model</a><span class="docs-nav-lang">EN</span></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Operación y seguridad</p><ul><li><a href="/reference/root/permissions/">ArqUX permissions model</a><span class="docs-nav-lang">EN</span></li><li><a href="/reference/root/security/">Security policy</a><span class="docs-nav-lang">EN</span></li><li><a href="/reference/root/threat_model/">ArqUX threat model</a><span class="docs-nav-lang">EN</span></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Contribuir</p><ul><li><a href="/reference/root/code_of_conduct/">Contributor Covenant Code of Conduct</a><span class="docs-nav-lang">EN</span></li><li><a href="/reference/root/contributing/">Contributing to ArqUX</a><span class="docs-nav-lang">EN</span></li><li><a href="/reference/root/">⬡ ArqUX</a><span class="docs-nav-lang">EN</span></li></ul></li></ul></nav></details></aside><article class="docs-content" data-pagefind-body><span hidden data-pagefind-meta="title">Vault de credenciales por proyecto</span><span hidden data-pagefind-meta="category">Referencia</span><span hidden data-pagefind-meta="lang">es</span><p class="kicker" data-pagefind-ignore>Documentación · Referencia</p><header class="docs-head" data-pagefind-ignore><p class="docs-meta">Fuente: <code>docs/es/referencia/vault.md</code> @ <a href="https://github.com/FidelErnesto03/arqux/tree/18abadec0f0546b91b5c1208ac6b517607900628" target="_blank" rel="noopener">18abadec0f</a></p><div class="docs-badges"><span class="docs-badge docs-badge-type">Referencia</span><span class="docs-badge">Versión 1.1.0</span><span class="docs-badge">normative</span><span class="docs-meta-text">Verificado 2026-12-10</span></div><h1>Vault de credenciales por proyecto</h1><p class="docs-lead">Caja de seguridad cifrada para las credenciales de un proyecto. El valor vive solo en /.arqux/vault/vault.enc; el índice (vault.index) y los handlers MCP exponen metadatos, nunc...</p><div class="docs-source-links"><a href="https://github.com/FidelErnesto03/arqux/blob/18abadec0f0546b91b5c1208ac6b517607900628/docs/es/referencia/vault.md" target="_blank" rel="noopener">Ver en GitHub</a> · <a href="/es/referencia/referencia/vault/index.md">Markdown</a> · <a href="/reference/referencia/vault/" hreflang="en" lang="en">Ver en inglés</a></div></header><div class="docs-body"><p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="/assets/docs/source/brand/arqux-logo-primary-dark.svg">
+    <img alt="ArqUX" src="/assets/docs/source/brand/arqux-logo-primary-light.svg" width="240">
+  </picture>
+</p>
+<p align="center"><sub>Referencia · Normativo · ArqUX 1.1.0</sub></p>
+
+
+<p>Caja de seguridad cifrada para las credenciales de un proyecto. El valor vive
+solo en <code>&lt;proyecto&gt;/.arqux/vault/vault.enc</code>; el índice (<code>vault.index</code>) y los
+handlers MCP exponen metadatos, nunca valores.</p>
+<h2 id="inicializacion">Inicialización</h2>
+<pre><code class="language-bash">cd &lt;proyecto&gt;
+arqux vault init
+</code></pre>
+<p>Crea o reutiliza la clave maestra <code>~/.config/arqux/vault.key</code> (32 bytes, 0600,
+<code>O_CREAT|O_EXCL|O_NOFOLLOW</code>), crea el vault y el índice vacíos (<code>schema_version=3</code>),
+una política deny-all si falta y registra la integridad. Re-ejecutar sobre un
+vault con entradas se rechaza salvo <code>--reinit-empty</code> confirmado en TTY. Si existe
+<code>vault.enc</code> sin clave maestra, la inicialización <strong>falla cerrado</strong> con
+<code>VAULT_KEY_MISSING</code> y nunca regenera la clave. El portal ofrece el mismo
+onboarding desde la UI humana same-site (<code>POST /api/vault_init</code> con confirmación);
+la clave nunca cruza HTTP. <code>arqux vault verify</code> debe devolver <code>ok</code>, <code>entries=0</code> y
+<code>key_mode=0600</code>.</p>
+<h2 id="alta-y-uso">Alta y uso</h2>
+<pre><code class="language-bash"># Alta individual (TTY; el valor no viaja por argv)
+arqux vault set JENKINS_PASS --note &quot;deploy tst&quot;
+
+# Importación estricta de un archivo KEY=VALUE
+arqux vault import .config/credentials
+
+# Uso por un agente: el valor se inyecta en el entorno del subproceso
+arqux vault exec --only JENKINS_ -- jenkins-cli build ARTVERT/job
+
+# Entrega humano-&gt;agente: solicitud de un solo uso
+arqux vault request JIRA_TOKEN --reason &quot;consulta LAB-311&quot;
+arqux vault fulfill VRQ-...
+</code></pre>
+<p><code>--only</code>/<code>--keys</code>, <code>--bind</code> o <code>--binding</code> seleccionan credenciales. El ejecutor
+inyecta <strong>todos</strong> los campos según <code>kind</code> y <code>env_map</code>, valida nombres de variable
+contra la denylist (<code>VAULT_ENV_FORBIDDEN</code>), colisiones (<code>VAULT_ENV_COLLISION</code>) y
+autoriza por política/grant <strong>antes de descifrar</strong>. Las shells y binarios no
+autorizados se rechazan. <code>get --reveal [--field F]</code> es humano-solo y exige TTY.</p>
+<h3 id="bindings-y-ergonomia-agentica">Bindings y ergonomía agéntica</h3>
+<p>Un binding declara qué credenciales y variables necesita una ejecución; nunca
+contiene valores ni identidad:</p>
+<pre><code class="language-bash"># Kind-driven: inyecta los campos con su env_map efectivo
+arqux vault exec --bind JIRA -- python deploy.py
+
+# Alias explícito por campo (repetible)
+arqux vault exec --bind JIRA:username=JU,password=JP -- python deploy.py
+
+# Perfil persistido (bindings.cortex, sigilo BND) creado por CLI TTY o portal
+arqux vault binding add JIRA_DEPLOY --credential TEST_JIRA=username:JU,password:JP
+arqux vault exec --binding JIRA_DEPLOY -- python deploy.py
+
+# Plan sin descifrar ni ejecutar (decisión, regla/grant y nombres de variable)
+arqux vault exec --binding JIRA_DEPLOY --explain -- python deploy.py
+</code></pre>
+<p><code>secret.use_plan({credential|binding, command})</code> devuelve el mismo plan por MCP
+(solo lectura, metadata-only, fuera de <code>READ_ALLOWLIST</code>); <code>secret.exec_env</code>
+añade <code>ready_invocation</code> a la línea de binding. La capability de ejecución no se
+persiste en historial, logs ni PULSE. <code>secret.kinds</code> / <code>GET /api/secret_kinds</code>
+publican el catálogo de tipos (campos, secreto/multilínea y <code>env_map</code> defaults).</p>
+<h3 id="identidad-del-canal-de-ejecucion">Identidad del canal de ejecución</h3>
+<p><code>vault exec</code> exige un actor verificado. Si el cliente MCP lanza la terminal
+fuera del proceso del servidor, esa terminal no hereda <code>ARQUX_AGENT_ID</code> ni
+<code>ARQUX_EXECUTION_KEY</code>. El agente debe pedir el binding al handler read-only:</p>
+<pre><code class="language-text">secret.exec_env({path:&quot;EXPERTA&quot;})
+</code></pre>
+<p>Devuelve <code>agent</code>, <code>project</code>, <code>scope</code>, <code>session</code>, <code>execution</code>, <code>shell</code> y
+<code>ready_invocation</code>; nunca devuelve valores ni ejecuta comandos. Luego, en la
+terminal (o copiando <code>ready_invocation</code> sin guardarlo en historial):</p>
+<pre><code class="language-bash">export ARQUX_AGENT_ID=... ARQUX_EXECUTION_KEY=exec-...
+arqux vault exec --path . --only JENKINS_ -- jenkins-cli build ARTVERT/job
+</code></pre>
+<p>En Windows PowerShell el binding se aplica con
+<code>$env:ARQUX_AGENT_ID="..."; $env:ARQUX_EXECUTION_KEY="exec-..."</code>; el campo
+<code>shell</code> que devuelve <code>secret.exec_env</code> ya viene en la sintaxis del OS activo.</p>
+<p>El handler exige que el contexto <code>exec-&lt;clave&gt;-&lt;digest&gt;.cortex</code> exista y que
+agente y proyecto coincidan; si no, falla con <code>VAULT_IDENTITY_REQUIRED</code> o
+<code>VAULT_IDENTITY_MISMATCH</code>. La política sigue decidiendo claves, binarios y
+cuota. No se debe reutilizar el binding de otra sesión o proyecto.</p>
+<h2 id="politica">Política</h2>
+<p><code>.arqux/vault-policy.cortex</code> es deny-by-default:</p>
+<pre><code class="language-cortex">POL:agente{name:&quot;agente&quot;, agent:&quot;jarvis&quot;, project:&quot;EXPERTA&quot;,
+  allow:&quot;exec,request&quot;, keys:&quot;JENKINS_*,GITLAB_*&quot;,
+  binaries:&quot;/usr/bin/jenkins-cli,/usr/bin/python3&quot;,
+  max_per_day:&quot;20&quot;, expires_at:&quot;2027-01-31&quot;, status:&quot;current&quot;}
+</code></pre>
+<p>Controles: claves/prefijos por agente y proyecto, binarios absolutos con
+<code>realpath</code>, cuota diaria, vigencia efectiva (<code>expires_at</code>), <code>reveal</code> humano-solo,
+kill switch (<code>disable</code>) y auditoría PULSE por nombre de clave. Se evalúan
+<strong>todas</strong> las reglas aplicables: una regla con binario no permitido no corta la
+evaluación antes de probar otras reglas o el grant. <code>--explain</code> y <code>secret.policy</code>
+incluyen el grant usado (<code>grant_id</code>).</p>
+<p>El nombre del agente se compara sin distinguir mayúsculas (<code>Alfred</code> coincide
+con <code>agent:"alfred"</code>); el proyecto se compara exacto. Una regla solo de
+metadatos no autoriza <code>exec</code>: <code>policy check</code> cuenta reglas activas, no permisos.</p>
+<p>Alta o reemplazo de una regla (solo TTY del Arquitecto; valida binarios reales
+y refresca la integridad):</p>
+<pre><code class="language-bash">arqux vault policy add --path . --name agente --agent alfred \
+  --allow exec,request --keys 'JENKINS_*,GITLAB_*' \
+  --binaries /usr/bin/curl --max-per-day 20 --expires-at 2027-01-31
+</code></pre>
+<h3 id="diagnostico-de-politica">Diagnóstico de política</h3>
+<p>Para saber por qué una regla no aplica sin leer el archivo de gobierno:</p>
+<pre><code class="language-text">secret.policy({path:&quot;EXPERTA&quot;, agent:&quot;Alfred&quot;, action:&quot;exec&quot;,
+               key:&quot;JENKINS_USER&quot;, binary:&quot;/usr/bin/curl&quot;})
+</code></pre>
+<p>Devuelve <code>rules</code>, <code>decision</code>, <code>matching_rule</code> y <code>reasons</code> por regla (agente,
+proyecto, acción, clave o binario), sin valores. También desde CLI:</p>
+<pre><code class="language-bash">arqux vault policy check --path . --explain --agent Alfred \
+  --action exec --key JENKINS_USER --binary /usr/bin/curl
+</code></pre>
+<h2 id="portal">Portal</h2>
+<p><code>secret.list</code> (v3), <code>secret.verify</code> y <code>secret.kinds</code> están en <code>READ_ALLOWLIST</code>:
+la gestión de proyecto los consume por el bridge del portal con <code>schema_version</code>
+actual, paginación, conteos y sin valores. Si el vault no está inicializado, la
+pestaña <strong>Credenciales</strong> muestra onboarding accionable (<code>POST /api/vault_init</code>,
+humano same-site con confirmación) y reintento; nunca queda bloqueada sin "+ Nueva".
+La UI elige tipo desde <code>secret.kinds</code>, arma el formulario dinámico por campos
+(secretos y multilínea), edita <code>env_map</code> y muestra <code>kind</code>/campos/variables sin
+valores; la edición hace merge sin degradar el tipo y <code>clear_fields</code> limpia solo
+campos opcionales. <code>POST /api/secret_set</code>, <code>POST /api/secret_remove</code> y
+<code>POST /api/secret_bindings</code> son escrituras humanas same-origin con token; el
+valor viaja solo en el body, nunca se devuelve, no se registra ni queda en estado
+de la UI. Es la superficie del Arquitecto, no un canal de agente: la política y
+<code>vault exec</code> siguen igual. Las escrituras del portal no piden TTY porque el
+navegador es la interfaz humana local; el riesgo residual sigue siendo el mismo
+usuario del SO. El portal lee metadatos con contexto auditor; los agentes MCP
+siguen necesitando una regla <code>read_metadata</code> para listar o planificar.</p>
+<h2 id="limites">Límites</h2>
+<p>La clave maestra y el mismo usuario del SO son la frontera. Un proceso del
+usuario puede leer la clave; la política es cooperativa. No hay aislamiento
+por usuario/contenedor en este alcance. La rotación es local: no revoca el
+secreto en el sistema externo.</p>
+<h2 id="credenciales-tipadas-v3">Credenciales tipadas (v3)</h2>
+<p>Cada credencial declara su forma y guarda todos sus campos cifrados en la misma entrada:</p>
+<table>
+<thead>
+<tr>
+<th><code>kind</code></th>
+<th>Campos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>token</code></td>
+<td><code>token</code></td>
+</tr>
+<tr>
+<td><code>user_password</code></td>
+<td><code>username</code>, <code>password</code></td>
+</tr>
+<tr>
+<td><code>client_secret</code></td>
+<td><code>client_id</code>, <code>client_secret</code></td>
+</tr>
+<tr>
+<td><code>private_key</code></td>
+<td><code>private_key</code> (multilínea), <code>passphrase?</code></td>
+</tr>
+<tr>
+<td><code>certificate</code></td>
+<td><code>certificate</code> (multilínea), <code>private_key?</code> (multilínea), <code>chain?</code> (multilínea), <code>passphrase?</code></td>
+</tr>
+<tr>
+<td><code>connection_string</code></td>
+<td><code>dsn</code></td>
+</tr>
+</tbody>
+</table>
+<p>Los tipos declaran por campo <code>secret</code> y <code>multilínea</code> (LF canónico, tolera CRLF).
+<code>register_kind(kind_id, fields=[...], env_map_default=...)</code> extiende el catálogo y
+la UI lo consume dinámicamente (<code>secret.kinds</code>). Los campos multilínea preservan LF.
+El índice (<code>vault.index</code>, <code>schema_version=3</code>) expone <code>kind</code>, <strong>nombres</strong> de campos y
+<code>env_map</code> (solo nombres de variables); nunca valores. <code>secret.list</code> mantiene lectura
+v1/v2 (<code>compatible_schema_versions=[1,2,3]</code>).</p>
+<p><code>env_map</code> y los bindings validan nombres (<code>^[A-Z_][A-Z0-9_]*$</code>) y rechazan la
+denylist: <code>ARQUX_*</code> (identidad/seguridad), <code>DYLD_*</code>, <code>PATH</code>, <code>LD_PRELOAD</code>,
+<code>LD_LIBRARY_PATH</code>, <code>PYTHONPATH</code>, <code>NODE_OPTIONS</code>, <code>HOME</code>, <code>SHELL</code>, <code>BASH_ENV</code>,
+<code>ENV</code>, <code>CDPATH</code> (<code>VAULT_ENV_FORBIDDEN</code>), además de colisiones
+(<code>VAULT_ENV_COLLISION</code>). El tipo de una credencial existente es inmutable
+(<code>VAULT_KIND_IMMUTABLE</code>); rotar solo reemplaza campos secretos y preserva los
+demás. <code>import</code> de dotenv plano solo crea <code>token</code> (no infiere bundles).</p>
+<pre><code class="language-bash"># Campos por stdin JSON (los valores no viajan por argv)
+arqux vault set JIRA --kind user_password --stdin-json &lt;&lt;'JSON'
+{&quot;username&quot;: &quot;alfred&quot;, &quot;password&quot;: &quot;...&quot;}
+JSON
+
+# Mapeo explícito de campos a variables de entorno para exec
+arqux vault set JIRA --kind user_password --stdin-json \
+  --env-map username=JIRA_USER --env-map password=JIRA_PASS &lt;&lt;'JSON'
+{&quot;username&quot;: &quot;alfred&quot;, &quot;password&quot;: &quot;...&quot;}
+JSON
+
+arqux vault exec --only JIRA_ -- some-command
+</code></pre>
+<h2 id="grants-explicitos">Grants explícitos</h2>
+<p>Un grant del Arquitecto autoriza el uso de una credencial del proyecto y prevalece sobre la allowlist de agente/clave/cuota. Está ligado a proyecto+credencial+agente+ejecución+propósito+TTL y, opcionalmente, a un binario específico o a <code>"*"</code> (uso abierto); queda auditado sin valores.</p>
+<pre><code class="language-bash">arqux vault grant add JIRA --agent alfred --purpose &quot;cargar horas&quot; --ttl-minutes 60
+arqux vault grant add CONQUISTADORES_WS --agent Alfred --purpose &quot;API HTTP&quot; --binary &quot;*&quot;
+arqux vault grant list
+arqux vault grant revoke GRT-...
+</code></pre>
+<p>Precedencia: <strong>invariantes &gt; grant &gt; guardarraíles de política &gt; deny</strong>. Un grant con binario específico o vacío no salta la allowlist de <code>binaries</code> de la política. <strong>Excepción ratificada por el Arquitecto (2026-12-21):</strong> un grant de uso abierto (<code>binary:"*"</code>, creado por el Arquitecto en TTY o desde la UI same-site) autoriza <code>exec</code> de cualquier binario real no-shell sin exigir la allowlist de binarios. Siguen invariantes: la prohibición de shells (<code>sh</code>, <code>bash</code>, <code>zsh</code>, <code>dash</code>, <code>ksh</code>, <code>fish</code>, <code>env</code>, <code>xargs</code>, <code>find</code>, <code>busybox</code>), <code>disabled</code>, vigencia, binding a agente/proyecto/ejecución, TTL/revocación, auditoría/tamper/0600 y <code>exec requires a binary</code>. Con un grant abierto, intérpretes como <code>python3</code>/<code>node</code>/<code>perl</code> pueden leer el token inyectado en su entorno: el control efectivo es el alcance del token del proveedor, <code>disable</code>/revocación y el TTL. El CLI advierte al crear un grant abierto; la UI exige confirmación explícita (<code>confirm_open</code>).</p>
+<p>Consumo HTTP con el token en el entorno, sin shell intermedia (curl 8.x con variables):</p>
+<pre><code class="language-bash">arqux vault exec --path &lt;proyecto&gt; --bind CONQUISTADORES_WS -- \
+  curl --variable %CONQUISTADORES_WS \
+       --expand-header 'Authorization: Bearer {{CONQUISTADORES_WS}}' \
+       -s https://api.render.com/v1/owners
+</code></pre>
+<p>El shell expande <code>$VAR</code> antes de llamar a <code>arqux</code> y curl no expande variables de entorno dentro de <code>-H</code>; por eso se usa <code>--variable</code>/<code>--expand-header</code> (comillas simples). Las shells están prohibidas dentro de <code>vault exec</code>.</p>
+<h3 id="autorizaciones-en-el-portal">Autorizaciones en el portal</h3>
+<p>La pestaña <strong>Autorizaciones</strong> (vista <code>grants</code> del proyecto) permite al Arquitecto listar, crear y revocar grants desde la UI same-site sin CLI:</p>
+<ul>
+<li>Lectura: <code>GET /api/secret_grant_list?path=&lt;proyecto&gt;</code> → handler <code>secret.grant.list</code> (metadatos: credencial, agente, propósito, binario/uso abierto, expiración, estado efectivo active/expired/revoked, <code>has_execution</code> y <code>execution_masked</code>; nunca valores ni el <code>execution</code> completo). Exige token de sesión; el portal lee metadatos con contexto auditor (igual que <code>secret.list</code>); agentes MCP necesitan rol governor/auditor o regla <code>read_metadata</code>. Ante <code>VAULT_METADATA_DENIED</code> la UI muestra aviso honesto con Reintentar.</li>
+<li>Alta: <code>POST /api/secret_grant</code> (same-site + token) con <code>{project, credential, agent, purpose, ttl_minutes, execution?, binary?, confirm_open?}</code>. <code>binary</code> se normaliza con <code>strip</code>; <code>"*"</code> exige <code>confirm_open:true</code> (si no, 400 y no crea nada). La UI ofrece tres modos: específico, según política (<code>""</code>) y uso abierto (<code>"*"</code> con advertencia y checkbox de confirmación); TTL por defecto 60; el campo agente sugiere identidades conocidas con <code>&lt;datalist&gt;</code> y permite edición libre (match casefold).</li>
+<li>Revocación: <code>POST /api/secret_grant_revoke</code> (same-site + token) con <code>{project, grant_id, confirm:true}</code>; confirmación en dos pasos en la UI; el grant queda <code>status:"revoked"</code> y deja de autorizar.</li>
+<li>Nota operativa: si el daemon del portal se lanza sin rol (<code>ARQUX_AGENT_ROLE</code> fallback <code>executor</code>) y la identidad no es governor/auditor, la lectura de metadatos requerirá una regla <code>read_metadata</code>. La UI no edita <code>vault-policy.cortex</code>: un binario específico solo autoriza si figura en <code>binaries</code> de alguna regla <code>POL</code> (la vista avisa preventivamente con <code>secret.policy.list</code>).</li>
+</ul>
+<h2 id="politica-observable-y-editable">Política observable y editable</h2>
+<ul>
+<li><code>secret.policy.get</code> / <code>secret.policy.list</code>: lectura estructurada con <code>revision</code>, sin valores; requieren governor/auditor o <code>read_metadata</code>.</li>
+<li>CLI: <code>arqux vault policy get</code>, <code>diff --file</code>, <code>edit --file</code> (TTY, <code>--expected-revision</code>).</li>
+<li>Portal: <code>POST /api/secret_policy_update</code> con <code>content</code>, <code>expected_revision</code> y <code>diff</code>; valida esquema, escribe atómico y audita <code>vault_policy_change</code>. Política inválida, tampereada o con revisión obsoleta falla cerrado.</li>
+</ul>
+<h2 id="migracion">Migración</h2>
+<p><code>arqux vault migrate</code> convierte entradas legacy (<code>value</code>) a <code>kind=token</code>/<code>fields.token</code> y entradas v2 a v3 de forma idempotente, rota <code>.bak</code> y deja el índice en <code>schema_version=3</code>. El sobre cifrado (<code>VAULT_VERSION=1</code>) y su AAD (<code>project:&lt;nombre&gt;|v:1</code>) no cambian (compatibilidad hacia atrás); v3 solo agrega versión de entrada/índice, <code>env_map</code> en índice, catálogo/validación por tipo y normalización LF.</p>
+<!-- DOC-FOOT -->
+<hr>
+<p align="center"><sub>ArqUX 1.1.0 · verificado 2026-12-10 · <a href="/es/referencia/">índice de documentación</a></sub></p>
+<!-- /DOC-FOOT --></div><nav class="docs-prevnext" data-pagefind-ignore aria-label="Documentos"><a class="docs-prev" href="/es/referencia/referencia/tiers/"><small>Anterior</small><span>Matriz tier × rol de handlers</span></a><a class="docs-next" href="/es/referencia/especificacion/"><small>Siguiente</small><span>docs/es/especificacion/ — el dominio .cortex del framework ArqUX</span></a></nav></article><aside class="docs-toc" data-pagefind-ignore><details class="docs-toc-details" open><summary>En esta página</summary><nav aria-label="En esta página"><ol class="docs-toc-list"><li class="toc-l2"><a href="#inicializacion">Inicialización</a></li><li class="toc-l2"><a href="#alta-y-uso">Alta y uso</a></li><li class="toc-l3"><a href="#bindings-y-ergonomia-agentica">Bindings y ergonomía agéntica</a></li><li class="toc-l3"><a href="#identidad-del-canal-de-ejecucion">Identidad del canal de ejecución</a></li><li class="toc-l2"><a href="#politica">Política</a></li><li class="toc-l3"><a href="#diagnostico-de-politica">Diagnóstico de política</a></li><li class="toc-l2"><a href="#portal">Portal</a></li><li class="toc-l2"><a href="#limites">Límites</a></li><li class="toc-l2"><a href="#credenciales-tipadas-v3">Credenciales tipadas (v3)</a></li><li class="toc-l2"><a href="#grants-explicitos">Grants explícitos</a></li><li class="toc-l3"><a href="#autorizaciones-en-el-portal">Autorizaciones en el portal</a></li><li class="toc-l2"><a href="#politica-observable-y-editable">Política observable y editable</a></li><li class="toc-l2"><a href="#migracion">Migración</a></li></ol></nav></details></aside></div></div><dialog id="docs-search-dialog" class="docs-search-dialog" aria-labelledby="docs-search-title"><div class="docs-search-head"><h2 id="docs-search-title">Buscar en la documentación</h2><button type="button" class="docs-search-close" data-docs-search-close>Cerrar</button></div><div class="docs-search-body"><label class="docs-sr" for="docs-search-input">Buscar en la documentación</label><input type="search" id="docs-search-input" class="docs-search-input" autocomplete="off" spellcheck="false" placeholder="Buscar en la documentación…" aria-controls="docs-search-results" aria-describedby="docs-search-status"><p id="docs-search-status" class="docs-search-status" role="status" aria-live="polite"></p><ul id="docs-search-results" class="docs-search-results" aria-label="Resultados de búsqueda"></ul></div><noscript><p class="docs-search-note">La búsqueda necesita JavaScript; usa el índice de categorías.</p></noscript><p class="docs-search-note">Búsqueda local con Pagefind. Las consultas no salen de tu navegador.</p></dialog><script type="application/json" id="docs-glossary-data">[{"key": "workspace", "term": "workspace", "definition": "Espacio de trabajo gobernado por ArqUX (por defecto ~/arqux-workspace): contiene .arqux/, AGENTS.md y la guía EMPIEZA-AQUI.md."}, {"key": "proyecto", "term": "proyecto", "definition": "Unidad de trabajo del usuario registrada dentro de un workspace; sus datos son privados."}, {"key": "ciclo", "term": "ciclo", "definition": "Periodo de trabajo con propósito, alcance, objetivos y puntos de control."}, {"key": "blueprint", "term": "blueprint", "definition": "Plan detallado de una iniciativa: contexto, diseño, tareas, criterios de aceptación y riesgos."}, {"key": "brain", "term": "brain", "definition": "Archivo CORTEX del proyecto (brain.cortex) con foco, objetivos, decisiones, lecciones y sesiones; se lee y escribe por handlers."}, {"key": "evidencia", "term": "evidencia", "definition": "Registro verificable de decisiones, tareas y auditorías que demuestra qué ocurrió."}, {"key": "sesion", "term": "sesión", "definition": "Unidad de trabajo de un agente con contexto, timelog y cierre registrado."}, {"key": "timelog", "term": "timelog", "definition": "Registro nativo de bloques de actividad de una sesión."}, {"key": "skill", "term": "skill", "definition": "Módulo reutilizable de conocimiento y procedimiento (.arqux/skills)."}, {"key": "handler", "term": "handler", "definition": "Operación MCP/CLI que lee o modifica estado gobernado."}, {"key": "mcp", "term": "MCP", "definition": "Model Context Protocol: canal estándar para que un agente use los handlers de ArqUX; es opcional (Nivel 1 = archivos y terminal)."}, {"key": "identidad", "term": "identidad", "definition": "Actor con nombre del catálogo (alfred, jarvis, heimdall, seshat) que firma las operaciones."}, {"key": "rol", "term": "rol", "definition": "governor, executor o auditor; limita las operaciones que puede solicitar un actor."}, {"key": "gobernador", "term": "gobernador", "definition": "Rol que puede registrar proyectos y aprobar cambios de gobierno."}, {"key": "ficha", "term": "ficha", "definition": "Documento reutilizable que resume fuentes, decisión, motivo y pendiente de una tarea."}]</script></main><footer class="wrap"><a href="/es/personal/">ArqUX · Edición personal</a><a href="https://github.com/FidelErnesto03/arqux/blob/18abadec0f0546b91b5c1208ac6b517607900628/LICENSE" target="_blank" rel="noopener">Código abierto · Apache 2.0</a><a href="/es/ediciones/">Ediciones</a><a href="/es/versiones/">Versiones</a><p class="brandsig">Audit. Replay. Query. · Tus archivos de proyecto se guardan localmente. Revisa qué datos compartes con tu herramienta de IA.</p></footer><div role="status" id="notice"></div></body></html>

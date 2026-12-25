@@ -64,7 +64,8 @@ for row in routes:
    check(h2==esperado,route+' orden de los pasos')
    check(len(p.all('pre'))==7,route+' instalación: siete bloques')
    check('ARQUX_AGENT_ID' in src and 'ARQUX_AGENT_ROLE' in src,route+' variables de identidad')
-check(len(seen)==58,'Se esperaban 58 rutas únicas')
+expected_routes=len({row[k] for row in routes for k in ('EN','ES')})
+check(len(seen)==expected_routes,'Se esperaban '+str(expected_routes)+' rutas únicas')
 js=root/'assets/arqux-map/mapa.js'
 check(js.is_file(),'Falta JS')
 s=js.read_text(encoding='utf8') if js.is_file() else ''
@@ -77,6 +78,31 @@ if css.is_file():
  for a in re.findall(r'url\(([^)]+)\)',css.read_text(encoding='utf8')):
   check((css.parent/a.strip(chr(34)+chr(39))).is_file(),'Falta recurso CSS '+a)
 else:errors.append('Falta CSS')
+
+import json
+_manifest=json.loads((root/'assets/docs/docs-manifest.json').read_text(encoding='utf8'))
+for _sr in _manifest['single']:
+  _route=_sr['route'];_f=disk(_route)
+  if not _f.is_file():
+    errors.append('Falta '+str(_f));continue
+  _src=_f.read_text(encoding='utf8');_p=Page(_src);seen.add(_route)
+  check([d.get('lang') for d in _p.all('html')]==[_sr['lang']],_route+' idioma')
+  for _t in ['title','h1','main']:check(len(_p.all(_t))==1,_route+' '+_t)
+  check('noindex' in _src and 'data-pagefind-body' in _src and 'class="docs-sidebar"' in _src,_route+' marco docs')
+  _links=_p.all('link')
+  check([a.get('href') for a in _links if a.get('rel')=='canonical']==[domain+_route],_route+' canonical')
+  check(not [a for a in _links if a.get('rel')=='alternate'],_route+' sin hreflang en doc solo idioma')
+  _ids=[d['id'] for _,d in _p.tags if 'id' in d]
+  check(len(_ids)==len(set(_ids)),_route+' IDs duplicados')
+  for _tag,_d in _p.tags:
+    for _k in ('href','src'):
+      if _k not in _d:continue
+      _h=_d[_k];_u=urlsplit(urljoin(_route,_h))
+      if _u.netloc or _u.scheme:continue
+      check(bool(_h) and _h!='#' and disk(_u.path).is_file(),_route+' enlace local '+_h)
+      if _u.fragment and _u.path==_route:check(_u.fragment in _ids,_route+' ancla '+_h)
+    if 'aria-controls' in _d:check(_d['aria-controls'] in _ids,_route+' aria-controls')
+
 if errors:sys.exit('\n'.join(errors))
 print('OK |',len(seen),'páginas |',len(legacy),'reglas de anclas | rutas locales, idiomas, metadatos y recursos básicos')
 print('No evalúa la red, la traducción, el aspecto visual ni la ejecución en navegadores.')

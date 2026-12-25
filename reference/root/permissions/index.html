@@ -1,0 +1,1283 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArqUX permissions model · ArqUX</title><meta name="description" content="ArqUX permissions model — The §4 table is generated from the live registry (python scripts/generatepermissionsmd.py --lang en --write docs/en/root/PERMISSIONS.md). It is never hand-edited: if the registr...">
+<link rel="icon" href="/assets/arqux-map/marca.svg"><link rel="preload" href="/assets/arqux-map/inter-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/arqux-map/mapa.css"><script defer src="/assets/arqux-map/mapa.js"></script><meta name="theme-color" content="#0b1d31">
+<link rel="canonical" href="https://arqux.ai/reference/root/permissions/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://arqux.ai/reference/root/permissions/">
+<meta property="og:title" content="ArqUX permissions model · ArqUX"><meta property="og:description" content="ArqUX permissions model — The §4 table is generated from the live registry (python scripts/generatepermissionsmd.py --lang en --write docs/en/root/PERMISSIONS.md). It is never hand-edited: if the registr...">
+<meta property="og:image" content="https://arqux.ai/assets/brand/og-image.png">
+<link rel="stylesheet" href="/assets/arqux-map/funciones.css">
+<link rel="stylesheet" href="/assets/work/work.css"><script defer src="/assets/work/work.js"></script>
+<link rel="stylesheet" href="/assets/docs/docs.css"><script defer src="/assets/docs/docs.js"></script></head>
+<body data-page="docs" class="inside page-docs"><a href="#contenido" class="skip">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="/" aria-label="ArqUX · Home"><img width="42" height="46" alt="" src="/assets/arqux-map/marca.svg">ArqUX</a>
+<nav id="mainlinks" aria-label="Main navigation"><a href="/">Home</a><a href="/cases/">Work examples</a><a href="/map/">Map</a><a href="/reference/" class="is-section">Docs</a><a href="/guidance/">Guidance</a></nav>
+<div class="actions"><a class="language" href="/es/referencia/" hreflang="es" lang="es" aria-label="Ver en español">ES</a><a class="gitlink" href="https://github.com/FidelErnesto03/arqux" target="_blank" rel="noopener" aria-label="ArqUX on GitHub"><svg aria-hidden="true" class="ic git" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.26.79-.56v-2.23c-3.23.7-3.91-1.38-3.91-1.38-.52-1.34-1.29-1.69-1.29-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.19 1.78 1.19 1.03 1.77 2.71 1.25 3.37.96.1-.75.4-1.26.73-1.54-2.58-.29-5.28-1.29-5.28-5.73 0-1.27.45-2.31 1.19-3.12-.12-.29-.51-1.48.11-3.08 0 0 .98-.31 3.19 1.19a11.2 11.2 0 0 1 5.82 0c2.22-1.5 3.19-1.19 3.19-1.19.62 1.6.23 2.79.11 3.08.74.81 1.19 1.85 1.19 3.12 0 4.45-2.71 5.43-5.29 5.72.42.36.79 1.06.79 2.14v3.27c0 .3.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg><span>GitHub</span></a><a class="cta" href="/start/">Get started</a><button type="button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="mainlinks"><svg aria-hidden="true" class="ic burger" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg aria-hidden="true" class="ic close" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></div></header><main id="contenido" tabindex="-1"><div class="page wrap topic docs-shell"><div class="docs-top"><nav class="docs-breadcrumb" aria-label="Breadcrumb"><a href="/reference/">Documentation</a> <span aria-hidden="true">/</span><span>Operations and security</span> <span aria-hidden="true">/</span><span>ArqUX permissions model</span></nav><button type="button" class="docs-search-btn" data-docs-search aria-haspopup="dialog" aria-controls="docs-search-dialog">Search documentation</button></div><div class="docs-grid"><aside class="docs-sidebar" data-pagefind-ignore><details class="docs-nav-details" open><summary>Documentation index</summary><nav aria-label="Documentation index"><ul class="docs-nav-cats"><li class="docs-nav-cat"><p class="docs-nav-cat-title">Get started</p><ul><li><a href="/reference/tutorial/inicio-rapido/">Quick start — your first governed workspace in 10 minutes</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Guides</p><ul><li><a href="/reference/guias/actualizar-a-1-0/">Upgrading a workspace from 0.9.0 to 1.0.0</a></li><li><a href="/reference/guias/arranque-agente/">Booting an agent with governed context</a></li><li><a href="/reference/guias/auditar-trabajo/">Auditing an agent&#x27;s work</a></li><li><a href="/reference/guias/despliegue/">Deploying ArqUX in your environment</a></li><li><a href="/reference/guias/evidencia-y-cumplimiento/">Evidence and compliance — CISO guide</a></li><li><a href="/reference/guias/primeros-pasos/">Getting started with ArqUX</a></li><li><a href="/reference/guias/proyectar-agentes/">Projecting governance to every agent</a></li><li><a href="/reference/guias/sincronizar-equipo/">Synchronizing policies across a team</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Reference</p><ul><li><a href="/reference/formato-documental/">ArqUX document format — official documentation presentation</a></li><li><a href="/reference/referencia/cli/">arqux CLI reference</a></li><li><a href="/reference/referencia/configuracion/">ArqUX configuration</a></li><li><a href="/reference/referencia/errores/">Failure contract catalog</a></li><li><a href="/reference/referencia/formatos/">Product artifact formats</a></li><li><a href="/reference/referencia/handler-guides/">Handler → GDE guide map</a></li><li><a href="/reference/referencia/tiers/">Handler tier × role matrix</a></li><li><a href="/reference/referencia/vault/">Per-project credential vault</a></li><li class="docs-nav-sub">Especificación</li><li><a href="/reference/especificacion/">docs/en/especificacion/ — the .cortex domain of the ArqUX framework</a></li><li><a href="/reference/especificacion/aprendizaje/">Learning Engine — sources, candidates, router and dynamics</a></li><li><a href="/reference/especificacion/artefactos/">Census of .cortex artifacts in the ArqUX framework</a></li><li><a href="/reference/especificacion/cerebro-canon/">Section Canon — brain.cortex (Level 3 / BRAIN)</a></li><li><a href="/reference/especificacion/conformidad/">Code ↔ canon conformance — review matrix</a></li><li><a href="/reference/especificacion/coordinacion-canon/">Canon — COORDINATION-CORTEX 1.0</a></li><li><a href="/reference/especificacion/eventos-timelog/">Event lifecycle — timelog $5 EVENTS</a></li><li><a href="/reference/especificacion/formato/">.cortex format — transversal physical rules</a></li><li><a href="/reference/especificacion/gobernanza-canon/">Canon — lifecycle artifacts (cycles/, issues/)</a></li><li><a href="/reference/especificacion/habilidad-canon/">Canon — SKILL-CORTEX 1.1 (skills/.skill.md)</a></li><li><a href="/reference/especificacion/identidad-canon/">Canon — IDENTITY-CORTEX 1.0 (identities/.cortex)</a></li><li><a href="/reference/especificacion/meta-cerebro-canon/">Canon — meta-brain.cortex (Level 3 / workspace META-BRAIN)</a></li><li><a href="/reference/especificacion/migracion/">Reconciliation and migration debt — GRADIENT-12</a></li><li><a href="/reference/especificacion/niveles-cortex-arqux/">CORTEX Document Levels — ArqUX Framework</a></li><li><a href="/reference/especificacion/operaciones-canon/">Canon — operative artifacts (audits, reports, archive, backups, contexts, templates, scripts, sidecars)</a></li><li><a href="/reference/especificacion/registro-canon/">Canon — learn-policies.cortex (learning engine config)</a></li><li><a href="/reference/especificacion/timelog-canon/">Canon — timelog/SESNNN.cortex (session / episodic)</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Concepts</p><ul><li><a href="/reference/explicacion/">docs/en/explicacion/ — the why of the system</a></li><li><a href="/reference/explicacion/alias-y-solapamientos/">Handler aliases and overlaps (ADR)</a></li><li><a href="/reference/explicacion/casos-limite/">System edge cases</a></li><li><a href="/reference/explicacion/coordinacion-esencial/">Essential coordination: simple session, timelog and evidence</a></li><li><a href="/reference/explicacion/coordinacion-ui/">Coordination in the portal and session retention</a></li><li><a href="/reference/explicacion/frontera-codec/">Codec boundary — codec-cortex 1.0.x</a></li><li><a href="/reference/explicacion/journal-y-orden/">Why the journal exists and how it orders</a></li><li><a href="/reference/explicacion/piloto-coordinacion/">Coordination pilot — ROOM, adapter and RUN</a></li><li><a href="/reference/explicacion/room-worker/">Harness-agnostic ROOM worker</a></li><li><a href="/reference/explicacion/sync/">arqux.sync module documentation</a></li><li><a href="/reference/explicacion/test-suite-framework/">TEST-SUITE-FRAMEWORK — Evidence-derived test suite</a></li><li><a href="/reference/root/architecture/">ArqUX architecture</a></li><li><a href="/reference/root/evidence/">ArqUX evidence model</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Operations and security</p><ul><li><a href="/reference/root/permissions/" aria-current="page">ArqUX permissions model</a></li><li><a href="/reference/root/security/">Security policy</a></li><li><a href="/reference/root/threat_model/">ArqUX threat model</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Contribute</p><ul><li><a href="/reference/root/code_of_conduct/">Contributor Covenant Code of Conduct</a></li><li><a href="/reference/root/contributing/">Contributing to ArqUX</a></li><li><a href="/reference/root/">⬡ ArqUX</a></li></ul></li></ul></nav></details></aside><article class="docs-content" data-pagefind-body><span hidden data-pagefind-meta="title">ArqUX permissions model</span><span hidden data-pagefind-meta="category">Operations and security</span><span hidden data-pagefind-meta="lang">en</span><p class="kicker" data-pagefind-ignore>Documentation · Operations and security</p><header class="docs-head" data-pagefind-ignore><p class="docs-meta">Source: <code>docs/en/root/PERMISSIONS.md</code> @ <a href="https://github.com/FidelErnesto03/arqux/tree/18abadec0f0546b91b5c1208ac6b517607900628" target="_blank" rel="noopener">18abadec0f</a></p><div class="docs-badges"><span class="docs-badge docs-badge-type">Reference</span><span class="docs-badge">Version 1.1.0</span><span class="docs-badge">normative</span><span class="docs-meta-text">Verified 2026-11-15</span></div><h1>ArqUX permissions model</h1><p class="docs-lead">The §4 table is generated from the live registry (python scripts/generatepermissionsmd.py --lang en --write docs/en/root/PERMISSIONS.md). It is never hand-edited: if the registr...</p><div class="docs-source-links"><a href="https://github.com/FidelErnesto03/arqux/blob/18abadec0f0546b91b5c1208ac6b517607900628/docs/en/root/PERMISSIONS.md" target="_blank" rel="noopener">View on GitHub</a> · <a href="/reference/root/permissions/index.md">Markdown</a></div></header><div class="docs-body"><p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="/assets/docs/source/brand/arqux-logo-primary-dark.svg">
+    <img alt="ArqUX" src="/assets/docs/source/brand/arqux-logo-primary-light.svg" width="240">
+  </picture>
+</p>
+<p align="center"><sub>Reference · Normative · ArqUX 1.1.0</sub></p>
+
+
+<blockquote>
+<p>The §4 table is <strong>generated from the live registry</strong> (<code>python scripts/generate_permissions_md.py --lang en --write docs/en/root/PERMISSIONS.md</code>). It is never hand-edited: if the registry changes, regenerate.</p>
+</blockquote>
+<p>English twin of the canonical <a href="/reference/root/permissions/"><code>PERMISSIONS.md</code></a>. ArqUX controls who may invoke each handler along two independent axes:</p>
+<ol>
+<li><strong>Agent role</strong> — resolved from the session context (<code>ARQUX_AGENT_ROLE</code> as transport fallback). <code>src/arqux/permissions.py</code>.</li>
+<li><strong>Policy-rule enforce level</strong> — <code>CODE | PROMPT | HUMAN</code> in <code>learn-policies.cortex</code>. <code>src/arqux/core/policy_engine.py</code>.</li>
+</ol>
+<hr />
+<h2 id="1-roles">1. Roles</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Identities</th>
+<th>Access</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GOVERNOR</strong></td>
+<td><code>alfred</code></td>
+<td>All registered handlers. The only role that can run <code>GOVERNOR_ONLY</code> (<code>workspace.init</code>, <code>project.init</code>, <code>blueprint.cancel</code>).</td>
+</tr>
+<tr>
+<td><strong>EXECUTOR</strong></td>
+<td><code>jarvis</code></td>
+<td>Everything except <code>GOVERNOR_ONLY</code>.</td>
+</tr>
+<tr>
+<td><strong>AUDITOR</strong></td>
+<td><code>heimdall</code>, <code>seshat</code></td>
+<td>Read-only. The model is a <strong>denylist</strong>: any handler except <code>GOVERNOR_ONLY</code>, <code>MUTATING_HANDLERS</code>, and the mutating invocations of <code>CONDITIONAL_MUTATING</code> is callable. Previews and <code>dry_run</code> remain allowed.</td>
+</tr>
+</tbody>
+</table>
+<p>Real example: <code>heimdall</code> (AUDITOR) can call <code>cortex.read</code>, <code>blueprint.read</code> and <code>session.resume</code> — those are reads — but <code>blueprint.ac</code> returns <code>PERMISSION_DENIED</code> because it mutates. That is why in this project Heimdall <strong>audits and reports</strong> while the governor <strong>signs</strong> the criteria.</p>
+<p>The identity→role mapping lives in <code>permissions.py</code> (<code>alfred</code>→GOVERNOR, <code>jarvis</code>→EXECUTOR, <code>heimdall</code>/<code>seshat</code>→AUDITOR).</p>
+<h2 id="2-hmac-verification">2. HMAC verification</h2>
+<p>Three handlers additionally require an HMAC-SHA256 signature on top of the role — they prove the caller <strong>is</strong> who it claims to be:</p>
+<ul>
+<li><code>identity.record</code> — otherwise anyone could sign a lesson as another agent</li>
+<li><code>evidence.record</code> — evidence must be attributable to a verified agent</li>
+<li><code>blueprint.re_delegate</code> — re-delegation is an act of governance</li>
+</ul>
+<p>The signature binds <code>agent_id | handler | timestamp | payload_hash</code> (anti-replay). With <code>ARQUX_STRICT_SECURITY=1</code> it is always verified; without it, legacy mode applies.</p>
+<h2 id="3-policy-enforce-levels">3. Policy enforce levels</h2>
+<p>The <code>RUL</code>/<code>POL</code>/<code>GTE</code>/<code>THR</code>/<code>KNW</code>/<code>PRT</code>/<code>IDN</code> rules in <code>learn-policies.cortex</code> <strong>must</strong> declare <code>enforce</code>; its absence produces <code>ERR_MISSING_ENFORCE_LEVEL</code> (REQ-10, fail-closed on malformed rules).</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Executes</th>
+<th>Real example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CODE</code></td>
+<td>The runtime as a pre/post-write hook via <code>evaluate_hooks()</code></td>
+<td><code>RUL:no_secret_commit</code> — <code>check:"secret_pattern"</code> blocks governed writes containing API keys or private keys (<code>POLICY_BLOCK</code>). Native check in <code>policy_engine.py</code>.</td>
+</tr>
+<tr>
+<td><code>PROMPT</code></td>
+<td>Rendered into the agent's context (AGENTS.md / <code>wake</code> payload)</td>
+<td>Mechanism implemented in <code>policy_engine.py</code>; <strong>no PROMPT rule deployed in this workspace today</strong> (verified 2026-11-15).</td>
+</tr>
+<tr>
+<td><code>HUMAN</code></td>
+<td>Explicit human gate — the runtime exposes it, never auto-applies</td>
+<td><code>POL:candidate_elevation</code> — <code>requires:"user_confirmation"</code> to elevate candidates into lessons.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-authorization-table">4. Authorization table</h2>
+<p><code>Minimum role</code> = the lowest role that can invoke the handler. <code>EXECUTOR*</code> marks <code>CONDITIONAL_MUTATING</code> handlers: the auditor is denied only when the listed flags are truthy (and <code>dry_run</code> falsy).</p>
+<!-- GENERATED:PERMISSIONS_TABLE — regenerate: python scripts/generate_permissions_md.py --lang en --write docs/en/root/PERMISSIONS.md -->
+<!-- 176 handlers — generated from REGISTRY + permissions.py -->
+<table>
+<thead>
+<tr>
+<th>Handler</th>
+<th>Minimum role</th>
+<th>HMAC</th>
+<th>Condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>adapter.list</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>assignment.accept</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>assignment.cancel</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>assignment.complete</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>assignment.create</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>assignment.list</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>assignment.read</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>assignment.reject</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>assignment.transfer</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>blueprint.ac</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>blueprint.block_for_architect</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>blueprint.cancel</code></td>
+<td>GOVERNOR</td>
+<td>no</td>
+<td>governor only</td>
+</tr>
+<tr>
+<td><code>blueprint.claim</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>blueprint.complete</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>blueprint.create</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>blueprint.execute</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>blueprint.fail</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>blueprint.frontmatter.update</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>blueprint.list</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>blueprint.re_delegate</code></td>
+<td>EXECUTOR</td>
+<td>yes</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>blueprint.read</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>blueprint.ready</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>blueprint.synthesize</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>blueprint.task</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>blueprint.update</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>context.detect</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>context.full</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>cortex.archive</code></td>
+<td>EXECUTOR*</td>
+<td>no</td>
+<td>no flag — always mutates; dry_run/preview allow reads</td>
+</tr>
+<tr>
+<td><code>cortex.brain.stats</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>cortex.checkpoint</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>cortex.corpus.list</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>cortex.corpus.query</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>cortex.entry.add</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>cortex.entry.delete</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>cortex.entry.get</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>cortex.entry.list</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>cortex.entry.move</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>cortex.entry.update</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>cortex.file.validate</code></td>
+<td>EXECUTOR*</td>
+<td>no</td>
+<td>auditor denied if <code>fix</code></td>
+</tr>
+<tr>
+<td><code>cortex.format</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>cortex.gc</code></td>
+<td>EXECUTOR*</td>
+<td>no</td>
+<td>auditor denied if <code>force</code></td>
+</tr>
+<tr>
+<td><code>cortex.learn</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>cortex.learn.consolidate</code></td>
+<td>EXECUTOR*</td>
+<td>no</td>
+<td>auditor denied if <code>apply</code></td>
+</tr>
+<tr>
+<td><code>cortex.learn.coverage</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>cortex.learn.elevate</code></td>
+<td>EXECUTOR*</td>
+<td>no</td>
+<td>auditor denied if <code>apply</code></td>
+</tr>
+<tr>
+<td><code>cortex.learn.inventory</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>cortex.migrate</code></td>
+<td>EXECUTOR*</td>
+<td>no</td>
+<td>no flag — always mutates; dry_run/preview allow reads</td>
+</tr>
+<tr>
+<td><code>cortex.patch</code></td>
+<td>EXECUTOR*</td>
+<td>no</td>
+<td>no flag — always mutates; dry_run/preview allow reads</td>
+</tr>
+<tr>
+<td><code>cortex.read</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>cortex.ref</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>cortex.render</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>cortex.render.diagram</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>cortex.render.validate_file</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>cortex.restore_backup</code></td>
+<td>EXECUTOR*</td>
+<td>no</td>
+<td>auditor denied if <code>force</code></td>
+</tr>
+<tr>
+<td><code>cortex.verify</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>cortex.write</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>cycle.close</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>cycle.create</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>cycle.current</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>cycle.list</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>cycle.read</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>cycle.reopen</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>cycle.synthesize</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>cycle.update</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>evidence.list</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>evidence.read</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>evidence.record</code></td>
+<td>EXECUTOR</td>
+<td>yes</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>governance.integrity.check</code></td>
+<td>EXECUTOR*</td>
+<td>no</td>
+<td>auditor denied if <code>baseline</code></td>
+</tr>
+<tr>
+<td><code>governance.preflight</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>governance.protocol</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>handler.how_to</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>handler.list</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>identity.edit</code></td>
+<td>EXECUTOR*</td>
+<td>no</td>
+<td>auditor denied if <code>content</code> ∧ <code>create</code></td>
+</tr>
+<tr>
+<td><code>identity.elevate</code></td>
+<td>EXECUTOR*</td>
+<td>no</td>
+<td>auditor denied if <code>apply</code></td>
+</tr>
+<tr>
+<td><code>identity.get</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>identity.record</code></td>
+<td>EXECUTOR</td>
+<td>yes</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>identity.switch</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>indicators.blueprint</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>indicators.coordination</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>indicators.cycle</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>indicators.project</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>indicators.task</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>indicators.workspace</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>issue.create</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>issue.list</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>issue.read</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>issue.update</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>loop.activate</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>loop.advance</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>loop.complete</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>loop.deactivate</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>loop.list</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>loop.register</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>loop.remove</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>loop.suggest</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>loop.wake</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>project.bind</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>project.hygiene</code></td>
+<td>EXECUTOR*</td>
+<td>no</td>
+<td>auditor denied if <code>force</code></td>
+</tr>
+<tr>
+<td><code>project.init</code></td>
+<td>GOVERNOR</td>
+<td>no</td>
+<td>governor only</td>
+</tr>
+<tr>
+<td><code>project.lessons</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>project.status</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>project.unbind</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>protocol.adopt</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>protocol.onboard</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>protocol.pause</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>protocol.release</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>protocol.resume</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>room.close</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>room.create</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>room.list</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>room.message_list</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>room.message_send</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>room.read</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>room.set_mode</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>run.activate</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>run.close</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>run.create</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>run.heartbeat</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>run.list</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>run.pause</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>run.read</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>run.recover</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>run.release</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>run.resume</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>secret.exec_env</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>secret.grant.list</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>secret.kinds</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>secret.list</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>secret.policy</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>secret.policy.get</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>secret.policy.list</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>secret.use_plan</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>secret.verify</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>session.bootstrap</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>session.close</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>session.compact</code></td>
+<td>EXECUTOR*</td>
+<td>no</td>
+<td>auditor denied if <code>apply</code></td>
+</tr>
+<tr>
+<td><code>session.context.get</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>session.context.set</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>session.handoff</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>session.participant.add</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>session.participant.list</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>session.participant.remove</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>session.pulse.compact</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>session.pulse.gc</code></td>
+<td>EXECUTOR*</td>
+<td>no</td>
+<td>no flag — always mutates; dry_run/preview allow reads</td>
+</tr>
+<tr>
+<td><code>session.resume</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>session.retention</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>session.status</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>setup.plantuml</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>skill.convert</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>skill.edit</code></td>
+<td>EXECUTOR*</td>
+<td>no</td>
+<td>auditor denied if <code>content</code></td>
+</tr>
+<tr>
+<td><code>skill.evolve</code></td>
+<td>EXECUTOR*</td>
+<td>no</td>
+<td>auditor denied if <code>apply</code></td>
+</tr>
+<tr>
+<td><code>skill.get</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>skill.import</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>skill.install</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>skill.list</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>skill.record</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>sync.reconcile</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>sync.run</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>task.claim</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>task.complete</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>task.create</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>task.fail</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>task.list</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>task.read</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>task.reopen</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>task.run</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>task.update</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>timelog.project</code></td>
+<td>EXECUTOR*</td>
+<td>no</td>
+<td>auditor denied if <code>action!=preview</code></td>
+</tr>
+<tr>
+<td><code>timelog.purge</code></td>
+<td>EXECUTOR*</td>
+<td>no</td>
+<td>auditor denied if except <code>preview</code></td>
+</tr>
+<tr>
+<td><code>timelog.query</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>timelog.review</code></td>
+<td>EXECUTOR</td>
+<td>no</td>
+<td>mutates — auditor denied</td>
+</tr>
+<tr>
+<td><code>timelog.summary</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>workspace.hygiene</code></td>
+<td>EXECUTOR*</td>
+<td>no</td>
+<td>auditor denied if <code>force</code></td>
+</tr>
+<tr>
+<td><code>workspace.init</code></td>
+<td>GOVERNOR</td>
+<td>no</td>
+<td>governor only</td>
+</tr>
+<tr>
+<td><code>workspace.lessons</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+<tr>
+<td><code>workspace.status</code></td>
+<td>AUDITOR</td>
+<td>no</td>
+<td>read</td>
+</tr>
+</tbody>
+</table>
+<!-- /GENERATED:PERMISSIONS_TABLE -->
+
+<h2 id="5-denial-and-elevation">5. Denial and elevation</h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Result</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Auditor invokes a mutating handler</td>
+<td><code>PERMISSION_DENIED</code> (the server translates <code>PermissionDenied</code> → MCP/CLI error; treat as 403)</td>
+<td><code>../referencia/errores.md</code></td>
+</tr>
+<tr>
+<td><code>enforce:CODE</code> rule with <code>action:"deny"</code> fires</td>
+<td><code>POLICY_BLOCK</code> — read the blocking rule (<code>pull-policy</code>), fix the content</td>
+<td><code>core/policy_engine.py</code></td>
+</tr>
+<tr>
+<td><code>HMAC_REQUIRED</code> handler without a valid signature</td>
+<td><code>PERMISSION_DENIED</code> / invalid signature</td>
+<td><code>security.py</code></td>
+</tr>
+<tr>
+<td>Current role insufficient</td>
+<td>Request elevation: <code>identity.elevate</code> (conditional, <code>apply</code> flag) or run <code>arqux elevate</code> — escalates to the HUMAN gate</td>
+<td><code>cli.py</code></td>
+</tr>
+</tbody>
+</table>
+<p>Legacy mode: without <code>ARQUX_STRICT_ROLES=1</code> the role check is lax (historical governor bypass). <strong>Never use lax mode to bypass a denial</strong> — the denial is a design signal.</p>
+<h2 id="6-environment-variables">6. Environment variables</h2>
+<p>Those governing authorization (defined in <code>constants.py</code> / <code>permissions.py</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ARQUX_AGENT_ID</code></td>
+<td>Transport identity; if absent/unresolved, verified session/workspace context (project-scoped) can resolve the actor and record <code>identity_source</code></td>
+</tr>
+<tr>
+<td><code>ARQUX_AGENT_ROLE</code></td>
+<td>Agent role: <code>GOVERNOR</code>/<code>EXECUTOR</code>/<code>AUDITOR</code> (default <code>EXECUTOR</code>; <code>workspace.init</code> promotes the first actor to governor, <code>project.init</code> requires an explicit governor)</td>
+</tr>
+<tr>
+<td><code>ARQUX_AGENT_SECRET</code></td>
+<td>Agent HMAC secret</td>
+</tr>
+<tr>
+<td><code>ARQUX_AGENT_SIGNATURE</code> / <code>ARQUX_AGENT_TIMESTAMP</code></td>
+<td>Precomputed HMAC signature + timestamp</td>
+</tr>
+<tr>
+<td><code>ARQUX_EXECUTION_KEY</code></td>
+<td>Strict-execution key</td>
+</tr>
+<tr>
+<td><code>ARQUX_STRICT_ROLES=1</code></td>
+<td>Forces role check (without it: legacy bypass)</td>
+</tr>
+<tr>
+<td><code>ARQUX_STRICT_SECURITY=1</code></td>
+<td>Forces HMAC verification on <code>HMAC_REQUIRED</code></td>
+</tr>
+<tr>
+<td><code>ARQUX_STRICT_EXECUTION=1</code></td>
+<td>Forces execution key</td>
+</tr>
+<tr>
+<td><code>ARQUX_ALLOW_IMPLICIT_EXECUTION</code></td>
+<td>Allows implicit execution</td>
+</tr>
+<tr>
+<td><code>ARQUX_SUSPENDED</code></td>
+<td>Suspends governed operation</td>
+</tr>
+<tr>
+<td><code>ARQUX_ENV_PREFIX</code></td>
+<td>Alternate prefix for all vars</td>
+</tr>
+<tr>
+<td><code>ARQUX_METADATA</code></td>
+<td>Session/agent metadata</td>
+</tr>
+</tbody>
+</table>
+<p>Additional families (not authorization, listed for completeness): <code>ARQUX_DIR</code>, <code>ARQUX_VERSION</code>, <code>ARQUX_FORMAT_DECL</code>, <code>ARQUX_GLOSSARY_TEXT</code>, <code>ARQUX_META_*</code> (SIGIL/SECTION/TITLE/ENTRY/PRIORITY), <code>ARQUX_HOST_BRIDGE_SOCKET</code>, <code>ARQUX_COMMS_*</code> (TELEGRAM_TOKEN, ALLOWLIST, EGRESS), <code>ARQUX_VOICE_*</code>. Full inventory: <code>../referencia/configuracion.md</code>.</p>
+<h2 id="7-how-to-regenerate-the-table">7. How to regenerate the table</h2>
+<pre><code class="language-bash">python scripts/generate_permissions_md.py --write PERMISSIONS.md                 # ES canon
+python scripts/generate_permissions_md.py --lang en --write docs/en/root/PERMISSIONS.md  # EN twin
+</code></pre>
+<p>The script imports <code>arqux.handlers.REGISTRY</code> and the sets from <code>arqux.permissions</code> (<code>GOVERNOR_ONLY</code>, <code>MUTATING_HANDLERS</code>, <code>CONDITIONAL_MUTATING</code>, <code>HMAC_REQUIRED</code>) and emits one row per handler in deterministic order. If the count differs from <code>handler.list</code>, the table is stale — regenerate, never patch by hand.</p>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="/reference/root/architecture/"><code>ARCHITECTURE.md</code></a> — layers and handler→policy→state flow</li>
+<li><a href="/reference/root/threat_model/"><code>THREAT_MODEL.md</code></a> — why each control exists</li>
+<li><code>../referencia/errores.md</code> — <code>PERMISSION_DENIED</code> / <code>POLICY_BLOCK</code> codes</li>
+<li><code>../referencia/configuracion.md</code> — full env vars</li>
+<li><code>../../../HANDLERS.md</code> — signature and description of each handler (generated, ES canonical)</li>
+</ul>
+<!-- DOC-FOOT -->
+<hr>
+<p align="center"><sub>ArqUX 1.1.0 · verified 2026-11-15 · <a href="/reference/">documentation index</a></sub></p>
+<!-- /DOC-FOOT --></div><nav class="docs-prevnext" data-pagefind-ignore aria-label="Documents"><a class="docs-prev" href="/reference/root/evidence/"><small>Previous</small><span>ArqUX evidence model</span></a><a class="docs-next" href="/reference/root/security/"><small>Next</small><span>Security policy</span></a></nav></article><aside class="docs-toc" data-pagefind-ignore><details class="docs-toc-details" open><summary>On this page</summary><nav aria-label="On this page"><ol class="docs-toc-list"><li class="toc-l2"><a href="#1-roles">1. Roles</a></li><li class="toc-l2"><a href="#2-hmac-verification">2. HMAC verification</a></li><li class="toc-l2"><a href="#3-policy-enforce-levels">3. Policy enforce levels</a></li><li class="toc-l2"><a href="#4-authorization-table">4. Authorization table</a></li><li class="toc-l2"><a href="#5-denial-and-elevation">5. Denial and elevation</a></li><li class="toc-l2"><a href="#6-environment-variables">6. Environment variables</a></li><li class="toc-l2"><a href="#7-how-to-regenerate-the-table">7. How to regenerate the table</a></li><li class="toc-l2"><a href="#references">References</a></li></ol></nav></details></aside></div></div><dialog id="docs-search-dialog" class="docs-search-dialog" aria-labelledby="docs-search-title"><div class="docs-search-head"><h2 id="docs-search-title">Search documentation</h2><button type="button" class="docs-search-close" data-docs-search-close>Close</button></div><div class="docs-search-body"><label class="docs-sr" for="docs-search-input">Search documentation</label><input type="search" id="docs-search-input" class="docs-search-input" autocomplete="off" spellcheck="false" placeholder="Search documentation…" aria-controls="docs-search-results" aria-describedby="docs-search-status"><p id="docs-search-status" class="docs-search-status" role="status" aria-live="polite"></p><ul id="docs-search-results" class="docs-search-results" aria-label="Search results"></ul></div><noscript><p class="docs-search-note">Search needs JavaScript; use the category index instead.</p></noscript><p class="docs-search-note">Local search with Pagefind. Queries never leave your browser.</p></dialog><script type="application/json" id="docs-glossary-data">[{"key": "workspace", "term": "workspace", "definition": "Governed ArqUX working space (default ~/arqux-workspace): holds .arqux/, AGENTS.md and the EMPIEZA-AQUI.md guide."}, {"key": "proyecto", "term": "project", "definition": "A user work unit registered inside a workspace; its data is private."}, {"key": "ciclo", "term": "cycle", "definition": "A work period with purpose, scope, objectives and control points."}, {"key": "blueprint", "term": "blueprint", "definition": "Detailed plan for an initiative: context, design, tasks, acceptance criteria and risks."}, {"key": "brain", "term": "brain", "definition": "Project CORTEX file (brain.cortex) with focus, objectives, decisions, lessons and sessions; read and written through handlers."}, {"key": "evidencia", "term": "evidence", "definition": "Verifiable record of decisions, tasks and audits showing what happened."}, {"key": "sesion", "term": "session", "definition": "An agent work unit with context, timelog and recorded closure."}, {"key": "timelog", "term": "timelog", "definition": "Native record of a session's activity blocks."}, {"key": "skill", "term": "skill", "definition": "Reusable knowledge and procedure module (.arqux/skills)."}, {"key": "handler", "term": "handler", "definition": "MCP/CLI operation that reads or changes governed state."}, {"key": "mcp", "term": "MCP", "definition": "Model Context Protocol: standard channel for an agent to use ArqUX handlers; it is optional (Level 1 = files and terminal)."}, {"key": "identidad", "term": "identity", "definition": "Named catalog actor (alfred, jarvis, heimdall, seshat) that signs operations."}, {"key": "rol", "term": "role", "definition": "governor, executor or auditor; limits the operations an actor may request."}, {"key": "gobernador", "term": "governor", "definition": "Role that can register projects and approve governance changes."}, {"key": "ficha", "term": "brief", "definition": "Reusable document summarizing sources, decision, reason and pending items for a task."}]</script></main><footer class="wrap"><a href="/personal/">ArqUX · Personal edition</a><a href="https://github.com/FidelErnesto03/arqux/blob/18abadec0f0546b91b5c1208ac6b517607900628/LICENSE" target="_blank" rel="noopener">Open source · Apache 2.0</a><a href="/editions/">Editions</a><a href="/releases/">Releases</a><p class="brandsig">Audit. Replay. Query. · Your project files stay on your computer. Check what you share with your AI tool.</p></footer><div role="status" id="notice"></div></body></html>

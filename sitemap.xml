@@ -348,4 +348,571 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/casos/informe/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/cases/report/"/>
   </url>
+  <url>
+    <loc>https://arqux.ai/reference/tutorial/inicio-rapido/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/tutorial/inicio-rapido/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/tutorial/inicio-rapido/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/tutorial/inicio-rapido/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/tutorial/inicio-rapido/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/tutorial/inicio-rapido/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/tutorial/inicio-rapido/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/tutorial/inicio-rapido/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/guias/actualizar-a-1-0/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/guias/actualizar-a-1-0/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/guias/actualizar-a-1-0/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/guias/actualizar-a-1-0/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/guias/actualizar-a-1-0/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/guias/actualizar-a-1-0/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/guias/actualizar-a-1-0/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/guias/actualizar-a-1-0/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/guias/arranque-agente/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/guias/arranque-agente/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/guias/arranque-agente/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/guias/arranque-agente/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/guias/arranque-agente/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/guias/arranque-agente/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/guias/arranque-agente/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/guias/arranque-agente/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/guias/auditar-trabajo/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/guias/auditar-trabajo/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/guias/auditar-trabajo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/guias/auditar-trabajo/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/guias/auditar-trabajo/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/guias/auditar-trabajo/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/guias/auditar-trabajo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/guias/auditar-trabajo/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/guias/despliegue/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/guias/despliegue/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/guias/despliegue/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/guias/despliegue/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/guias/despliegue/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/guias/despliegue/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/guias/despliegue/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/guias/despliegue/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/guias/evidencia-y-cumplimiento/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/guias/evidencia-y-cumplimiento/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/guias/evidencia-y-cumplimiento/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/guias/evidencia-y-cumplimiento/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/guias/evidencia-y-cumplimiento/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/guias/evidencia-y-cumplimiento/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/guias/evidencia-y-cumplimiento/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/guias/evidencia-y-cumplimiento/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/guias/primeros-pasos/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/guias/primeros-pasos/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/guias/primeros-pasos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/guias/primeros-pasos/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/guias/primeros-pasos/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/guias/primeros-pasos/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/guias/primeros-pasos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/guias/primeros-pasos/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/guias/proyectar-agentes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/guias/proyectar-agentes/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/guias/proyectar-agentes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/guias/proyectar-agentes/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/guias/proyectar-agentes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/guias/proyectar-agentes/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/guias/proyectar-agentes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/guias/proyectar-agentes/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/guias/sincronizar-equipo/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/guias/sincronizar-equipo/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/guias/sincronizar-equipo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/guias/sincronizar-equipo/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/guias/sincronizar-equipo/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/guias/sincronizar-equipo/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/guias/sincronizar-equipo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/guias/sincronizar-equipo/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/formato-documental/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/formato-documental/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/formato-documental/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/formato-documental/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/formato-documental/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/formato-documental/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/formato-documental/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/formato-documental/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/referencia/cli/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/referencia/cli/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/referencia/cli/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/referencia/cli/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/referencia/cli/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/referencia/cli/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/referencia/cli/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/referencia/cli/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/referencia/configuracion/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/referencia/configuracion/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/referencia/configuracion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/referencia/configuracion/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/referencia/configuracion/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/referencia/configuracion/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/referencia/configuracion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/referencia/configuracion/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/referencia/errores/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/referencia/errores/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/referencia/errores/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/referencia/errores/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/referencia/errores/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/referencia/errores/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/referencia/errores/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/referencia/errores/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/referencia/formatos/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/referencia/formatos/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/referencia/formatos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/referencia/formatos/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/referencia/formatos/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/referencia/formatos/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/referencia/formatos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/referencia/formatos/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/referencia/handler-guides/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/referencia/handler-guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/referencia/handler-guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/referencia/handler-guides/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/referencia/handler-guides/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/referencia/handler-guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/referencia/handler-guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/referencia/handler-guides/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/referencia/tiers/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/referencia/tiers/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/referencia/tiers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/referencia/tiers/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/referencia/tiers/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/referencia/tiers/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/referencia/tiers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/referencia/tiers/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/referencia/vault/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/referencia/vault/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/referencia/vault/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/referencia/vault/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/referencia/vault/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/referencia/vault/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/referencia/vault/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/referencia/vault/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/especificacion/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/especificacion/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/especificacion/aprendizaje/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/aprendizaje/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/aprendizaje/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/aprendizaje/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/especificacion/aprendizaje/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/aprendizaje/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/aprendizaje/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/aprendizaje/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/especificacion/artefactos/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/artefactos/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/artefactos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/artefactos/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/especificacion/artefactos/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/artefactos/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/artefactos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/artefactos/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/especificacion/cerebro-canon/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/cerebro-canon/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/cerebro-canon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/cerebro-canon/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/especificacion/cerebro-canon/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/cerebro-canon/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/cerebro-canon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/cerebro-canon/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/especificacion/conformidad/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/conformidad/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/conformidad/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/conformidad/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/especificacion/conformidad/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/conformidad/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/conformidad/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/conformidad/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/especificacion/coordinacion-canon/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/coordinacion-canon/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/coordinacion-canon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/coordinacion-canon/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/especificacion/coordinacion-canon/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/coordinacion-canon/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/coordinacion-canon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/coordinacion-canon/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/especificacion/eventos-timelog/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/eventos-timelog/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/eventos-timelog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/eventos-timelog/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/especificacion/eventos-timelog/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/eventos-timelog/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/eventos-timelog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/eventos-timelog/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/especificacion/formato/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/formato/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/formato/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/formato/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/especificacion/formato/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/formato/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/formato/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/formato/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/especificacion/gobernanza-canon/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/gobernanza-canon/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/gobernanza-canon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/gobernanza-canon/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/especificacion/gobernanza-canon/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/gobernanza-canon/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/gobernanza-canon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/gobernanza-canon/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/especificacion/habilidad-canon/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/habilidad-canon/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/habilidad-canon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/habilidad-canon/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/especificacion/habilidad-canon/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/habilidad-canon/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/habilidad-canon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/habilidad-canon/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/especificacion/identidad-canon/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/identidad-canon/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/identidad-canon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/identidad-canon/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/especificacion/identidad-canon/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/identidad-canon/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/identidad-canon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/identidad-canon/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/especificacion/meta-cerebro-canon/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/meta-cerebro-canon/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/meta-cerebro-canon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/meta-cerebro-canon/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/especificacion/meta-cerebro-canon/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/meta-cerebro-canon/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/meta-cerebro-canon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/meta-cerebro-canon/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/especificacion/migracion/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/migracion/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/migracion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/migracion/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/especificacion/migracion/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/migracion/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/migracion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/migracion/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/especificacion/niveles-cortex-arqux/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/niveles-cortex-arqux/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/niveles-cortex-arqux/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/niveles-cortex-arqux/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/especificacion/niveles-cortex-arqux/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/niveles-cortex-arqux/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/niveles-cortex-arqux/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/niveles-cortex-arqux/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/especificacion/operaciones-canon/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/operaciones-canon/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/operaciones-canon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/operaciones-canon/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/especificacion/operaciones-canon/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/operaciones-canon/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/operaciones-canon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/operaciones-canon/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/especificacion/registro-canon/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/registro-canon/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/registro-canon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/registro-canon/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/especificacion/registro-canon/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/registro-canon/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/registro-canon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/registro-canon/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/especificacion/timelog-canon/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/timelog-canon/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/timelog-canon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/timelog-canon/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/especificacion/timelog-canon/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/timelog-canon/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/timelog-canon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/timelog-canon/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/explicacion/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/explicacion/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/explicacion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/explicacion/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/explicacion/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/explicacion/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/explicacion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/explicacion/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/explicacion/alias-y-solapamientos/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/explicacion/alias-y-solapamientos/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/explicacion/alias-y-solapamientos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/explicacion/alias-y-solapamientos/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/explicacion/alias-y-solapamientos/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/explicacion/alias-y-solapamientos/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/explicacion/alias-y-solapamientos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/explicacion/alias-y-solapamientos/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/explicacion/casos-limite/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/explicacion/casos-limite/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/explicacion/casos-limite/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/explicacion/casos-limite/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/explicacion/casos-limite/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/explicacion/casos-limite/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/explicacion/casos-limite/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/explicacion/casos-limite/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/explicacion/coordinacion-esencial/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/explicacion/coordinacion-esencial/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/explicacion/coordinacion-esencial/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/explicacion/coordinacion-esencial/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/explicacion/coordinacion-esencial/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/explicacion/coordinacion-esencial/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/explicacion/coordinacion-esencial/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/explicacion/coordinacion-esencial/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/explicacion/coordinacion-ui/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/explicacion/coordinacion-ui/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/explicacion/coordinacion-ui/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/explicacion/coordinacion-ui/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/explicacion/coordinacion-ui/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/explicacion/coordinacion-ui/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/explicacion/coordinacion-ui/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/explicacion/coordinacion-ui/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/explicacion/frontera-codec/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/explicacion/frontera-codec/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/explicacion/frontera-codec/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/explicacion/frontera-codec/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/explicacion/frontera-codec/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/explicacion/frontera-codec/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/explicacion/frontera-codec/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/explicacion/frontera-codec/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/explicacion/journal-y-orden/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/explicacion/journal-y-orden/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/explicacion/journal-y-orden/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/explicacion/journal-y-orden/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/explicacion/journal-y-orden/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/explicacion/journal-y-orden/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/explicacion/journal-y-orden/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/explicacion/journal-y-orden/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/explicacion/piloto-coordinacion/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/explicacion/piloto-coordinacion/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/explicacion/piloto-coordinacion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/explicacion/piloto-coordinacion/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/explicacion/piloto-coordinacion/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/explicacion/piloto-coordinacion/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/explicacion/piloto-coordinacion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/explicacion/piloto-coordinacion/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/explicacion/room-worker/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/explicacion/room-worker/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/explicacion/room-worker/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/explicacion/room-worker/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/explicacion/room-worker/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/explicacion/room-worker/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/explicacion/room-worker/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/explicacion/room-worker/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/explicacion/sync/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/explicacion/sync/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/explicacion/sync/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/explicacion/sync/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/explicacion/sync/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/explicacion/sync/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/explicacion/sync/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/explicacion/sync/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/explicacion/test-suite-framework/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/explicacion/test-suite-framework/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/explicacion/test-suite-framework/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/explicacion/test-suite-framework/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/explicacion/test-suite-framework/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/reference/explicacion/test-suite-framework/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/explicacion/test-suite-framework/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/explicacion/test-suite-framework/"/>
+  </url>
+  <url>
+    <loc>https://arqux.ai/es/referencia/especificacion/secciones-cerebro-canon/</loc>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/root/architecture/</loc>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/root/evidence/</loc>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/root/permissions/</loc>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/root/security/</loc>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/root/threat_model/</loc>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/root/code_of_conduct/</loc>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/root/contributing/</loc>
+  </url>
+  <url>
+    <loc>https://arqux.ai/reference/root/</loc>
+  </url>
 </urlset>

@@ -1,0 +1,944 @@
+{
+  "checks": [
+    {
+      "ok": true,
+      "label": "1440-es: hub has one H1"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: hub cards >= 45"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: hub six Diataxis categories"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: hub no horizontal overflow (got -15)"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: hub LCP <= 2500ms (got 100)"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: hub CLS <= 0.1 (got 0.0002)"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: target >=44px .docs-search-btn"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: target >=44px .docs-mini-btn"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: target >=44px .docs-primary-btn"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: target >=44px .docs-checklist-list label"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: lead text contrast AA (got 7.28)"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: search focuses input"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: search input target >=44px"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: search result has title/excerpt"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: search result shows category and language (['Empezar', 'Español'])"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: search result excerpt non-empty"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: ArrowDown selects a search result"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: Esc closes search dialog"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: Esc returns focus to opener"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: result links are local (['/es/referencia/tutorial/inicio-rapido/', '/es/referencia/guias/arranque-agente/', '/es/referencia/especificacion/artefactos/'])"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: Enter navigates to doc page"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: doc sidebar"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: doc breadcrumb"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: doc TOC"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: doc prev/next"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: code copy button"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: copy feedback (Copiado)"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: clipboard has code"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: doc no horizontal overflow (got -15)"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: glossary term linked in body"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: glossary popover opens"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: glossary aria-expanded true"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: glossary Esc closes"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: glossary aria-expanded false"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: builder command output (arqux connect --json --verify)"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: builder explanation"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: builder local effect"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: builder copy feedback"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: invalid JSON rejected"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: connect contract PASS"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: connect contract FAIL lists missing fields"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: preflight PASS"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: preflight FAIL shows missing checks"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: validator makes no network requests"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: no cookies"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: checklist status updates (1 / 6 completados)"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: only checklist sessionStorage key (['arqux.docs.checklist.v1'])"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: checklist persists in same tab"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: checklist resets"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: inline checklist h3 on /es/empezar/"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: start keeps 8 H2 order"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: zero external requests ([])"
+    },
+    {
+      "ok": true,
+      "label": "1440-es: browser context has no cookies"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: hub has one H1"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: hub cards >= 45"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: hub six Diataxis categories"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: hub no horizontal overflow (got -15)"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: hub LCP <= 2500ms (got 60)"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: hub CLS <= 0.1 (got 0.0093)"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: target >=44px .docs-search-btn"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: target >=44px .docs-mini-btn"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: target >=44px .docs-primary-btn"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: target >=44px .docs-checklist-list label"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: lead text contrast AA (got 7.28)"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: search focuses input"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: search input target >=44px"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: search result has title/excerpt"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: search result shows category and language (['Get started', 'English'])"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: search result excerpt non-empty"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: ArrowDown selects a search result"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: Esc closes search dialog"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: Esc returns focus to opener"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: result links are local (['/reference/tutorial/inicio-rapido/', '/reference/guias/arranque-agente/', '/reference/guias/proyectar-agentes/'])"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: Enter navigates to doc page"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: doc sidebar"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: doc breadcrumb"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: doc TOC"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: doc prev/next"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: code copy button"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: copy feedback (Copied)"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: clipboard has code"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: doc no horizontal overflow (got -15)"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: glossary term linked in body"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: glossary popover opens"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: glossary aria-expanded true"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: glossary Esc closes"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: glossary aria-expanded false"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: builder command output (arqux connect --json --verify)"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: builder explanation"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: builder local effect"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: builder copy feedback"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: invalid JSON rejected"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: connect contract PASS"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: connect contract FAIL lists missing fields"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: preflight PASS"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: preflight FAIL shows missing checks"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: validator makes no network requests"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: no cookies"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: checklist status updates (1 / 6 completed)"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: only checklist sessionStorage key (['arqux.docs.checklist.v1'])"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: checklist persists in same tab"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: checklist resets"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: inline checklist h3 on /start/"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: start keeps 8 H2 order"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: zero external requests ([])"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: browser context has no cookies"
+    },
+    {
+      "ok": true,
+      "label": "375-es: hub has one H1"
+    },
+    {
+      "ok": true,
+      "label": "375-es: hub cards >= 45"
+    },
+    {
+      "ok": true,
+      "label": "375-es: hub six Diataxis categories"
+    },
+    {
+      "ok": true,
+      "label": "375-es: hub no horizontal overflow (got -15)"
+    },
+    {
+      "ok": true,
+      "label": "375-es: hub LCP <= 2500ms (got 56)"
+    },
+    {
+      "ok": true,
+      "label": "375-es: hub CLS <= 0.1 (got 0.0065)"
+    },
+    {
+      "ok": true,
+      "label": "375-es: target >=44px .docs-search-btn"
+    },
+    {
+      "ok": true,
+      "label": "375-es: target >=44px .docs-mini-btn"
+    },
+    {
+      "ok": true,
+      "label": "375-es: target >=44px .docs-primary-btn"
+    },
+    {
+      "ok": true,
+      "label": "375-es: target >=44px .docs-checklist-list label"
+    },
+    {
+      "ok": true,
+      "label": "375-es: lead text contrast AA (got 7.28)"
+    },
+    {
+      "ok": true,
+      "label": "375-es: search focuses input"
+    },
+    {
+      "ok": true,
+      "label": "375-es: search input target >=44px"
+    },
+    {
+      "ok": true,
+      "label": "375-es: search result has title/excerpt"
+    },
+    {
+      "ok": true,
+      "label": "375-es: search result shows category and language (['Empezar', 'Español'])"
+    },
+    {
+      "ok": true,
+      "label": "375-es: search result excerpt non-empty"
+    },
+    {
+      "ok": true,
+      "label": "375-es: ArrowDown selects a search result"
+    },
+    {
+      "ok": true,
+      "label": "375-es: Esc closes search dialog"
+    },
+    {
+      "ok": true,
+      "label": "375-es: Esc returns focus to opener"
+    },
+    {
+      "ok": true,
+      "label": "375-es: result links are local (['/es/referencia/tutorial/inicio-rapido/', '/es/referencia/guias/arranque-agente/', '/es/referencia/especificacion/artefactos/'])"
+    },
+    {
+      "ok": true,
+      "label": "375-es: Enter navigates to doc page"
+    },
+    {
+      "ok": true,
+      "label": "375-es: doc sidebar"
+    },
+    {
+      "ok": true,
+      "label": "375-es: doc breadcrumb"
+    },
+    {
+      "ok": true,
+      "label": "375-es: doc TOC"
+    },
+    {
+      "ok": true,
+      "label": "375-es: doc prev/next"
+    },
+    {
+      "ok": true,
+      "label": "375-es: code copy button"
+    },
+    {
+      "ok": true,
+      "label": "375-es: copy feedback (Copiado)"
+    },
+    {
+      "ok": true,
+      "label": "375-es: clipboard has code"
+    },
+    {
+      "ok": true,
+      "label": "375-es: doc no horizontal overflow (got -15)"
+    },
+    {
+      "ok": true,
+      "label": "375-es: glossary term linked in body"
+    },
+    {
+      "ok": true,
+      "label": "375-es: glossary popover opens"
+    },
+    {
+      "ok": true,
+      "label": "375-es: glossary aria-expanded true"
+    },
+    {
+      "ok": true,
+      "label": "375-es: glossary Esc closes"
+    },
+    {
+      "ok": true,
+      "label": "375-es: glossary aria-expanded false"
+    },
+    {
+      "ok": true,
+      "label": "375-es: builder command output (arqux connect --json --verify)"
+    },
+    {
+      "ok": true,
+      "label": "375-es: builder explanation"
+    },
+    {
+      "ok": true,
+      "label": "375-es: builder local effect"
+    },
+    {
+      "ok": true,
+      "label": "375-es: builder copy feedback"
+    },
+    {
+      "ok": true,
+      "label": "375-es: invalid JSON rejected"
+    },
+    {
+      "ok": true,
+      "label": "375-es: connect contract PASS"
+    },
+    {
+      "ok": true,
+      "label": "375-es: connect contract FAIL lists missing fields"
+    },
+    {
+      "ok": true,
+      "label": "375-es: preflight PASS"
+    },
+    {
+      "ok": true,
+      "label": "375-es: preflight FAIL shows missing checks"
+    },
+    {
+      "ok": true,
+      "label": "375-es: validator makes no network requests"
+    },
+    {
+      "ok": true,
+      "label": "375-es: no cookies"
+    },
+    {
+      "ok": true,
+      "label": "375-es: checklist status updates (1 / 6 completados)"
+    },
+    {
+      "ok": true,
+      "label": "375-es: only checklist sessionStorage key (['arqux.docs.checklist.v1'])"
+    },
+    {
+      "ok": true,
+      "label": "375-es: checklist persists in same tab"
+    },
+    {
+      "ok": true,
+      "label": "375-es: checklist resets"
+    },
+    {
+      "ok": true,
+      "label": "375-es: inline checklist h3 on /es/empezar/"
+    },
+    {
+      "ok": true,
+      "label": "375-es: start keeps 8 H2 order"
+    },
+    {
+      "ok": true,
+      "label": "375-es: zero external requests ([])"
+    },
+    {
+      "ok": true,
+      "label": "375-es: browser context has no cookies"
+    },
+    {
+      "ok": true,
+      "label": "375-en: hub has one H1"
+    },
+    {
+      "ok": true,
+      "label": "375-en: hub cards >= 45"
+    },
+    {
+      "ok": true,
+      "label": "375-en: hub six Diataxis categories"
+    },
+    {
+      "ok": true,
+      "label": "375-en: hub no horizontal overflow (got -15)"
+    },
+    {
+      "ok": true,
+      "label": "375-en: hub LCP <= 2500ms (got 52)"
+    },
+    {
+      "ok": true,
+      "label": "375-en: hub CLS <= 0.1 (got 0.0064)"
+    },
+    {
+      "ok": true,
+      "label": "375-en: target >=44px .docs-search-btn"
+    },
+    {
+      "ok": true,
+      "label": "375-en: target >=44px .docs-mini-btn"
+    },
+    {
+      "ok": true,
+      "label": "375-en: target >=44px .docs-primary-btn"
+    },
+    {
+      "ok": true,
+      "label": "375-en: target >=44px .docs-checklist-list label"
+    },
+    {
+      "ok": true,
+      "label": "375-en: lead text contrast AA (got 7.28)"
+    },
+    {
+      "ok": true,
+      "label": "375-en: search focuses input"
+    },
+    {
+      "ok": true,
+      "label": "375-en: search input target >=44px"
+    },
+    {
+      "ok": true,
+      "label": "375-en: search result has title/excerpt"
+    },
+    {
+      "ok": true,
+      "label": "375-en: search result shows category and language (['Get started', 'English'])"
+    },
+    {
+      "ok": true,
+      "label": "375-en: search result excerpt non-empty"
+    },
+    {
+      "ok": true,
+      "label": "375-en: ArrowDown selects a search result"
+    },
+    {
+      "ok": true,
+      "label": "375-en: Esc closes search dialog"
+    },
+    {
+      "ok": true,
+      "label": "375-en: Esc returns focus to opener"
+    },
+    {
+      "ok": true,
+      "label": "375-en: result links are local (['/reference/tutorial/inicio-rapido/', '/reference/guias/arranque-agente/', '/reference/guias/proyectar-agentes/'])"
+    },
+    {
+      "ok": true,
+      "label": "375-en: Enter navigates to doc page"
+    },
+    {
+      "ok": true,
+      "label": "375-en: doc sidebar"
+    },
+    {
+      "ok": true,
+      "label": "375-en: doc breadcrumb"
+    },
+    {
+      "ok": true,
+      "label": "375-en: doc TOC"
+    },
+    {
+      "ok": true,
+      "label": "375-en: doc prev/next"
+    },
+    {
+      "ok": true,
+      "label": "375-en: code copy button"
+    },
+    {
+      "ok": true,
+      "label": "375-en: copy feedback (Copied)"
+    },
+    {
+      "ok": true,
+      "label": "375-en: clipboard has code"
+    },
+    {
+      "ok": true,
+      "label": "375-en: doc no horizontal overflow (got -15)"
+    },
+    {
+      "ok": true,
+      "label": "375-en: glossary term linked in body"
+    },
+    {
+      "ok": true,
+      "label": "375-en: glossary popover opens"
+    },
+    {
+      "ok": true,
+      "label": "375-en: glossary aria-expanded true"
+    },
+    {
+      "ok": true,
+      "label": "375-en: glossary Esc closes"
+    },
+    {
+      "ok": true,
+      "label": "375-en: glossary aria-expanded false"
+    },
+    {
+      "ok": true,
+      "label": "375-en: builder command output (arqux connect --json --verify)"
+    },
+    {
+      "ok": true,
+      "label": "375-en: builder explanation"
+    },
+    {
+      "ok": true,
+      "label": "375-en: builder local effect"
+    },
+    {
+      "ok": true,
+      "label": "375-en: builder copy feedback"
+    },
+    {
+      "ok": true,
+      "label": "375-en: invalid JSON rejected"
+    },
+    {
+      "ok": true,
+      "label": "375-en: connect contract PASS"
+    },
+    {
+      "ok": true,
+      "label": "375-en: connect contract FAIL lists missing fields"
+    },
+    {
+      "ok": true,
+      "label": "375-en: preflight PASS"
+    },
+    {
+      "ok": true,
+      "label": "375-en: preflight FAIL shows missing checks"
+    },
+    {
+      "ok": true,
+      "label": "375-en: validator makes no network requests"
+    },
+    {
+      "ok": true,
+      "label": "375-en: no cookies"
+    },
+    {
+      "ok": true,
+      "label": "375-en: checklist status updates (1 / 6 completed)"
+    },
+    {
+      "ok": true,
+      "label": "375-en: only checklist sessionStorage key (['arqux.docs.checklist.v1'])"
+    },
+    {
+      "ok": true,
+      "label": "375-en: checklist persists in same tab"
+    },
+    {
+      "ok": true,
+      "label": "375-en: checklist resets"
+    },
+    {
+      "ok": true,
+      "label": "375-en: inline checklist h3 on /start/"
+    },
+    {
+      "ok": true,
+      "label": "375-en: start keeps 8 H2 order"
+    },
+    {
+      "ok": true,
+      "label": "375-en: zero external requests ([])"
+    },
+    {
+      "ok": true,
+      "label": "375-en: browser context has no cookies"
+    },
+    {
+      "ok": true,
+      "label": "reduced-motion: hub loads"
+    },
+    {
+      "ok": true,
+      "label": "reduced-motion: navigation usable"
+    },
+    {
+      "ok": true,
+      "label": "nojs-es: hub readable"
+    },
+    {
+      "ok": true,
+      "label": "nojs-es: category cards navigable"
+    },
+    {
+      "ok": true,
+      "label": "nojs-es: checklist present"
+    },
+    {
+      "ok": true,
+      "label": "nojs-es: static command list present"
+    },
+    {
+      "ok": true,
+      "label": "nojs-es: no overflow at 375 (got -15)"
+    },
+    {
+      "ok": true,
+      "label": "nojs-es: doc content readable without JS"
+    },
+    {
+      "ok": true,
+      "label": "nojs-es: TOC links available"
+    },
+    {
+      "ok": true,
+      "label": "nojs-en: hub readable"
+    },
+    {
+      "ok": true,
+      "label": "nojs-en: category cards navigable"
+    },
+    {
+      "ok": true,
+      "label": "nojs-en: checklist present"
+    },
+    {
+      "ok": true,
+      "label": "nojs-en: static command list present"
+    },
+    {
+      "ok": true,
+      "label": "nojs-en: no overflow at 375 (got -15)"
+    },
+    {
+      "ok": true,
+      "label": "nojs-en: doc content readable without JS"
+    },
+    {
+      "ok": true,
+      "label": "nojs-en: TOC links available"
+    }
+  ],
+  "requests_external": [],
+  "metrics": {
+    "hub-1440-es": {
+      "lcp_ms": 100,
+      "cls": 0.0002
+    },
+    "hub-1440-en": {
+      "lcp_ms": 60,
+      "cls": 0.0093
+    },
+    "hub-375-es": {
+      "lcp_ms": 56,
+      "cls": 0.0065
+    },
+    "hub-375-en": {
+      "lcp_ms": 52,
+      "cls": 0.0064
+    }
+  },
+  "console": [
+    "Unexpected duplicate view-transition-name: bar",
+    "Unexpected duplicate view-transition-name: bar",
+    "Unexpected duplicate view-transition-name: bar",
+    "Unexpected duplicate view-transition-name: bar"
+  ],
+  "total": 228,
+  "failures": 0,
+  "evidence_dir": "/tmp/commandcode-1000/-home-vatrox-workspace/e3b16a63-a3b8-4ae0-8e8f-45a504d8a739/scratchpad/v6/evidencia-v6"
+}

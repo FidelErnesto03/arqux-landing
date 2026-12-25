@@ -54,7 +54,7 @@ def body(path):
 
 def main():
     pairs = list(csv.DictReader(open(KIT / "rutas.csv", encoding="utf-8")))
-    check(len(pairs) == 29, f"29 route pairs (got {len(pairs)})")
+    check(len(pairs) == 74, f"74 route pairs (got {len(pairs)})")
 
     for row in pairs:
         for lang in ("EN", "ES"):

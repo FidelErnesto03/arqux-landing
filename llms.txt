@@ -28,6 +28,9 @@
 - [Editions EN](https://arqux.ai/editions/) · [Ediciones ES](https://arqux.ai/es/ediciones/)
 - [Releases EN](https://arqux.ai/releases/) · [Versiones ES](https://arqux.ai/es/versiones/)
 - [Reference EN](https://arqux.ai/reference/) · [Referencia ES](https://arqux.ai/es/referencia/)
+- [Documentation hub EN](https://arqux.ai/reference/) · [Hub de documentación ES](https://arqux.ai/es/referencia/)
+- [Full documentation corpus (llms-full.txt)](https://arqux.ai/llms-full.txt) · pinned snapshot FidelErnesto03/arqux @ 18abadec0f0546b91b5c1208ac6b517607900628
+- [Agent bootstrap guide (CORTEX, English)](https://arqux.ai/bootstrap.md)
 - [Get started EN](https://arqux.ai/start/) · [Primeros pasos ES](https://arqux.ai/es/empezar/)
 
 ## Technical sources

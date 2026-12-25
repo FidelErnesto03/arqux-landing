@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="es"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canon — COORDINATION-CORTEX 1.0 · ArqUX</title><meta name="description" content="Canon — COORDINATION-CORTEX 1.0 — Estado: canon normativo (ALFRED · CYCLE-24 · BLP-016 · 2026-12-23). Estándar: COORDINATION-CORTEX 1.0 — capa de coordinación agéntica distribuida propiedad de ArqUX y agnóstica...">
+<link rel="icon" href="/assets/arqux-map/marca.svg"><link rel="preload" href="/assets/arqux-map/inter-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/arqux-map/mapa.css"><script defer src="/assets/arqux-map/mapa.js"></script><meta name="theme-color" content="#0b1d31">
+<link rel="canonical" href="https://arqux.ai/es/referencia/especificacion/coordinacion-canon/">
+
+<link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/coordinacion-canon/">
+<link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/coordinacion-canon/">
+<link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/coordinacion-canon/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://arqux.ai/es/referencia/especificacion/coordinacion-canon/">
+<meta property="og:title" content="Canon — COORDINATION-CORTEX 1.0 · ArqUX"><meta property="og:description" content="Canon — COORDINATION-CORTEX 1.0 — Estado: canon normativo (ALFRED · CYCLE-24 · BLP-016 · 2026-12-23). Estándar: COORDINATION-CORTEX 1.0 — capa de coordinación agéntica distribuida propiedad de ArqUX y agnóstica...">
+<meta property="og:image" content="https://arqux.ai/assets/brand/og-image.png">
+<link rel="stylesheet" href="/assets/arqux-map/funciones.css">
+<link rel="stylesheet" href="/assets/work/work.css"><script defer src="/assets/work/work.js"></script>
+<link rel="stylesheet" href="/assets/docs/docs.css"><script defer src="/assets/docs/docs.js"></script></head>
+<body data-page="docs" class="inside page-docs"><a href="#contenido" class="skip">Saltar al contenido</a>
+<header><div class="wrap bar"><a class="brand" href="/es/" aria-label="ArqUX · Inicio"><img width="42" height="46" alt="" src="/assets/arqux-map/marca.svg">ArqUX</a>
+<nav id="mainlinks" aria-label="Principal"><a href="/es/">Inicio</a><a href="/es/casos/">Casos de trabajo</a><a href="/es/mapa/">Mapa</a><a href="/es/referencia/" class="is-section">Documentación</a><a href="/es/acompanamiento/">Acompañamiento</a></nav>
+<div class="actions"><a class="language" href="/reference/especificacion/coordinacion-canon/" hreflang="en" lang="en" aria-label="View in English">EN</a><a class="gitlink" href="https://github.com/FidelErnesto03/arqux" target="_blank" rel="noopener" aria-label="GitHub de ArqUX"><svg aria-hidden="true" class="ic git" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.26.79-.56v-2.23c-3.23.7-3.91-1.38-3.91-1.38-.52-1.34-1.29-1.69-1.29-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.19 1.78 1.19 1.03 1.77 2.71 1.25 3.37.96.1-.75.4-1.26.73-1.54-2.58-.29-5.28-1.29-5.28-5.73 0-1.27.45-2.31 1.19-3.12-.12-.29-.51-1.48.11-3.08 0 0 .98-.31 3.19 1.19a11.2 11.2 0 0 1 5.82 0c2.22-1.5 3.19-1.19 3.19-1.19.62 1.6.23 2.79.11 3.08.74.81 1.19 1.85 1.19 3.12 0 4.45-2.71 5.43-5.29 5.72.42.36.79 1.06.79 2.14v3.27c0 .3.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg><span>GitHub</span></a><a class="cta" href="/es/empezar/">Empezar</a><button type="button" id="menu" aria-label="Menú" aria-expanded="false" aria-controls="mainlinks"><svg aria-hidden="true" class="ic burger" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg aria-hidden="true" class="ic close" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></div></header><main id="contenido" tabindex="-1"><div class="page wrap topic docs-shell"><div class="docs-top"><nav class="docs-breadcrumb" aria-label="Migas de pan"><a href="/es/referencia/">Documentación</a> <span aria-hidden="true">/</span><span>Referencia</span> <span aria-hidden="true">/</span><span>Canon — COORDINATION-CORTEX 1.0</span></nav><button type="button" class="docs-search-btn" data-docs-search aria-haspopup="dialog" aria-controls="docs-search-dialog">Buscar en la documentación</button></div><div class="docs-grid"><aside class="docs-sidebar" data-pagefind-ignore><details class="docs-nav-details" open><summary>Índice de documentación</summary><nav aria-label="Índice de documentación"><ul class="docs-nav-cats"><li class="docs-nav-cat"><p class="docs-nav-cat-title">Empezar</p><ul><li><a href="/es/referencia/tutorial/inicio-rapido/">Inicio rápido — tu primer workspace gobernado en 10 minutos</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Guías</p><ul><li><a href="/es/referencia/guias/actualizar-a-1-0/">Actualizar un workspace de 0.9.0 a 1.0.0</a></li><li><a href="/es/referencia/guias/arranque-agente/">Arrancar un agente con contexto gobernado</a></li><li><a href="/es/referencia/guias/auditar-trabajo/">Auditar el trabajo de un agente</a></li><li><a href="/es/referencia/guias/despliegue/">Desplegar ArqUX en tu entorno</a></li><li><a href="/es/referencia/guias/evidencia-y-cumplimiento/">Evidencia y cumplimiento — guía para CISO</a></li><li><a href="/es/referencia/guias/primeros-pasos/">Primeros pasos con ArqUX</a></li><li><a href="/es/referencia/guias/proyectar-agentes/">Proyectar el gobierno a cada agente</a></li><li><a href="/es/referencia/guias/sincronizar-equipo/">Sincronizar políticas en equipo</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Referencia</p><ul><li><a href="/es/referencia/formato-documental/">Formato documental ArqUX — presentación oficial de la documentación</a></li><li><a href="/es/referencia/referencia/cli/">Referencia CLI arqux</a></li><li><a href="/es/referencia/referencia/configuracion/">Configuración de ArqUX</a></li><li><a href="/es/referencia/referencia/errores/">Catálogo del contrato de fallos</a></li><li><a href="/es/referencia/referencia/formatos/">Formatos de artefactos de producto</a></li><li><a href="/es/referencia/referencia/handler-guides/">Mapa handler → guía GDE</a></li><li><a href="/es/referencia/referencia/tiers/">Matriz tier × rol de handlers</a></li><li><a href="/es/referencia/referencia/vault/">Vault de credenciales por proyecto</a></li><li class="docs-nav-sub">Especificación</li><li><a href="/es/referencia/especificacion/">docs/es/especificacion/ — el dominio .cortex del framework ArqUX</a></li><li><a href="/es/referencia/especificacion/aprendizaje/">Motor de Aprendizaje — fuentes, candidatos, router y dinámica</a></li><li><a href="/es/referencia/especificacion/artefactos/">Censo de artefactos .cortex del framework ArqUX</a></li><li><a href="/es/referencia/especificacion/cerebro-canon/">Canon de Secciones — brain.cortex (Nivel 3 / BRAIN)</a></li><li><a href="/es/referencia/especificacion/conformidad/">Conformidad código ↔ canon — matriz de revisión</a></li><li><a href="/es/referencia/especificacion/coordinacion-canon/" aria-current="page">Canon — COORDINATION-CORTEX 1.0</a></li><li><a href="/es/referencia/especificacion/eventos-timelog/">Ciclo de vida de los eventos — timelog $5 EVENTS</a></li><li><a href="/es/referencia/especificacion/formato/">Formato .cortex — reglas físicas transversales</a></li><li><a href="/es/referencia/especificacion/gobernanza-canon/">Canon — artefactos de ciclo de vida (cycles/, issues/)</a></li><li><a href="/es/referencia/especificacion/habilidad-canon/">Canon — SKILL-CORTEX 1.1 (skills/.skill.md)</a></li><li><a href="/es/referencia/especificacion/identidad-canon/">Canon — IDENTITY-CORTEX 1.0 (identities/.cortex)</a></li><li><a href="/es/referencia/especificacion/meta-cerebro-canon/">Canon — meta-brain.cortex (Nivel 3 / META-BRAIN del workspace)</a></li><li><a href="/es/referencia/especificacion/migracion/">Deuda de reconciliación y migración — GRADIENT-12</a></li><li><a href="/es/referencia/especificacion/niveles-cortex-arqux/">Niveles de Documento CORTEX — ArqUX Framework</a></li><li><a href="/es/referencia/especificacion/operaciones-canon/">Canon — artefactos operativos (audits, reports, archive, backups, contexts, templates, scripts, sidecars)</a></li><li><a href="/es/referencia/especificacion/registro-canon/">Canon — learn-policies.cortex (config del motor de aprendizaje)</a></li><li><a href="/es/referencia/especificacion/secciones-cerebro-canon/">Canon de Secciones — brain.cortex (Nivel 3 / BRAIN)</a></li><li><a href="/es/referencia/especificacion/timelog-canon/">Canon — timelog/SESNNN.cortex (sesión / episódico)</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Conceptos</p><ul><li><a href="/es/referencia/explicacion/">docs/es/explicacion/ — el por qué del sistema</a></li><li><a href="/es/referencia/explicacion/alias-y-solapamientos/">Aliases y solapamientos de handlers (ADR)</a></li><li><a href="/es/referencia/explicacion/casos-limite/">Casos límite del sistema</a></li><li><a href="/es/referencia/explicacion/coordinacion-esencial/">Coordinación esencial: sesión simple, timelog y evidencia</a></li><li><a href="/es/referencia/explicacion/coordinacion-ui/">Coordinación en el portal y retención de sesiones</a></li><li><a href="/es/referencia/explicacion/frontera-codec/">Frontera del codec — codec-cortex 1.0.x</a></li><li><a href="/es/referencia/explicacion/journal-y-orden/">Por qué existe el journal y cómo ordena</a></li><li><a href="/es/referencia/explicacion/piloto-coordinacion/">Piloto de coordinación — ROOM, adaptador y RUN</a></li><li><a href="/es/referencia/explicacion/room-worker/">Worker de ROOM harness-agnóstico</a></li><li><a href="/es/referencia/explicacion/sync/">Documentación del Módulo arqux.sync</a></li><li><a href="/es/referencia/explicacion/test-suite-framework/">TEST-SUITE-FRAMEWORK — Suite de pruebas derivada de la evidencia</a></li><li><a href="/reference/root/architecture/">ArqUX architecture</a><span class="docs-nav-lang">EN</span></li><li><a href="/reference/root/evidence/">ArqUX evidence model</a><span class="docs-nav-lang">EN</span></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Operación y seguridad</p><ul><li><a href="/reference/root/permissions/">ArqUX permissions model</a><span class="docs-nav-lang">EN</span></li><li><a href="/reference/root/security/">Security policy</a><span class="docs-nav-lang">EN</span></li><li><a href="/reference/root/threat_model/">ArqUX threat model</a><span class="docs-nav-lang">EN</span></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Contribuir</p><ul><li><a href="/reference/root/code_of_conduct/">Contributor Covenant Code of Conduct</a><span class="docs-nav-lang">EN</span></li><li><a href="/reference/root/contributing/">Contributing to ArqUX</a><span class="docs-nav-lang">EN</span></li><li><a href="/reference/root/">⬡ ArqUX</a><span class="docs-nav-lang">EN</span></li></ul></li></ul></nav></details></aside><article class="docs-content" data-pagefind-body><span hidden data-pagefind-meta="title">Canon — COORDINATION-CORTEX 1.0</span><span hidden data-pagefind-meta="category">Referencia</span><span hidden data-pagefind-meta="lang">es</span><p class="kicker" data-pagefind-ignore>Documentación · Referencia</p><header class="docs-head" data-pagefind-ignore><p class="docs-meta">Fuente: <code>docs/es/especificacion/coordinacion-canon.md</code> @ <a href="https://github.com/FidelErnesto03/arqux/tree/18abadec0f0546b91b5c1208ac6b517607900628" target="_blank" rel="noopener">18abadec0f</a></p><div class="docs-badges"><span class="docs-badge docs-badge-type">Especificación</span><span class="docs-badge">Versión 1.1.0</span><span class="docs-badge">normative</span><span class="docs-meta-text">Verificado 2026-12-23</span></div><h1>Canon — COORDINATION-CORTEX 1.0</h1><p class="docs-lead">Estado: canon normativo (ALFRED · CYCLE-24 · BLP-016 · 2026-12-23). Estándar: COORDINATION-CORTEX 1.0 — capa de coordinación agéntica distribuida propiedad de ArqUX y agnóstica...</p><div class="docs-source-links"><a href="https://github.com/FidelErnesto03/arqux/blob/18abadec0f0546b91b5c1208ac6b517607900628/docs/es/especificacion/coordinacion-canon.md" target="_blank" rel="noopener">Ver en GitHub</a> · <a href="/es/referencia/especificacion/coordinacion-canon/index.md">Markdown</a> · <a href="/reference/especificacion/coordinacion-canon/" hreflang="en" lang="en">Ver en inglés</a></div></header><div class="docs-body"><p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="/assets/docs/source/brand/arqux-logo-primary-dark.svg">
+    <img alt="ArqUX" src="/assets/docs/source/brand/arqux-logo-primary-light.svg" width="240">
+  </picture>
+</p>
+<p align="center"><sub>Canon · Normativo · ArqUX 1.1.0</sub></p>
+
+
+<p><strong>Estado:</strong> canon normativo (ALFRED · CYCLE-24 · BLP-016 · 2026-12-23).
+<strong>Estándar:</strong> <code>COORDINATION-CORTEX 1.0</code> — capa de coordinación agéntica distribuida
+propiedad de ArqUX y agnóstica al harness.
+<strong>Alcance:</strong> modelo y contratos de sesiones compartidas, instancias lógicas (<code>RUN</code>),
+asignaciones, leases, salas/canales (<code>ROOM</code>), anclas durables y adaptadores.
+<strong>Autoridad:</strong> este corpus ES es normativo; <code>docs/en/especificacion/coordinacion-canon.md</code>
+es su espejo.</p>
+<hr />
+<h2 id="1-definicion-y-proposito">1. Definición y propósito</h2>
+<p>La coordinación en ArqUX existe desde la sesión simple y su timelog; las salas de
+trabajo son una extensión aditiva y opcional.</p>
+<p>COORDINATION-CORTEX define cómo ArqUX coordina identidades agénticas que trabajan juntas
+sin depender de las capacidades de orquestación de un harness concreto. El harness o
+canal es un <strong>adaptador de ejecución y transporte</strong>; ArqUX conserva la semántica, la
+propiedad del trabajo, la visibilidad y la evidencia.</p>
+<p>Principio operativo: <strong>la opción más simple que logre el objetivo</strong>. Se reutilizan
+sesiones, timelog, handoff, brain y handlers existentes; se agrega una pieza nueva solo
+cuando una invariante, un criterio de aceptación o un límite de seguridad la exijan.</p>
+<hr />
+<h2 id="2-principios-rectores">2. Principios rectores</h2>
+<ol start="0">
+<li><strong>Coordinación natural antes que sala:</strong> la sesión simple con su timelog y su evidencia
+   es la forma por defecto; una sala solo se abre cuando el objetivo exige presencia
+   concurrente o relevo formal, y nunca sustituye la evidencia nativa.</li>
+<li><strong>Agnosticismo de harness:</strong> el núcleo semántico no nombra APIs de subagentes, chats
+   nativos, formatos de sesión ni modelos de un harness.</li>
+<li><strong>Separación de planos:</strong> identidad (contrato), coordinación (ArqUX), adaptador/canal
+   (ejecución y transporte), chat (retención/compresión de la sesión/canal).</li>
+<li><strong>Sesión compartida aditiva:</strong> las sesiones solo siguen siendo el caso por defecto;
+   los campos nuevos tienen defaults y no rompen timelog ni handoff.</li>
+<li><strong>Instancia explícita:</strong> una <code>RUN</code> activa tiene identidad, sesión, sala, lease, adapter
+   y heartbeat; sin lease no hay trabajo formal activo.</li>
+<li><strong>Una sola sala (<code>ROOM</code>):</strong> privado o grupal depende solo de la cantidad de
+   participantes; no hay dos implementaciones ni un campo de visibilidad independiente.</li>
+<li><strong>Colaboración acotada:</strong> los compañeros pueden consultarse y proponerse trabajo en la
+   sala; la delegación formal requiere aceptación y permisos; el Arquitecto decide.</li>
+<li><strong>Evidencia durable:</strong> decisiones, asignaciones, handoffs y evidencia se anclan en
+   ArqUX; el chat no sustituye la gobernanza.</li>
+</ol>
+<hr />
+<h2 id="3-modelo-conceptual">3. Modelo conceptual</h2>
+<p><strong>Base nativa</strong> (existe desde la sesión simple y su timelog):</p>
+<table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Responsabilidad</th>
+<th>Persistencia / dueño</th>
+<th>Invariante</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sesión solo + timelog</td>
+<td>Sesión actual atada a una ejecución y un agente</td>
+<td>SES/timelog existentes</td>
+<td>Compatibilidad total; <code>kind</code> default solo</td>
+</tr>
+<tr>
+<td>Identidad</td>
+<td>Contrato conductual permanente (IDENTITY-CORTEX)</td>
+<td>ArqUX / handlers</td>
+<td>No se duplica; una RUN la referencia</td>
+</tr>
+<tr>
+<td>Ancla durable</td>
+<td>Referencia a decisión/handoff/evidencia/asignación</td>
+<td>Brain/PULSE/BLP/coordinación</td>
+<td>Una decisión no vive solo en el chat</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Extensión adicional</strong> (solo cuando el objetivo exige presencia concurrente o relevo formal):</p>
+<table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Responsabilidad</th>
+<th>Persistencia / dueño</th>
+<th>Invariante</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sesión compartida</td>
+<td>Contenedor de trabajo con participantes y actividad atribuida</td>
+<td>Extensión aditiva de SES</td>
+<td>Actividad append-only; actor por bloque</td>
+</tr>
+<tr>
+<td>Instancia RUN</td>
+<td>Ocupante lógico temporal de una identidad</td>
+<td>Coordinación ArqUX</td>
+<td>Activa solo con lease y heartbeat</td>
+</tr>
+<tr>
+<td>Asignación</td>
+<td>Trabajo formal con objetivo, dueño, estado y evidencia</td>
+<td>Coordinación ArqUX</td>
+<td>Un dueño activo; aceptación en delegación entre pares</td>
+</tr>
+<tr>
+<td>Lease/heartbeat</td>
+<td>Derecho temporal exclusivo sobre una asignación</td>
+<td>Coordinación ArqUX</td>
+<td>Vencido =&gt; stale/lost; sin doble lease</td>
+</tr>
+<tr>
+<td>ROOM</td>
+<td>Sala/canal con participantes; privacidad = membresía</td>
+<td>Referencia ArqUX + canal/harness</td>
+<td>Una entidad; privado/grupal por cardinalidad</td>
+</tr>
+<tr>
+<td>Adaptador</td>
+<td>Ejecutor/transporte intercambiable</td>
+<td>Implementación local/externa</td>
+<td>Declara capacidades de canal; no define semántica</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-puml">@startuml component
+' @name: coordinacion_canon_context
+' @description: Planos de COORDINATION-CORTEX en ArqUX
+' @category: architecture
+' @tags: coordination,agents,harness-agnostic
+' @version: 1.0.0
+!theme plain
+title COORDINATION-CORTEX 1.0 - Planos
+skinparam backgroundColor #FFFFFF
+
+package &quot;ArqUX coordination&quot; {
+  component &quot;Identidades\\nIDENTITY-CORTEX&quot; as Id
+  component &quot;Sesiones\\nsolo|shared&quot; as Ses
+  component &quot;RUN\\nlease + heartbeat&quot; as Run
+  component &quot;Asignaciones\\nowner + evidence&quot; as Asn
+  component &quot;ROOM\\nparticipantes + modos&quot; as Room
+}
+package &quot;Adaptador / canal&quot; {
+  component &quot;Subagente harness&quot; as A1
+  component &quot;Handoff / canal actual&quot; as A2
+  component &quot;CLI / MCP client&quot; as A3
+}
+package &quot;Harness / canal&quot; {
+  component &quot;Chat\\ntransporte + retencion&quot; as Chat
+}
+Ses --&gt; Run : convoca
+Id --&gt; Run : ocupa
+Run --&gt; Asn : posee
+Run --&gt; Room : participa
+Room --&gt; Chat : mensajes con header
+A1 --&gt; Chat : publica
+A2 --&gt; Chat : publica
+A3 --&gt; Chat : publica
+@enduml
+</code></pre>
+<hr />
+<h2 id="4-sesion-compartida">4. Sesión compartida</h2>
+<p>Extensión aditiva de <code>SES</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Obligatorio</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>session_id</td>
+<td>SESxxx</td>
+<td>sí</td>
+<td>Identidad de sesión existente</td>
+</tr>
+<tr>
+<td>kind</td>
+<td>solo|shared</td>
+<td>sí (default solo)</td>
+<td>Tipo de sesión</td>
+</tr>
+<tr>
+<td>state</td>
+<td>open|closed</td>
+<td>sí</td>
+<td>Estado existente</td>
+</tr>
+<tr>
+<td>participants</td>
+<td>lista</td>
+<td>sí en shared</td>
+<td>agent, role, status, joined_at, left_at?, execution_ref?</td>
+</tr>
+<tr>
+<td>roles</td>
+<td>orchestrator|member|auditor|observer</td>
+<td>sí</td>
+<td>Rol por participante; un orchestrator principal</td>
+</tr>
+<tr>
+<td>activity</td>
+<td>bloques ACT</td>
+<td>sí</td>
+<td>Append-only; cada bloque incluye agent y run_id</td>
+</tr>
+<tr>
+<td>assignments</td>
+<td>referencias ASN</td>
+<td>no</td>
+<td>Asignaciones de la sesión</td>
+</tr>
+<tr>
+<td>context_ref</td>
+<td>referencia</td>
+<td>no</td>
+<td>Puntero de contexto/ejecución</td>
+</tr>
+</tbody>
+</table>
+<p>Compatibilidad: una sesión existente se lee como <code>kind=solo</code> con un único participante
+agente; no se reescriben timelog, handoff ni consultas actuales.</p>
+<hr />
+<h2 id="5-instancias-logicas-run-y-leases">5. Instancias lógicas (<code>RUN</code>) y leases</h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>run_id</td>
+<td>RUNxxx</td>
+<td>Identificador lógico de la instancia</td>
+</tr>
+<tr>
+<td>identity_id</td>
+<td>IDN</td>
+<td>Identidad homologada</td>
+</tr>
+<tr>
+<td>session_id</td>
+<td>SESxxx</td>
+<td>Sesión vinculada</td>
+</tr>
+<tr>
+<td>room_id</td>
+<td>ROOMxxx</td>
+<td>Sala/canal de conversación</td>
+</tr>
+<tr>
+<td>role</td>
+<td>orchestrator|member|auditor|observer</td>
+<td>Rol operativo</td>
+</tr>
+<tr>
+<td>assignment_id</td>
+<td>ASNxxx?</td>
+<td>Asignación activa</td>
+</tr>
+<tr>
+<td>adapter</td>
+<td>texto</td>
+<td>Tipo de adaptador (harness-subagent, handoff, cli, mcp)</td>
+</tr>
+<tr>
+<td>scope</td>
+<td>texto</td>
+<td>Ámbito autorizado</td>
+</tr>
+<tr>
+<td>status</td>
+<td>requested|active|paused|closed|stale|lost</td>
+<td>Estado</td>
+</tr>
+<tr>
+<td>lease_until</td>
+<td>timestamp UTC</td>
+<td>Vigencia del lease</td>
+</tr>
+<tr>
+<td>heartbeat_at</td>
+<td>timestamp UTC</td>
+<td>Último heartbeat</td>
+</tr>
+<tr>
+<td>started_at / ended_at</td>
+<td>timestamp UTC</td>
+<td>Límites de vida</td>
+</tr>
+<tr>
+<td>context_ref</td>
+<td>texto</td>
+<td>Contexto opaco de ejecución</td>
+</tr>
+<tr>
+<td>capabilities</td>
+<td>lista</td>
+<td>Herramientas/handlers permitidos</td>
+</tr>
+</tbody>
+</table>
+<p>Ciclo de vida: <code>requested -&gt; active -&gt; paused -&gt; active -&gt; closed</code>; <code>active -&gt; stale</code>
+(heartbeat vencido) <code>-&gt; lost</code> o recuperada. <code>closed</code> no vuelve a activo; se crea otra RUN.</p>
+<p>Reglas:
+- Una identidad tiene a lo sumo <strong>una RUN activa por sala/sesión</strong>; RUNs paralelas de la
+  misma identidad requieren autorización explícita del Arquitecto y leases/asignaciones
+  distintos.
+- Liberar una RUN (“te libero”, “gracias, podés descansar” o equivalente) cierra la RUN,
+  marca al participante <code>left</code> y libera lease; la identidad permanece.
+- No se libera una RUN con asignación activa/lease abierto sin transferencia por handoff,
+  cancelación o devolución a <code>open</code> con evidencia parcial registrada.
+- Mapeo de participante: <code>active</code> mientras la RUN esté <code>active</code> o <code>paused</code>; <code>left</code> al
+  cerrar; <code>stale/lost</code> conserva membresía hasta liberación explícita.</p>
+<hr />
+<h2 id="6-asignaciones-y-delegacion-formal">6. Asignaciones y delegación formal</h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>assignment_id</td>
+<td>ASNxxx</td>
+<td>Identificador</td>
+</tr>
+<tr>
+<td>session_id</td>
+<td>SESxxx</td>
+<td>Sesión</td>
+</tr>
+<tr>
+<td>title / objective</td>
+<td>texto</td>
+<td>Resultado esperado</td>
+</tr>
+<tr>
+<td>scope</td>
+<td>texto</td>
+<td>Límites de actuación</td>
+</tr>
+<tr>
+<td>owner_agent / owner_run</td>
+<td>IDN / RUN</td>
+<td>Dueño actual único</td>
+</tr>
+<tr>
+<td>requested_by</td>
+<td>actor</td>
+<td>Quien propone/crea</td>
+</tr>
+<tr>
+<td>status</td>
+<td>requested|open|active|blocked|done|cancelled</td>
+<td>Estado</td>
+</tr>
+<tr>
+<td>lease_until</td>
+<td>timestamp UTC</td>
+<td>Vigencia del lease activo</td>
+</tr>
+<tr>
+<td>blueprint_ref / task_ref</td>
+<td>referencia opcional</td>
+<td>Vínculo con gobernanza formal</td>
+</tr>
+<tr>
+<td>evidence_refs</td>
+<td>lista</td>
+<td>Evidencias/anclas durables</td>
+</tr>
+<tr>
+<td>created_by / closed_by</td>
+<td>actor</td>
+<td>Trazabilidad</td>
+</tr>
+</tbody>
+</table>
+<p>Reglas:
+- Consultar u opinar en la sala <strong>no</strong> crea asignación ni lease.
+- Delegar trabajo formal crea una asignación en estado <code>requested</code>; el dueño propuesto
+  acepta o rechaza; si acepta se activa lease/asignación; se notifica a Alfred/Arquitecto.
+- Si la asignación requiere mutación, se aplican permisos de rol: Heimdall read-only no
+  acepta trabajo mutante.
+- Una asignación activa tiene un solo <code>owner_run</code> con lease vigente. Lease vencido =&gt;
+  <code>stale/lost</code>; el gobernador/Arquitecto decide recuperar o reasignar.
+- No hay autoasignación silenciosa ni cierre silencioso.</p>
+<hr />
+<h2 id="7-room-participantes-y-conversacion">7. ROOM, participantes y conversación</h2>
+<p><strong>Contrato ROOM (campos canónicos y nombres unificados):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>room_id</td>
+<td>ROOMxxx</td>
+<td>Identificador de la sala/canal</td>
+</tr>
+<tr>
+<td>session_id</td>
+<td>SESxxx</td>
+<td>Sesión compartida vinculada</td>
+</tr>
+<tr>
+<td>topic</td>
+<td>texto</td>
+<td>Tema de la conversación</td>
+</tr>
+<tr>
+<td>participants</td>
+<td>lista</td>
+<td>agent, role, status (active|left), joined_at, left_at?</td>
+</tr>
+<tr>
+<td>roles</td>
+<td>orchestrator|member|auditor|observer</td>
+<td>Roles</td>
+</tr>
+<tr>
+<td>conversation_mode</td>
+<td>collaborative|mediated</td>
+<td>Modo de iniciativa (default collaborative)</td>
+</tr>
+<tr>
+<td>state</td>
+<td>open|closed</td>
+<td>Estado de la sala</td>
+</tr>
+<tr>
+<td>channel_ref</td>
+<td>texto opaco</td>
+<td>Referencia al canal/sesión del harness</td>
+</tr>
+<tr>
+<td>anchors</td>
+<td>lista de referencias</td>
+<td>Anclas durables (ASN, evidencia, handoff, decisión)</td>
+</tr>
+<tr>
+<td>addressing</td>
+<td>mention_or_reply|open</td>
+<td>Regla de direccionamiento (default mention_or_reply)</td>
+</tr>
+<tr>
+<td>max_consecutive</td>
+<td>entero 1..10</td>
+<td>Máximo de mensajes consecutivos del mismo emisor (default 1)</td>
+</tr>
+<tr>
+<td>max_hops</td>
+<td>entero 1..10</td>
+<td>Máximo de profundidad de reply_to (default 2)</td>
+</tr>
+<tr>
+<td>max_msgs_per_min</td>
+<td>entero 1..120</td>
+<td>Límite de mensajes por minuto (default 12)</td>
+</tr>
+<tr>
+<td>max_body_chars</td>
+<td>entero 50..8000</td>
+<td>Máximo de caracteres del cuerpo normalizado (default 4000)</td>
+</tr>
+<tr>
+<td>quiet_after_s</td>
+<td>entero 1..3600</td>
+<td>Pista de silencio para el worker (default 90)</td>
+</tr>
+<tr>
+<td>max_total</td>
+<td>entero 1..1000</td>
+<td>Límite total de mensajes de la ROOM (default 200)</td>
+</tr>
+<tr>
+<td>created_by / created_at / closed_at</td>
+<td>actor / timestamps</td>
+<td>Trazabilidad</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Transcript nativo de ROOM:</strong> <code>coordination.cortex</code> guarda los mensajes en
+  <code>$4 ROOM_MESSAGES</code> (glosario <code>MSG</code>), con <code>message_id</code>, <code>seq</code> monótono por ROOM,
+  <code>ts</code>, <code>identity_id</code>, <code>session_id</code>, <code>run_id</code>, <code>scope</code>, <code>kind</code> (<code>message|note|handoff</code>),
+  <code>body</code>, <code>mentions</code>, <code>reply_to</code> y <code>client_msg_id</code>. <code>header</code> y <code>reply_header</code> se derivan
+  del mensaje y de la sesión. El orden canónico es <code>seq</code>, nunca <code>ts</code>.</li>
+<li><strong>Handlers de mensajes:</strong> <code>room.message_send</code> y <code>room.message_list</code>. Las validaciones
+  mutables (ROOM abierta, membresía/rol, lease/RUN, idempotencia por payload completo,
+  reglas, menciones/reply y <code>seq</code>) ocurren bajo el mismo lock atómico del store; el lock
+  nunca cubre la ejecución del harness. <code>auditor</code> y <code>observer</code> son read-only; escriben
+  participantes activos <code>orchestrator|member</code> o <code>governor</code>. <code>room.message_send</code> no emite
+  PULSE por mensaje.</li>
+<li><strong>Direccionamiento y límites:</strong> <code>mention_or_reply</code> exige mención o <code>reply_to</code> salvo el
+  primer mensaje o un <code>handoff</code>; se aplican <code>max_consecutive</code>, <code>max_hops</code>,
+  <code>max_msgs_per_min</code>, <code>max_body_chars</code> y <code>max_total</code>. Las menciones se normalizan a
+  identidades activas canónicas (casefold, sin duplicados); el cuerpo se normaliza a una
+  línea y se escapa para CORTEX.</li>
+<li><strong>Mediación determinista:</strong> el mediador efectivo es la identidad activa de
+  <code>room.mediator</code>; si está vacío o es alias de autoridad (<code>governor</code>/<code>arquitecto</code>), la
+  autoridad es <code>governor</code> resuelta por contexto verificado. En <code>mediated</code> solo publica el
+  mediador efectivo o el gobernador; un <code>handoff</code> exige exactamente un destinatario activo
+  y no lleva <code>reply_to</code>; el destinatario solo puede responder una vez con <code>reply_to</code> al
+  <code>seq</code> del handoff mientras ese handoff sea el último mensaje.</li>
+<li><strong>Privacidad por membresía:</strong> no existe campo de visibilidad independiente ni dos
+  implementaciones de chat. “Privado” o “grupal” se deriva de la cantidad de participantes
+  y miembros. La validación ocurre en el handler, nunca en el cliente.</li>
+<li><strong>Acceso:</strong> el Arquitecto siempre es miembro; Alfred (gobernador/mano derecha) lee todo
+  con auditoría; Heimdall accede en solo lectura; un agente no miembro no accede; nunca se
+  escriben secretos, tokens ni credenciales en la sala.</li>
+<li><strong>Modos de conversación:</strong> <code>conversation_mode: collaborative | mediated</code>. En
+  <code>collaborative</code> (default) los participantes pueden dirigirse entre sí, pedir opinión y
+  proponer/delegar trabajo acotado sin pasar por Alfred; en <code>mediated</code> solo el Arquitecto
+  o Alfred convocan turnos. El Arquitecto puede cambiar el modo; Alfred puede sugerir y
+  moderar.</li>
+<li><strong>Iniciativa acotada:</strong> sin bucles infinitos, monopolio de turno ni ruido descontrolado;
+  Alfred o el Arquitecto pueden silenciar, moderar o liberar a un participante. La
+  autonomía es conversacional, no de autoridad.</li>
+<li><strong>Encabezado contextual:</strong> cada respuesta de agente en el canal incluye su encabezado
+  (<code>⬡ agente | proyecto | scope</code>) y <code>run_id</code>; el Arquitecto no lleva encabezado.</li>
+<li><strong>Conversación vs trabajo formal:</strong> consultar/opinar es conversación; delegar trabajo
+  formal requiere asignación <code>requested</code>, aceptación y lease.</li>
+<li><strong>Liberación:</strong> “te libero”, “gracias, podés descansar” o equivalente cierra la RUN,
+  marca participante <code>left</code>, libera lease y conserva la identidad; exige resolver
+  asignaciones/leases abiertos.</li>
+</ul>
+<hr />
+<h2 id="8-canal-adaptador-y-capacidades">8. Canal, adaptador y capacidades</h2>
+<p>El adaptador entrega mensajes a la instancia y publica respuestas en el mismo canal; no se
+exige chat grupal nativo del harness. El handoff actual es un adaptador válido.</p>
+<table>
+<thead>
+<tr>
+<th>Operación / capacidad</th>
+<th>Dirección</th>
+<th>Propósito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>convoke(run, identity, session, assignment, scope, mode, channel_ref?)</td>
+<td>ArqUX -&gt; adaptador</td>
+<td>Entregar contrato/brief y contexto de sala</td>
+</tr>
+<tr>
+<td>activate(run_id, context_ref)</td>
+<td>adaptador -&gt; ArqUX</td>
+<td>Confirmar inicio y contexto</td>
+</tr>
+<tr>
+<td>heartbeat(run_id, lease_until)</td>
+<td>adaptador -&gt; ArqUX</td>
+<td>Renovar presencia y lease</td>
+</tr>
+<tr>
+<td>deliver(run_id, message)</td>
+<td>ArqUX/canal -&gt; adaptador</td>
+<td>Entregar mensaje dirigido a la instancia/miembro</td>
+</tr>
+<tr>
+<td>publish(run_id, text, header, target?)</td>
+<td>adaptador -&gt; canal/ArqUX</td>
+<td>Publicar respuesta en el mismo canal con header</td>
+</tr>
+<tr>
+<td>report(run_id, result, evidence_anchors, handoff?)</td>
+<td>adaptador -&gt; ArqUX</td>
+<td>Devolver resultado y anclas durables</td>
+</tr>
+<tr>
+<td>close(run_id, status)</td>
+<td>adaptador -&gt; ArqUX</td>
+<td>Cerrar/declarar fallo; liberar lease y marcar left</td>
+</tr>
+<tr>
+<td>capability: channel_read_members</td>
+<td>adaptador declara</td>
+<td>Permite a Alfred leer toda la membresía/contenido</td>
+</tr>
+<tr>
+<td>capability: channel_read_audit</td>
+<td>adaptador declara</td>
+<td>Permite a Heimdall auditar en solo lectura</td>
+</tr>
+<tr>
+<td>capability: channel_retention</td>
+<td>adaptador declara</td>
+<td>Política de retención/compresión del harness/canal</td>
+</tr>
+</tbody>
+</table>
+<p>Si el adaptador no puede exponer lectura total/auditoría (por ejemplo un harness sin esa
+capacidad), se declara un <strong>modo restringido</strong> y no se promete la garantía. El transcript
+nativo de ROOM (<code>$4 ROOM_MESSAGES</code>) vive en ArqUX y es la fuente de verdad de la
+conversación; <code>channel_ref</code> queda para adaptadores de transporte opcionales.</p>
+<p>El worker harness-agnóstico (<code>arqux room-worker</code>, <code>src/arqux/room_worker.py</code>) permite que
+cada identidad participe desde su propio proceso/harness usando MCP y el transcript de
+ROOM, sin <code>identity.switch</code> ni broker. Requiere contexto de actor verificado coincidente
+con <code>--identity</code>, un RUN preexistente <code>requested|active</code> creado por governor/Architect
+(nunca crea RUNs), heartbeat/lease, cursor persistente
+<code>.arqux/room-workers/&lt;identity&gt;.&lt;room_id&gt;.cursor</code>, ejecución del harness CLI por
+<code>stdin</code> JSON / <code>stdout</code> texto sin shell (<code>shell=False</code>), timeout y publicación
+determinista con <code>reply_to</code>/<code>run_id</code>.</p>
+<hr />
+<h2 id="9-seguridad-privacidad-y-retencion">9. Seguridad, privacidad y retención</h2>
+<ul>
+<li>Toda lectura/escritura de estado de gobernanza pasa por handlers MCP; sin edición
+  directa de archivos.</li>
+<li>Identidad autenticada; el actor se resuelve en contexto de sesión.</li>
+<li>El transcript nativo de ROOM vive en <code>coordination.cortex</code> del proyecto; el transporte,
+  retención y compresión de canales externos viven en el harness/canal cuando se usan.</li>
+<li>Los workers requieren contexto verificado y RUN preexistente; no pueden crearse roles ni
+  RUNs por flag; el comando de harness se ejecuta sin shell y con timeout.</li>
+<li>Decisiones, asignaciones, handoffs y evidencia se registran en ArqUX; <strong>ninguna
+  decisión o compromiso puede existir solo en el chat</strong>.</li>
+<li>No se guardan secretos/tokens/credenciales en mensajes, anclas ni planes de
+  coordinación.</li>
+<li>Alfred lee todo con auditoría; Heimdall solo lectura; la visibilidad por membresía se
+  aplica en handlers.</li>
+<li>Las acciones externas, commits, publicaciones o cambios de gobernanza requieren
+  autorización explícita del Arquitecto.</li>
+</ul>
+<hr />
+<h2 id="10-roles-y-delegacion">10. Roles y delegación</h2>
+<table>
+<thead>
+<tr>
+<th>Rol</th>
+<th>Identidad patrón</th>
+<th>Responsabilidad</th>
+<th>Límite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Orquestador/gobernador</td>
+<td>Alfred</td>
+<td>Modera, integra, convoca, asigna, cuida sesión/evidencia</td>
+<td>No decide por el Arquitecto; excepción declarada fuera de rol</td>
+</tr>
+<tr>
+<td>Ejecutor técnico</td>
+<td>Jarvis</td>
+<td>Código, pruebas, depuración, integración</td>
+<td>Sin creación de gobernanza</td>
+</tr>
+<tr>
+<td>Documentación</td>
+<td>Seshat</td>
+<td>Documentación, diagramas, presentaciones</td>
+<td>Sin mutar gobernanza; puede consultar compañeros en collaborative</td>
+</tr>
+<tr>
+<td>Investigación</td>
+<td>Hypatia</td>
+<td>Investigar, verificar fuentes, sintetizar, recomendar</td>
+<td>Independiente; reporta incertidumbre; sin mutar gobernanza</td>
+</tr>
+<tr>
+<td>Auditoría</td>
+<td>Heimdall</td>
+<td>Revisión independiente, seguridad, CAs</td>
+<td>Solo lectura; no ejecuta; no acepta trabajo mutante</td>
+</tr>
+<tr>
+<td>Roles genéricos</td>
+<td>auditor/executor/governor</td>
+<td>Capacidades por rol</td>
+<td>Según permisos vigentes</td>
+</tr>
+</tbody>
+</table>
+<p>Un dueño explícito por tarea; los compañeros pueden consultarse y proponerse trabajo
+acotado en la sala; el trabajo formal requiere solicitud aceptada y queda en ArqUX; el
+Arquitecto conserva la decisión final.</p>
+<hr />
+<h2 id="11-compatibilidad-versionado-y-hoja-de-ruta">11. Compatibilidad, versionado y hoja de ruta</h2>
+<ul>
+<li><code>COORDINATION-CORTEX 1.0</code> es un estándar documental; no modifica SES, timelog, brain ni
+  handlers en BLP-016.</li>
+<li>Las extensiones son aditivas y con defaults; las sesiones <code>solo</code> actuales quedan
+  intactas.</li>
+<li>Implementación por incrementos: <strong>BLP-017</strong> sesiones compartidas y asignaciones;
+  <strong>BLP-018</strong> instancias RUN y leases; <strong>BLP-019</strong> adaptadores agnósticos y piloto;
+  <strong>BLP-020</strong> UI, observabilidad y endurecimiento; <strong>BLP-021</strong> transcript nativo de ROOM,
+  reglas deterministas y worker harness-agnóstico.</li>
+<li>Cualquier desviación del contrato requiere actualización explícita del canon antes de
+  tocar código.</li>
+<li>Referencias reales: <code>src/arqux/session_identity.py</code>,
+  <code>src/arqux/handlers/session_handoff.py</code>, <code>src/arqux/coordination_store.py</code>,
+  <code>src/arqux/handlers/coordination.py</code>, <code>src/arqux/room_worker.py</code>,
+  <code>src/arqux/timelog_store.py</code>, <code>IDENTITY-CORTEX 1.0</code> y <code>SKILL-CORTEX 1.1</code>.</li>
+</ul>
+<hr />
+<h2 id="12-validacion">12. Validación</h2>
+<ul>
+<li><code>docs/es/especificacion/README.md</code> y el espejo EN enlazan este canon.</li>
+<li>Contrato de docs y consistencia de docs en verde.</li>
+<li>Diagramas PUML pasan D1–D5.</li>
+<li><code>scripts/check_surfaces.py</code> sin deriva.</li>
+<li>Revisión independiente de Heimdall y CP-01 del Arquitecto antes de <code>ready</code>/implementación.</li>
+</ul>
+<!-- DOC-FOOT -->
+<hr>
+<p align="center"><sub>ArqUX 1.1.0 · verificado 2026-12-23 · <a href="/es/referencia/">índice de documentación</a></sub></p>
+<!-- /DOC-FOOT --></div><nav class="docs-prevnext" data-pagefind-ignore aria-label="Documentos"><a class="docs-prev" href="/es/referencia/especificacion/conformidad/"><small>Anterior</small><span>Conformidad código ↔ canon — matriz de revisión</span></a><a class="docs-next" href="/es/referencia/especificacion/eventos-timelog/"><small>Siguiente</small><span>Ciclo de vida de los eventos — timelog $5 EVENTS</span></a></nav></article><aside class="docs-toc" data-pagefind-ignore><details class="docs-toc-details" open><summary>En esta página</summary><nav aria-label="En esta página"><ol class="docs-toc-list"><li class="toc-l2"><a href="#1-definicion-y-proposito">1. Definición y propósito</a></li><li class="toc-l2"><a href="#2-principios-rectores">2. Principios rectores</a></li><li class="toc-l2"><a href="#3-modelo-conceptual">3. Modelo conceptual</a></li><li class="toc-l2"><a href="#4-sesion-compartida">4. Sesión compartida</a></li><li class="toc-l2"><a href="#5-instancias-logicas-run-y-leases">5. Instancias lógicas (RUN) y leases</a></li><li class="toc-l2"><a href="#6-asignaciones-y-delegacion-formal">6. Asignaciones y delegación formal</a></li><li class="toc-l2"><a href="#7-room-participantes-y-conversacion">7. ROOM, participantes y conversación</a></li><li class="toc-l2"><a href="#8-canal-adaptador-y-capacidades">8. Canal, adaptador y capacidades</a></li><li class="toc-l2"><a href="#9-seguridad-privacidad-y-retencion">9. Seguridad, privacidad y retención</a></li><li class="toc-l2"><a href="#10-roles-y-delegacion">10. Roles y delegación</a></li><li class="toc-l2"><a href="#11-compatibilidad-versionado-y-hoja-de-ruta">11. Compatibilidad, versionado y hoja de ruta</a></li><li class="toc-l2"><a href="#12-validacion">12. Validación</a></li></ol></nav></details></aside></div></div><dialog id="docs-search-dialog" class="docs-search-dialog" aria-labelledby="docs-search-title"><div class="docs-search-head"><h2 id="docs-search-title">Buscar en la documentación</h2><button type="button" class="docs-search-close" data-docs-search-close>Cerrar</button></div><div class="docs-search-body"><label class="docs-sr" for="docs-search-input">Buscar en la documentación</label><input type="search" id="docs-search-input" class="docs-search-input" autocomplete="off" spellcheck="false" placeholder="Buscar en la documentación…" aria-controls="docs-search-results" aria-describedby="docs-search-status"><p id="docs-search-status" class="docs-search-status" role="status" aria-live="polite"></p><ul id="docs-search-results" class="docs-search-results" aria-label="Resultados de búsqueda"></ul></div><noscript><p class="docs-search-note">La búsqueda necesita JavaScript; usa el índice de categorías.</p></noscript><p class="docs-search-note">Búsqueda local con Pagefind. Las consultas no salen de tu navegador.</p></dialog><script type="application/json" id="docs-glossary-data">[{"key": "workspace", "term": "workspace", "definition": "Espacio de trabajo gobernado por ArqUX (por defecto ~/arqux-workspace): contiene .arqux/, AGENTS.md y la guía EMPIEZA-AQUI.md."}, {"key": "proyecto", "term": "proyecto", "definition": "Unidad de trabajo del usuario registrada dentro de un workspace; sus datos son privados."}, {"key": "ciclo", "term": "ciclo", "definition": "Periodo de trabajo con propósito, alcance, objetivos y puntos de control."}, {"key": "blueprint", "term": "blueprint", "definition": "Plan detallado de una iniciativa: contexto, diseño, tareas, criterios de aceptación y riesgos."}, {"key": "brain", "term": "brain", "definition": "Archivo CORTEX del proyecto (brain.cortex) con foco, objetivos, decisiones, lecciones y sesiones; se lee y escribe por handlers."}, {"key": "evidencia", "term": "evidencia", "definition": "Registro verificable de decisiones, tareas y auditorías que demuestra qué ocurrió."}, {"key": "sesion", "term": "sesión", "definition": "Unidad de trabajo de un agente con contexto, timelog y cierre registrado."}, {"key": "timelog", "term": "timelog", "definition": "Registro nativo de bloques de actividad de una sesión."}, {"key": "skill", "term": "skill", "definition": "Módulo reutilizable de conocimiento y procedimiento (.arqux/skills)."}, {"key": "handler", "term": "handler", "definition": "Operación MCP/CLI que lee o modifica estado gobernado."}, {"key": "mcp", "term": "MCP", "definition": "Model Context Protocol: canal estándar para que un agente use los handlers de ArqUX; es opcional (Nivel 1 = archivos y terminal)."}, {"key": "identidad", "term": "identidad", "definition": "Actor con nombre del catálogo (alfred, jarvis, heimdall, seshat) que firma las operaciones."}, {"key": "rol", "term": "rol", "definition": "governor, executor o auditor; limita las operaciones que puede solicitar un actor."}, {"key": "gobernador", "term": "gobernador", "definition": "Rol que puede registrar proyectos y aprobar cambios de gobierno."}, {"key": "ficha", "term": "ficha", "definition": "Documento reutilizable que resume fuentes, decisión, motivo y pendiente de una tarea."}]</script></main><footer class="wrap"><a href="/es/personal/">ArqUX · Edición personal</a><a href="https://github.com/FidelErnesto03/arqux/blob/18abadec0f0546b91b5c1208ac6b517607900628/LICENSE" target="_blank" rel="noopener">Código abierto · Apache 2.0</a><a href="/es/ediciones/">Ediciones</a><a href="/es/versiones/">Versiones</a><p class="brandsig">Audit. Replay. Query. · Tus archivos de proyecto se guardan localmente. Revisa qué datos compartes con tu herramienta de IA.</p></footer><div role="status" id="notice"></div></body></html>

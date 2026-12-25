@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="es"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canon — IDENTITY-CORTEX 1.0 (identities/.cortex) · ArqUX</title><meta name="description" content="Canon — IDENTITY-CORTEX 1.0 (identities/.cortex) — Estado: canon normativo (ALFRED · CYCLE-24 · BLP-015 · 2026-12-23). Estándar: IDENTITY-CORTEX 1.0 — la visión de ArqUX de identidad agéntica, implementada sobre el códec CORTEX...">
+<link rel="icon" href="/assets/arqux-map/marca.svg"><link rel="preload" href="/assets/arqux-map/inter-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/arqux-map/mapa.css"><script defer src="/assets/arqux-map/mapa.js"></script><meta name="theme-color" content="#0b1d31">
+<link rel="canonical" href="https://arqux.ai/es/referencia/especificacion/identidad-canon/">
+
+<link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/identidad-canon/">
+<link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/identidad-canon/">
+<link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/identidad-canon/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://arqux.ai/es/referencia/especificacion/identidad-canon/">
+<meta property="og:title" content="Canon — IDENTITY-CORTEX 1.0 (identities/.cortex) · ArqUX"><meta property="og:description" content="Canon — IDENTITY-CORTEX 1.0 (identities/.cortex) — Estado: canon normativo (ALFRED · CYCLE-24 · BLP-015 · 2026-12-23). Estándar: IDENTITY-CORTEX 1.0 — la visión de ArqUX de identidad agéntica, implementada sobre el códec CORTEX...">
+<meta property="og:image" content="https://arqux.ai/assets/brand/og-image.png">
+<link rel="stylesheet" href="/assets/arqux-map/funciones.css">
+<link rel="stylesheet" href="/assets/work/work.css"><script defer src="/assets/work/work.js"></script>
+<link rel="stylesheet" href="/assets/docs/docs.css"><script defer src="/assets/docs/docs.js"></script></head>
+<body data-page="docs" class="inside page-docs"><a href="#contenido" class="skip">Saltar al contenido</a>
+<header><div class="wrap bar"><a class="brand" href="/es/" aria-label="ArqUX · Inicio"><img width="42" height="46" alt="" src="/assets/arqux-map/marca.svg">ArqUX</a>
+<nav id="mainlinks" aria-label="Principal"><a href="/es/">Inicio</a><a href="/es/casos/">Casos de trabajo</a><a href="/es/mapa/">Mapa</a><a href="/es/referencia/" class="is-section">Documentación</a><a href="/es/acompanamiento/">Acompañamiento</a></nav>
+<div class="actions"><a class="language" href="/reference/especificacion/identidad-canon/" hreflang="en" lang="en" aria-label="View in English">EN</a><a class="gitlink" href="https://github.com/FidelErnesto03/arqux" target="_blank" rel="noopener" aria-label="GitHub de ArqUX"><svg aria-hidden="true" class="ic git" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.26.79-.56v-2.23c-3.23.7-3.91-1.38-3.91-1.38-.52-1.34-1.29-1.69-1.29-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.19 1.78 1.19 1.03 1.77 2.71 1.25 3.37.96.1-.75.4-1.26.73-1.54-2.58-.29-5.28-1.29-5.28-5.73 0-1.27.45-2.31 1.19-3.12-.12-.29-.51-1.48.11-3.08 0 0 .98-.31 3.19 1.19a11.2 11.2 0 0 1 5.82 0c2.22-1.5 3.19-1.19 3.19-1.19.62 1.6.23 2.79.11 3.08.74.81 1.19 1.85 1.19 3.12 0 4.45-2.71 5.43-5.29 5.72.42.36.79 1.06.79 2.14v3.27c0 .3.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg><span>GitHub</span></a><a class="cta" href="/es/empezar/">Empezar</a><button type="button" id="menu" aria-label="Menú" aria-expanded="false" aria-controls="mainlinks"><svg aria-hidden="true" class="ic burger" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg aria-hidden="true" class="ic close" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></div></header><main id="contenido" tabindex="-1"><div class="page wrap topic docs-shell"><div class="docs-top"><nav class="docs-breadcrumb" aria-label="Migas de pan"><a href="/es/referencia/">Documentación</a> <span aria-hidden="true">/</span><span>Referencia</span> <span aria-hidden="true">/</span><span>Canon — IDENTITY-CORTEX 1.0 (identities/.cortex)</span></nav><button type="button" class="docs-search-btn" data-docs-search aria-haspopup="dialog" aria-controls="docs-search-dialog">Buscar en la documentación</button></div><div class="docs-grid"><aside class="docs-sidebar" data-pagefind-ignore><details class="docs-nav-details" open><summary>Índice de documentación</summary><nav aria-label="Índice de documentación"><ul class="docs-nav-cats"><li class="docs-nav-cat"><p class="docs-nav-cat-title">Empezar</p><ul><li><a href="/es/referencia/tutorial/inicio-rapido/">Inicio rápido — tu primer workspace gobernado en 10 minutos</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Guías</p><ul><li><a href="/es/referencia/guias/actualizar-a-1-0/">Actualizar un workspace de 0.9.0 a 1.0.0</a></li><li><a href="/es/referencia/guias/arranque-agente/">Arrancar un agente con contexto gobernado</a></li><li><a href="/es/referencia/guias/auditar-trabajo/">Auditar el trabajo de un agente</a></li><li><a href="/es/referencia/guias/despliegue/">Desplegar ArqUX en tu entorno</a></li><li><a href="/es/referencia/guias/evidencia-y-cumplimiento/">Evidencia y cumplimiento — guía para CISO</a></li><li><a href="/es/referencia/guias/primeros-pasos/">Primeros pasos con ArqUX</a></li><li><a href="/es/referencia/guias/proyectar-agentes/">Proyectar el gobierno a cada agente</a></li><li><a href="/es/referencia/guias/sincronizar-equipo/">Sincronizar políticas en equipo</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Referencia</p><ul><li><a href="/es/referencia/formato-documental/">Formato documental ArqUX — presentación oficial de la documentación</a></li><li><a href="/es/referencia/referencia/cli/">Referencia CLI arqux</a></li><li><a href="/es/referencia/referencia/configuracion/">Configuración de ArqUX</a></li><li><a href="/es/referencia/referencia/errores/">Catálogo del contrato de fallos</a></li><li><a href="/es/referencia/referencia/formatos/">Formatos de artefactos de producto</a></li><li><a href="/es/referencia/referencia/handler-guides/">Mapa handler → guía GDE</a></li><li><a href="/es/referencia/referencia/tiers/">Matriz tier × rol de handlers</a></li><li><a href="/es/referencia/referencia/vault/">Vault de credenciales por proyecto</a></li><li class="docs-nav-sub">Especificación</li><li><a href="/es/referencia/especificacion/">docs/es/especificacion/ — el dominio .cortex del framework ArqUX</a></li><li><a href="/es/referencia/especificacion/aprendizaje/">Motor de Aprendizaje — fuentes, candidatos, router y dinámica</a></li><li><a href="/es/referencia/especificacion/artefactos/">Censo de artefactos .cortex del framework ArqUX</a></li><li><a href="/es/referencia/especificacion/cerebro-canon/">Canon de Secciones — brain.cortex (Nivel 3 / BRAIN)</a></li><li><a href="/es/referencia/especificacion/conformidad/">Conformidad código ↔ canon — matriz de revisión</a></li><li><a href="/es/referencia/especificacion/coordinacion-canon/">Canon — COORDINATION-CORTEX 1.0</a></li><li><a href="/es/referencia/especificacion/eventos-timelog/">Ciclo de vida de los eventos — timelog $5 EVENTS</a></li><li><a href="/es/referencia/especificacion/formato/">Formato .cortex — reglas físicas transversales</a></li><li><a href="/es/referencia/especificacion/gobernanza-canon/">Canon — artefactos de ciclo de vida (cycles/, issues/)</a></li><li><a href="/es/referencia/especificacion/habilidad-canon/">Canon — SKILL-CORTEX 1.1 (skills/.skill.md)</a></li><li><a href="/es/referencia/especificacion/identidad-canon/" aria-current="page">Canon — IDENTITY-CORTEX 1.0 (identities/.cortex)</a></li><li><a href="/es/referencia/especificacion/meta-cerebro-canon/">Canon — meta-brain.cortex (Nivel 3 / META-BRAIN del workspace)</a></li><li><a href="/es/referencia/especificacion/migracion/">Deuda de reconciliación y migración — GRADIENT-12</a></li><li><a href="/es/referencia/especificacion/niveles-cortex-arqux/">Niveles de Documento CORTEX — ArqUX Framework</a></li><li><a href="/es/referencia/especificacion/operaciones-canon/">Canon — artefactos operativos (audits, reports, archive, backups, contexts, templates, scripts, sidecars)</a></li><li><a href="/es/referencia/especificacion/registro-canon/">Canon — learn-policies.cortex (config del motor de aprendizaje)</a></li><li><a href="/es/referencia/especificacion/secciones-cerebro-canon/">Canon de Secciones — brain.cortex (Nivel 3 / BRAIN)</a></li><li><a href="/es/referencia/especificacion/timelog-canon/">Canon — timelog/SESNNN.cortex (sesión / episódico)</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Conceptos</p><ul><li><a href="/es/referencia/explicacion/">docs/es/explicacion/ — el por qué del sistema</a></li><li><a href="/es/referencia/explicacion/alias-y-solapamientos/">Aliases y solapamientos de handlers (ADR)</a></li><li><a href="/es/referencia/explicacion/casos-limite/">Casos límite del sistema</a></li><li><a href="/es/referencia/explicacion/coordinacion-esencial/">Coordinación esencial: sesión simple, timelog y evidencia</a></li><li><a href="/es/referencia/explicacion/coordinacion-ui/">Coordinación en el portal y retención de sesiones</a></li><li><a href="/es/referencia/explicacion/frontera-codec/">Frontera del codec — codec-cortex 1.0.x</a></li><li><a href="/es/referencia/explicacion/journal-y-orden/">Por qué existe el journal y cómo ordena</a></li><li><a href="/es/referencia/explicacion/piloto-coordinacion/">Piloto de coordinación — ROOM, adaptador y RUN</a></li><li><a href="/es/referencia/explicacion/room-worker/">Worker de ROOM harness-agnóstico</a></li><li><a href="/es/referencia/explicacion/sync/">Documentación del Módulo arqux.sync</a></li><li><a href="/es/referencia/explicacion/test-suite-framework/">TEST-SUITE-FRAMEWORK — Suite de pruebas derivada de la evidencia</a></li><li><a href="/reference/root/architecture/">ArqUX architecture</a><span class="docs-nav-lang">EN</span></li><li><a href="/reference/root/evidence/">ArqUX evidence model</a><span class="docs-nav-lang">EN</span></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Operación y seguridad</p><ul><li><a href="/reference/root/permissions/">ArqUX permissions model</a><span class="docs-nav-lang">EN</span></li><li><a href="/reference/root/security/">Security policy</a><span class="docs-nav-lang">EN</span></li><li><a href="/reference/root/threat_model/">ArqUX threat model</a><span class="docs-nav-lang">EN</span></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Contribuir</p><ul><li><a href="/reference/root/code_of_conduct/">Contributor Covenant Code of Conduct</a><span class="docs-nav-lang">EN</span></li><li><a href="/reference/root/contributing/">Contributing to ArqUX</a><span class="docs-nav-lang">EN</span></li><li><a href="/reference/root/">⬡ ArqUX</a><span class="docs-nav-lang">EN</span></li></ul></li></ul></nav></details></aside><article class="docs-content" data-pagefind-body><span hidden data-pagefind-meta="title">Canon — IDENTITY-CORTEX 1.0 (identities/.cortex)</span><span hidden data-pagefind-meta="category">Referencia</span><span hidden data-pagefind-meta="lang">es</span><p class="kicker" data-pagefind-ignore>Documentación · Referencia</p><header class="docs-head" data-pagefind-ignore><p class="docs-meta">Fuente: <code>docs/es/especificacion/identidad-canon.md</code> @ <a href="https://github.com/FidelErnesto03/arqux/tree/18abadec0f0546b91b5c1208ac6b517607900628" target="_blank" rel="noopener">18abadec0f</a></p><div class="docs-badges"><span class="docs-badge docs-badge-type">Especificación</span><span class="docs-badge">Versión 1.1.0</span><span class="docs-badge">normative</span><span class="docs-meta-text">Verificado 2026-12-23</span></div><h1>Canon — IDENTITY-CORTEX 1.0 (identities/.cortex)</h1><p class="docs-lead">Estado: canon normativo (ALFRED · CYCLE-24 · BLP-015 · 2026-12-23). Estándar: IDENTITY-CORTEX 1.0 — la visión de ArqUX de identidad agéntica, implementada sobre el códec CORTEX...</p><div class="docs-source-links"><a href="https://github.com/FidelErnesto03/arqux/blob/18abadec0f0546b91b5c1208ac6b517607900628/docs/es/especificacion/identidad-canon.md" target="_blank" rel="noopener">Ver en GitHub</a> · <a href="/es/referencia/especificacion/identidad-canon/index.md">Markdown</a> · <a href="/reference/especificacion/identidad-canon/" hreflang="en" lang="en">Ver en inglés</a></div></header><div class="docs-body"><p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="/assets/docs/source/brand/arqux-logo-primary-dark.svg">
+    <img alt="ArqUX" src="/assets/docs/source/brand/arqux-logo-primary-light.svg" width="240">
+  </picture>
+</p>
+<p align="center"><sub>Canon · Normativo · ArqUX 1.1.0</sub></p>
+
+
+<p><strong>Estado:</strong> canon normativo (ALFRED · CYCLE-24 · BLP-015 · 2026-12-23).
+<strong>Estándar:</strong> <code>IDENTITY-CORTEX 1.0</code> — la visión de ArqUX de identidad
+agéntica, implementada sobre el códec CORTEX 1.0 y alineada al eje de
+permanencia de <code>SKILL-CORTEX 1.1</code> (GRADIENT-9) y del brain.
+<strong>Alcance:</strong> <code>&lt;workspace&gt;/.arqux/identities/*.cortex</code> (y capa de proyecto
+si existe), identidades nativas en <code>src/arqux/identities/*.cortex</code>.
+<strong>Autoridad:</strong> este corpus ES es normativo; <code>docs/en/especificacion/identidad-canon.md</code>
+es su espejo (no normativo).</p>
+<hr />
+<h2 id="1-definicion-y-nivel">1. Definición y nivel</h2>
+<p>Una <strong>identidad</strong> es el contrato conductual de un agente: quién es, para qué
+sirve, cómo decide, qué no cruza, en qué es competente, cómo aprende y qué
+perfil operativo personalizable ofrece. Es un artefacto CORTEX de <strong>nivel 1</strong>.</p>
+<p>Una identidad <strong>NO es</strong>:</p>
+<ul>
+<li>memoria ni almacén de lecciones (las lecciones viven en brain <code>$8</code>; la
+  identidad declara la política de aprendizaje);</li>
+<li>documentación de implementación;</li>
+<li>un skill (el skill enseña un procedimiento; la identidad define al agente);</li>
+<li>estado vivo (<code>FCS</code>, <code>LNG</code> runtime, <code>WRK</code> están prohibidos por E023).</li>
+</ul>
+<p><strong>Regla de oro:</strong> la identidad es <strong>contrato, no almacén</strong>. Lo permanente
+(quién es, para qué sirve, cómo decide, qué no cruza) queda arriba en el
+layout; lo evolutivo (capacidades, aprendizaje, personalización) queda en
+capas inferiores y solo evoluciona por canales gobernados.</p>
+<hr />
+<h2 id="2-layout-canonico-identity-cortex-8-secciones">2. Layout canónico — IDENTITY-CORTEX (8 secciones)</h2>
+<p>Toda identidad conforme tiene un sobre <code>$0</code> autosuficiente y exactamente
+las siguientes secciones, en este orden, con el título tal cual:</p>
+<table>
+<thead>
+<tr>
+<th>Sección</th>
+<th>Título</th>
+<th>Contenido MUST/SHOULD</th>
+<th>Sigilos</th>
+<th>Permanencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$0</code></td>
+<td>GLOSARIO</td>
+<td><code>$0:format{cortex:1.0, encoding:UTF-8}</code> + contratos de todos los sigilos usados</td>
+<td><code>*_contract</code></td>
+<td>sobre</td>
+</tr>
+<tr>
+<td><code>$1</code></td>
+<td><code>IDENTITY</code></td>
+<td><code>ARQX:artifact{level:1, usage:"identity"}</code> + descriptor <code>IDN</code></td>
+<td>ARQX, IDN</td>
+<td>contrato</td>
+</tr>
+<tr>
+<td><code>$2</code></td>
+<td><code>PURPOSE</code></td>
+<td>misión, alcance, especialización y límites de dominio</td>
+<td>DESC, IDN</td>
+<td>contrato</td>
+</tr>
+<tr>
+<td><code>$3</code></td>
+<td><code>AXIOMS</code></td>
+<td>principios conductuales no negociables</td>
+<td>AXM</td>
+<td>contrato</td>
+</tr>
+<tr>
+<td><code>$4</code></td>
+<td><code>LIMITS</code></td>
+<td>límites duros con <code>scope</code>, <code>severity</code>, <code>status</code></td>
+<td>LIM</td>
+<td>contrato</td>
+</tr>
+<tr>
+<td><code>$5</code></td>
+<td><code>CAPABILITIES</code></td>
+<td>dominios de especialización/experticia</td>
+<td>KNW</td>
+<td>operativo</td>
+</tr>
+<tr>
+<td><code>$6</code></td>
+<td><code>LEARNING</code></td>
+<td>política de aprendizaje y elevación supervisada</td>
+<td>SKL</td>
+<td>evolutivo</td>
+</tr>
+<tr>
+<td><code>$7</code></td>
+<td><code>PERSONALIZATION</code></td>
+<td>perfil personalizable y eficiencia por rol</td>
+<td>PRF</td>
+<td>evolutivo</td>
+</tr>
+<tr>
+<td><code>$8</code></td>
+<td><code>VALIDATION</code></td>
+<td>criterios de conformidad y verificación</td>
+<td>SKL</td>
+<td>contrato</td>
+</tr>
+</tbody>
+</table>
+<p>Reglas de forma:</p>
+<ol>
+<li><code>$0</code> es la primera sección; la línea <code>$0:format{cortex:1.0, encoding:UTF-8}</code>
+   es la primera entrada (después de <code>$0</code>).</li>
+<li>NO existen las variantes A/B ni secciones alternativas (<code>EXPERTISE</code>,
+   <code>DESCRIPTION</code> como secciones independientes): <code>KNW</code> vive en <code>$5</code> y la
+   descripción/misión en <code>$2</code>; el estilo vive en <code>PRF</code> (<code>$7</code>).</li>
+<li>Cada sección tiene <strong>al menos una entrada real</strong>. No existe "no aplica",
+   hueco o placeholder en una identidad conforme.</li>
+<li>El título de sección se escribe exactamente como en la tabla (sin prefijos
+   <code>§N:</code>, sin numeración extra).</li>
+</ol>
+<hr />
+<h2 id="3-contratos-de-campos">3. Contratos de campos</h2>
+<h3 id="31-0-glosario-autosuficiente">3.1 <code>$0</code> — glosario autosuficiente</h3>
+<ul>
+<li>Declara <code>$0:format</code> y un contrato por cada sigilo usado en el cuerpo
+  (<code>ARQX</code>, <code>IDN</code>, <code>AXM</code>, <code>LIM</code>, <code>DESC</code>, <code>KNW</code>, <code>SKL</code>, <code>PRF</code>).</li>
+<li>La convención de nombres es <code>_contract</code> (prohibidos nombres cortos
+  divergentes como los históricos de <code>alfred</code>).</li>
+<li>La identidad se copia aislada y debe resolver sus sigilos con su propio
+  <code>$0</code>.</li>
+<li>Comentarios de glosario permitidos; <code># status:</code> declara valores válidos si
+  se usan.</li>
+</ul>
+<h3 id="32-1-identity">3.2 <code>$1 IDENTITY</code></h3>
+<p>Primera entrada: <code>ARQX:artifact{level:1, name:"&lt;agent&gt;", usage:"identity", kind:"native|project|imported"}</code>.
+Luego <code>IDN:&lt;agent&gt;</code> con:</p>
+<ul>
+<li><code>name</code> (texto), <code>role</code> (texto), <code>group</code> (texto, <strong>obligatorio</strong>),
+  <code>purpose</code> (texto), <code>master:"el Arquitecto"</code>, <code>version</code> (semver),
+  <code>status</code> (<code>current|blocked|deprecated|planned</code>);</li>
+<li><code>default_agent:"true|false"</code> opcional;</li>
+<li><code>edit:false</code> obligatorio en identidades read-only (p. ej. Heimdall).</li>
+</ul>
+<p><code>IDN</code> no embebe estilo ni perfil operativo: eso vive en <code>$7 PRF:profile</code>.</p>
+<h3 id="33-2-purpose-3-axioms-4-limits">3.3 <code>$2 PURPOSE</code>, <code>$3 AXIOMS</code>, <code>$4 LIMITS</code></h3>
+<ul>
+<li><code>$2</code>: una o más entradas <code>DESC</code> con misión/alcance/especialización; al menos
+  <code>DESC:purpose</code>; <code>name</code>, <code>body</code>, <code>status</code>.</li>
+<li><code>$3</code>: todas las entradas <code>AXM</code> del agente; <code>name</code>, <code>body</code>, <code>status</code>;
+  incluye siempre la axioma <code>architect_first</code> (el usuario es "el Arquitecto")
+  y las conductas propias del rol.</li>
+<li><code>$4</code>: todos los <code>LIM</code> del agente; <code>name</code>, <code>limit</code>, <code>scope</code>, <code>severity</code>,
+  <code>status</code>. Los límites read-only de Heimdall (<code>no_mutation</code>, <code>no_edit</code>) y
+  <code>edit:false</code> son invariantes.</li>
+</ul>
+<h3 id="34-5-capabilities">3.4 <code>$5 CAPABILITIES</code></h3>
+<ul>
+<li>Entradas <code>KNW:*</code> con <code>name</code>, <code>topic</code>, <code>content</code>, <code>status</code>.</li>
+<li><code>content</code> es la <strong>fuente única</strong> de la capacidad; el campo histórico
+  <code>dominio</code> queda prohibido (duplicaba <code>content</code>).</li>
+<li><code>KNW</code> aquí es contrato de capacidades, no conocimiento runtime; no se eleva
+  automáticamente.</li>
+</ul>
+<h3 id="35-6-learning">3.5 <code>$6 LEARNING</code></h3>
+<ul>
+<li>Entrada <code>SKL:learning_policy</code> (o <code>SKL:*</code> equivalente) que declara:</li>
+<li>qué lecciones registra el agente (<code>identity.record</code> → brain <code>$8</code> LNG);</li>
+<li>clasificación conductual/contextual/procedimental;</li>
+<li>cuándo propone elevar (<code>identity.elevate</code> → <code>AXM</code>/<code>LIM</code>);</li>
+<li>que la elevación exige <strong>aprobación humana</strong> del Arquitecto y nunca es
+    automática;</li>
+<li>que <code>KNW</code> de identidad no se eleva automáticamente.</li>
+<li>La identidad no guarda lecciones ni históricos.</li>
+</ul>
+<h3 id="36-7-personalization">3.6 <code>$7 PERSONALIZATION</code></h3>
+<ul>
+<li>Entrada <code>PRF:profile</code> con: <code>name</code>, <code>tone</code>, <code>language</code>, <code>verbosity</code>,
+  <code>autonomy</code>, <code>output_profile</code>, <code>escalation</code>, <code>skills</code>, <code>context_budget</code>,
+  <code>status</code>.</li>
+<li>Valores MUST de validación:</li>
+<li><code>language</code> ∈ <code>es|en</code> (idioma de interacción; la prosa del contrato es
+    inglés);</li>
+<li><code>verbosity</code> ∈ <code>brief|normal|detailed</code>;</li>
+<li><code>autonomy</code> ∈ <code>standby|governed|delegated</code>;</li>
+<li><code>output_profile</code> ∈ <code>OUT-MIN|OUT-WORK|OUT-AUDIT|OUT-FULL|OUT-ERROR</code>.</li>
+<li><strong>Personalización acotada:</strong> <code>PRF</code> es el único bloque personalizable por
+  el Arquitecto; <code>AXM</code>/<code>LIM</code>/<code>IDN</code>/<code>KNW</code> son núcleo gobernado. La eficiencia
+  del rol se hace explícita aquí (idioma, tono, verbosidad, autonomía,
+  formato de salida, escalación, skills preferidas, presupuesto de contexto).</li>
+</ul>
+<h3 id="37-8-validation">3.7 <code>$8 VALIDATION</code></h3>
+<ul>
+<li>Entrada <code>SKL:identity_validation</code> que declara los criterios verificables:
+  layout <code>$0</code>–<code>$8</code>, <code>$0</code> autosuficiente, dialecto/<code>cortex.verify</code>, idioma,
+  presupuesto, prohibiciones, y canales de mutación (<code>identity.elevate</code> para
+  <code>AXM</code>/<code>LIM</code>, <code>identity.edit</code> para alta/edición y <code>PRF</code>).</li>
+<li>La compuerta se ejecuta con <code>tests/test_identity_cortex_conformance.py</code>.</li>
+</ul>
+<hr />
+<h2 id="4-idioma-presupuesto-y-contenido-prohibido">4. Idioma, presupuesto y contenido prohibido</h2>
+<ul>
+<li><strong>Idioma:</strong> prosa y títulos en inglés (<code>AXM:agent_lang</code>). Los literales
+  citables (p. ej. <code>"el Arquitecto"</code>, <code>"Arquitecto"</code>, comandos de voz) se
+  conservan entre comillas como datos y en la allowlist del test. El idioma de
+  interacción se declara en <code>PRF:language</code>, no cambiando la prosa del contrato.</li>
+<li><strong>Presupuesto:</strong> cada identidad ≤ <strong>12 288 bytes</strong> y ≤ <strong>200 líneas</strong>.
+  Medir antes/después; si no cabe, recortar prosa redundante; no elevar el
+  presupuesto dentro de la BLP.</li>
+<li><strong>Contenido prohibido:</strong> secretos, tokens, claves privadas, rutas
+  personales absolutas (<code>/home/...</code>) y datos de sesión. <code>status</code> debe ser
+  canónico (<code>current|blocked|deprecated|planned</code>).</li>
+</ul>
+<hr />
+<h2 id="5-aprendizaje-evolutivo-y-elevacion">5. Aprendizaje evolutivo y elevación</h2>
+<ol>
+<li>Toda lección se registra en <strong>brain <code>$8</code></strong> vía <code>identity.record</code> (LNG):
+   <code>lesson</code>, <code>kind</code>, <code>cause</code>, <code>prevention</code>, <code>agent</code>.</li>
+<li>La identidad solo declara la <strong>política</strong> (<code>$6 LEARNING</code>); no almacena
+   lecciones.</li>
+<li><code>identity.elevate</code> convierte una lección aprobada en <code>AXM</code> (<code>$3 AXIOMS</code>) o
+   <code>LIM</code> (<code>$4 LIMITS</code>); requiere aprobación humana del Arquitecto.</li>
+<li><code>KNW</code>, <code>PRF</code> y el resto del contrato se cambian por la vía gobernada de
+   alta/edición (<code>identity.edit</code>) con autorización, validación y evidencia;
+   nunca por elevación automática.</li>
+<li><code>identity.elevate</code> debe inyectar <code>AXM</code> en <code>$3 AXIOMS</code> y <code>LIM</code> en <code>$4 LIMITS</code>
+   (mapeo IDENTITY-CORTEX), no en los índices legacy <code>$2</code>/<code>$3</code>.</li>
+</ol>
+<p><strong>Flujo conceptual:</strong> <code>lección (brain $8)</code> → <code>identity.record</code> → <code>candidate</code> →
+<code>identity.elevate</code> (aprobación Arquitecto) → <code>AXM</code>/<code>LIM</code> en la identidad.</p>
+<hr />
+<h2 id="6-alta-edicion-y-gobernanza-de-escritura">6. Alta, edición y gobernanza de escritura</h2>
+<ul>
+<li><strong>Lectura:</strong> <code>identity.get</code> / <code>identity.switch</code> (siempre por handler).</li>
+<li><strong>Alta/edición:</strong> <code>identity.edit</code> (o vía gobernada equivalente aprobada en
+  CP-01) con validación IDENTITY-CORTEX + <code>cortex.verify</code>, escritura atómica
+  con <code>.bak</code>, evidencia PULSE y autorización del Arquitecto.</li>
+<li><strong>Guardas de <code>identity.edit</code>:</strong></li>
+<li><code>AXM</code>/<code>LIM</code> no se editan por esta vía (solo <code>identity.elevate</code> con
+    aprobación);</li>
+<li>identidades con <code>edit:false</code> rechazan mutaciones;</li>
+<li><code>identity.edit</code> permite editar <code>$1</code>/<code>$2</code> (metadatos: <code>name</code>, <code>role</code>,
+    <code>group</code>, <code>purpose</code>) y <code>$7</code> (<code>PRF:profile</code>); <code>AXM</code>/<code>LIM</code>/<code>KNW</code> siguen
+    gobernados y no se editan por esta vía;</li>
+<li><strong>archivado:</strong> retirar una identidad mueve el contrato a
+    <code>.arqux/archive/identities-&lt;fecha&gt;/</code> con metadatos, hash y evidencia; no
+    existe borrado destructivo. Las identidades empaquetadas, <code>default_agent</code>
+    y <code>edit:false</code> no se archivan;</li>
+<li>el servidor deriva la ruta; el cliente no envía <code>path</code> arbitrario.</li>
+<li><strong>UI:</strong> la App UI lee identidad/contrato por handlers y refleja
+  <code>PRF</code>/capacidades/aprendizaje/conformidad; su edición PRF y alta pasan por
+  la misma vía gobernada. La edición inline de <code>AXM</code>/<code>LIM</code> no está permitida.</li>
+<li><strong>Protección:</strong> toda escritura registra evidencia; sin commit/push sin
+  autorización; <code>governance.integrity.check</code> debe quedar <code>in_sync=true</code>.</li>
+</ul>
+<hr />
+<h2 id="7-migracion-y-preservacion">7. Migración y preservación</h2>
+<p>La normalización de identidades existentes es una operación <strong>sin pérdida</strong>:</p>
+<ol>
+<li>Copia íntegra de las 7 identidades (paquete + workspace) en
+   <code>.arqux/archive/identity-cortex-&lt;fecha&gt;/</code> antes de tocar nada, con hashes e
+   inventario antes/después.</li>
+<li>Toda entrada previa se conserva o se mueve/renombra/mergea con disposición
+   registrada (<code>preserved|renamed|merged|removed+reason</code>); 0 MISSING.</li>
+<li>El contenido semántico se preserva; la traducción al inglés conserva
+   literales citables y se revisa.</li>
+<li><code>src/arqux/identities/*.cortex</code> y <code>&lt;workspace&gt;/.arqux/identities/*.cortex</code>
+   quedan idénticos byte a byte (SHA-256 7/7).</li>
+<li>Las identidades read-only (Heimdall) conservan <code>edit:false</code>,
+   <code>LIM:no_mutation</code>, <code>LIM:no_edit</code>, <code>AXM:read_only_by_default</code>.</li>
+</ol>
+<hr />
+<h2 id="8-conformidad-ejecutable">8. Conformidad ejecutable</h2>
+<p><code>tests/test_identity_cortex_conformance.py</code> es la compuerta máquina del
+estándar. Códigos:</p>
+<table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IDENTITY_STRUCTURE</code></td>
+<td>falta/desorden/duplicado/título incorrecto/sección extra/sección vacía; <code>$0</code> inválido; falta <code>ARQX</code>/<code>IDN</code>; falta <code>PRF</code>/<code>SKL</code>/<code>KNW</code> esperado; <code>dominio</code> presente</td>
+</tr>
+<tr>
+<td><code>IDENTITY_SIGIL_UNDECLARED</code></td>
+<td>sigilo usado sin contrato/glosario en <code>$0</code></td>
+</tr>
+<tr>
+<td><code>IDENTITY_LANGUAGE</code></td>
+<td>prosa española fuera de literales citables/allowlist</td>
+</tr>
+<tr>
+<td><code>IDENTITY_BUDGET</code></td>
+<td>&gt;12 288 bytes o &gt;200 líneas</td>
+</tr>
+<tr>
+<td><code>IDENTITY_CODEC_INVALID</code></td>
+<td>CODEC-CORTEX o <code>cortex.verify</code> de ArqUX inválido</td>
+</tr>
+<tr>
+<td><code>IDENTITY_PROHIBITED</code></td>
+<td>ruta personal absoluta, clave privada o token literal</td>
+</tr>
+</tbody>
+</table>
+<p>La compuerta corre sobre las 7 identidades empaquetadas y vectores
+conformes/no conformes; la suite completa y <code>tests/test_template_validation.py</code>
+también deben pasar.</p>
+<hr />
+<h2 id="9-integracion-y-relacion-con-otros-niveles">9. Integración y relación con otros niveles</h2>
+<ul>
+<li><strong>Nivel 0 — kernel:</strong> <code>AGENTS.md</code> (inmutable), instancia la skill canónica.</li>
+<li><strong>Nivel 1 — identidad:</strong> este canon; define quién es el agente.</li>
+<li><strong>Nivel 2 — skills:</strong> <code>SKILL-CORTEX 1.1</code> (habilidad-canon.md); define
+  procedimientos/dominios.</li>
+<li><strong>Brain — proyecto:</strong> conocimiento y lecciones (<code>cerebro-canon.md</code>); recibe
+  <code>identity.record</code> y alimenta elevaciones.</li>
+</ul>
+<p>La identidad no duplica doctrina de skills ni almacena conocimiento del
+proyecto; cada capa tiene un dueño.</p>
+<hr />
+<h2 id="10-justificacion-por-regla">10. Justificación por regla</h2>
+<table>
+<thead>
+<tr>
+<th>Regla</th>
+<th>Justificación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layout fijo <code>$0</code>–<code>$8</code></td>
+<td>homogeneidad estructural y comparabilidad; elimina variantes A/B</td>
+</tr>
+<tr>
+<td><code>$0</code> autosuficiente</td>
+<td>la identidad se copia sola y debe resolver sus sigilos</td>
+</tr>
+<tr>
+<td><code>PRF:profile</code> en <code>$7</code></td>
+<td>separa personalización/eficiencia del núcleo inmutable</td>
+</tr>
+<tr>
+<td><code>KNW</code> sin <code>dominio</code></td>
+<td>elimina duplicación (<code>dominio == content</code>) y fuente de drift</td>
+</tr>
+<tr>
+<td><code>SKL:learning_policy</code></td>
+<td>hace explícito el aprendizaje evolutivo y la aprobación humana</td>
+</tr>
+<tr>
+<td>Inglés en prosa</td>
+<td><code>AXM:agent_lang</code> y interoperabilidad; el idioma de interacción es dato (<code>PRF</code>)</td>
+</tr>
+<tr>
+<td>Presupuesto 12 KiB/200 líneas</td>
+<td>identidad cargada en boot; controla contexto y deriva</td>
+</tr>
+<tr>
+<td><code>AXM</code>/<code>LIM</code> solo por <code>identity.elevate</code></td>
+<td>aprendizaje conductual trazable y aprobado</td>
+</tr>
+<tr>
+<td>Paridad paquete/workspace</td>
+<td>evita que el runtime ejecute un contrato distinto al empaquetado</td>
+</tr>
+<tr>
+<td>Copia previa y map sin pérdida</td>
+<td>la migración no puede cambiar conducta por accidente</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="11-referencias">11. Referencias</h2>
+<ul>
+<li><code>docs/es/especificacion/habilidad-canon.md</code> — SKILL-CORTEX 1.1 (GRADIENT-9)</li>
+<li><code>docs/es/especificacion/cerebro-canon.md</code> — secciones del brain</li>
+<li><code>docs/es/especificacion/aprendizaje.md</code> — router y elevación</li>
+<li><code>src/arqux/templates/identity.cortex</code> — plantilla oficial</li>
+<li><code>tests/test_identity_cortex_conformance.py</code> — compuerta ejecutable</li>
+</ul>
+<!-- DOC-FOOT -->
+<hr>
+<p align="center"><sub>ArqUX 1.1.0 · verificado 2026-12-23 · <a href="/es/referencia/">índice de documentación</a></sub></p>
+<!-- /DOC-FOOT --></div><nav class="docs-prevnext" data-pagefind-ignore aria-label="Documentos"><a class="docs-prev" href="/es/referencia/especificacion/habilidad-canon/"><small>Anterior</small><span>Canon — SKILL-CORTEX 1.1 (skills/.skill.md)</span></a><a class="docs-next" href="/es/referencia/especificacion/meta-cerebro-canon/"><small>Siguiente</small><span>Canon — meta-brain.cortex (Nivel 3 / META-BRAIN del workspace)</span></a></nav></article><aside class="docs-toc" data-pagefind-ignore><details class="docs-toc-details" open><summary>En esta página</summary><nav aria-label="En esta página"><ol class="docs-toc-list"><li class="toc-l2"><a href="#1-definicion-y-nivel">1. Definición y nivel</a></li><li class="toc-l2"><a href="#2-layout-canonico-identity-cortex-8-secciones">2. Layout canónico — IDENTITY-CORTEX (8 secciones)</a></li><li class="toc-l2"><a href="#3-contratos-de-campos">3. Contratos de campos</a></li><li class="toc-l3"><a href="#31-0-glosario-autosuficiente">3.1 $0 — glosario autosuficiente</a></li><li class="toc-l3"><a href="#32-1-identity">3.2 $1 IDENTITY</a></li><li class="toc-l3"><a href="#33-2-purpose-3-axioms-4-limits">3.3 $2 PURPOSE, $3 AXIOMS, $4 LIMITS</a></li><li class="toc-l3"><a href="#34-5-capabilities">3.4 $5 CAPABILITIES</a></li><li class="toc-l3"><a href="#35-6-learning">3.5 $6 LEARNING</a></li><li class="toc-l3"><a href="#36-7-personalization">3.6 $7 PERSONALIZATION</a></li><li class="toc-l3"><a href="#37-8-validation">3.7 $8 VALIDATION</a></li><li class="toc-l2"><a href="#4-idioma-presupuesto-y-contenido-prohibido">4. Idioma, presupuesto y contenido prohibido</a></li><li class="toc-l2"><a href="#5-aprendizaje-evolutivo-y-elevacion">5. Aprendizaje evolutivo y elevación</a></li><li class="toc-l2"><a href="#6-alta-edicion-y-gobernanza-de-escritura">6. Alta, edición y gobernanza de escritura</a></li><li class="toc-l2"><a href="#7-migracion-y-preservacion">7. Migración y preservación</a></li><li class="toc-l2"><a href="#8-conformidad-ejecutable">8. Conformidad ejecutable</a></li><li class="toc-l2"><a href="#9-integracion-y-relacion-con-otros-niveles">9. Integración y relación con otros niveles</a></li><li class="toc-l2"><a href="#10-justificacion-por-regla">10. Justificación por regla</a></li><li class="toc-l2"><a href="#11-referencias">11. Referencias</a></li></ol></nav></details></aside></div></div><dialog id="docs-search-dialog" class="docs-search-dialog" aria-labelledby="docs-search-title"><div class="docs-search-head"><h2 id="docs-search-title">Buscar en la documentación</h2><button type="button" class="docs-search-close" data-docs-search-close>Cerrar</button></div><div class="docs-search-body"><label class="docs-sr" for="docs-search-input">Buscar en la documentación</label><input type="search" id="docs-search-input" class="docs-search-input" autocomplete="off" spellcheck="false" placeholder="Buscar en la documentación…" aria-controls="docs-search-results" aria-describedby="docs-search-status"><p id="docs-search-status" class="docs-search-status" role="status" aria-live="polite"></p><ul id="docs-search-results" class="docs-search-results" aria-label="Resultados de búsqueda"></ul></div><noscript><p class="docs-search-note">La búsqueda necesita JavaScript; usa el índice de categorías.</p></noscript><p class="docs-search-note">Búsqueda local con Pagefind. Las consultas no salen de tu navegador.</p></dialog><script type="application/json" id="docs-glossary-data">[{"key": "workspace", "term": "workspace", "definition": "Espacio de trabajo gobernado por ArqUX (por defecto ~/arqux-workspace): contiene .arqux/, AGENTS.md y la guía EMPIEZA-AQUI.md."}, {"key": "proyecto", "term": "proyecto", "definition": "Unidad de trabajo del usuario registrada dentro de un workspace; sus datos son privados."}, {"key": "ciclo", "term": "ciclo", "definition": "Periodo de trabajo con propósito, alcance, objetivos y puntos de control."}, {"key": "blueprint", "term": "blueprint", "definition": "Plan detallado de una iniciativa: contexto, diseño, tareas, criterios de aceptación y riesgos."}, {"key": "brain", "term": "brain", "definition": "Archivo CORTEX del proyecto (brain.cortex) con foco, objetivos, decisiones, lecciones y sesiones; se lee y escribe por handlers."}, {"key": "evidencia", "term": "evidencia", "definition": "Registro verificable de decisiones, tareas y auditorías que demuestra qué ocurrió."}, {"key": "sesion", "term": "sesión", "definition": "Unidad de trabajo de un agente con contexto, timelog y cierre registrado."}, {"key": "timelog", "term": "timelog", "definition": "Registro nativo de bloques de actividad de una sesión."}, {"key": "skill", "term": "skill", "definition": "Módulo reutilizable de conocimiento y procedimiento (.arqux/skills)."}, {"key": "handler", "term": "handler", "definition": "Operación MCP/CLI que lee o modifica estado gobernado."}, {"key": "mcp", "term": "MCP", "definition": "Model Context Protocol: canal estándar para que un agente use los handlers de ArqUX; es opcional (Nivel 1 = archivos y terminal)."}, {"key": "identidad", "term": "identidad", "definition": "Actor con nombre del catálogo (alfred, jarvis, heimdall, seshat) que firma las operaciones."}, {"key": "rol", "term": "rol", "definition": "governor, executor o auditor; limita las operaciones que puede solicitar un actor."}, {"key": "gobernador", "term": "gobernador", "definition": "Rol que puede registrar proyectos y aprobar cambios de gobierno."}, {"key": "ficha", "term": "ficha", "definition": "Documento reutilizable que resume fuentes, decisión, motivo y pendiente de una tarea."}]</script></main><footer class="wrap"><a href="/es/personal/">ArqUX · Edición personal</a><a href="https://github.com/FidelErnesto03/arqux/blob/18abadec0f0546b91b5c1208ac6b517607900628/LICENSE" target="_blank" rel="noopener">Código abierto · Apache 2.0</a><a href="/es/ediciones/">Ediciones</a><a href="/es/versiones/">Versiones</a><p class="brandsig">Audit. Replay. Query. · Tus archivos de proyecto se guardan localmente. Revisa qué datos compartes con tu herramienta de IA.</p></footer><div role="status" id="notice"></div></body></html>

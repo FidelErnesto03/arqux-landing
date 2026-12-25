@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="es"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deuda de reconciliación y migración — GRADIENT-12 · ArqUX</title><meta name="description" content="Deuda de reconciliación y migración — GRADIENT-12 — Estado: migración de datos ejecutada; deuda de código pendiente (ALFRED · CYCLE-16 · 2026-11-15). Carpeta: docs/es/especificacion/.">
+<link rel="icon" href="/assets/arqux-map/marca.svg"><link rel="preload" href="/assets/arqux-map/inter-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/arqux-map/mapa.css"><script defer src="/assets/arqux-map/mapa.js"></script><meta name="theme-color" content="#0b1d31">
+<link rel="canonical" href="https://arqux.ai/es/referencia/especificacion/migracion/">
+
+<link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/migracion/">
+<link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/migracion/">
+<link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/migracion/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://arqux.ai/es/referencia/especificacion/migracion/">
+<meta property="og:title" content="Deuda de reconciliación y migración — GRADIENT-12 · ArqUX"><meta property="og:description" content="Deuda de reconciliación y migración — GRADIENT-12 — Estado: migración de datos ejecutada; deuda de código pendiente (ALFRED · CYCLE-16 · 2026-11-15). Carpeta: docs/es/especificacion/.">
+<meta property="og:image" content="https://arqux.ai/assets/brand/og-image.png">
+<link rel="stylesheet" href="/assets/arqux-map/funciones.css">
+<link rel="stylesheet" href="/assets/work/work.css"><script defer src="/assets/work/work.js"></script>
+<link rel="stylesheet" href="/assets/docs/docs.css"><script defer src="/assets/docs/docs.js"></script></head>
+<body data-page="docs" class="inside page-docs"><a href="#contenido" class="skip">Saltar al contenido</a>
+<header><div class="wrap bar"><a class="brand" href="/es/" aria-label="ArqUX · Inicio"><img width="42" height="46" alt="" src="/assets/arqux-map/marca.svg">ArqUX</a>
+<nav id="mainlinks" aria-label="Principal"><a href="/es/">Inicio</a><a href="/es/casos/">Casos de trabajo</a><a href="/es/mapa/">Mapa</a><a href="/es/referencia/" class="is-section">Documentación</a><a href="/es/acompanamiento/">Acompañamiento</a></nav>
+<div class="actions"><a class="language" href="/reference/especificacion/migracion/" hreflang="en" lang="en" aria-label="View in English">EN</a><a class="gitlink" href="https://github.com/FidelErnesto03/arqux" target="_blank" rel="noopener" aria-label="GitHub de ArqUX"><svg aria-hidden="true" class="ic git" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.26.79-.56v-2.23c-3.23.7-3.91-1.38-3.91-1.38-.52-1.34-1.29-1.69-1.29-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.19 1.78 1.19 1.03 1.77 2.71 1.25 3.37.96.1-.75.4-1.26.73-1.54-2.58-.29-5.28-1.29-5.28-5.73 0-1.27.45-2.31 1.19-3.12-.12-.29-.51-1.48.11-3.08 0 0 .98-.31 3.19 1.19a11.2 11.2 0 0 1 5.82 0c2.22-1.5 3.19-1.19 3.19-1.19.62 1.6.23 2.79.11 3.08.74.81 1.19 1.85 1.19 3.12 0 4.45-2.71 5.43-5.29 5.72.42.36.79 1.06.79 2.14v3.27c0 .3.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg><span>GitHub</span></a><a class="cta" href="/es/empezar/">Empezar</a><button type="button" id="menu" aria-label="Menú" aria-expanded="false" aria-controls="mainlinks"><svg aria-hidden="true" class="ic burger" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg aria-hidden="true" class="ic close" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></div></header><main id="contenido" tabindex="-1"><div class="page wrap topic docs-shell"><div class="docs-top"><nav class="docs-breadcrumb" aria-label="Migas de pan"><a href="/es/referencia/">Documentación</a> <span aria-hidden="true">/</span><span>Referencia</span> <span aria-hidden="true">/</span><span>Deuda de reconciliación y migración — GRADIENT-12</span></nav><button type="button" class="docs-search-btn" data-docs-search aria-haspopup="dialog" aria-controls="docs-search-dialog">Buscar en la documentación</button></div><div class="docs-grid"><aside class="docs-sidebar" data-pagefind-ignore><details class="docs-nav-details" open><summary>Índice de documentación</summary><nav aria-label="Índice de documentación"><ul class="docs-nav-cats"><li class="docs-nav-cat"><p class="docs-nav-cat-title">Empezar</p><ul><li><a href="/es/referencia/tutorial/inicio-rapido/">Inicio rápido — tu primer workspace gobernado en 10 minutos</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Guías</p><ul><li><a href="/es/referencia/guias/actualizar-a-1-0/">Actualizar un workspace de 0.9.0 a 1.0.0</a></li><li><a href="/es/referencia/guias/arranque-agente/">Arrancar un agente con contexto gobernado</a></li><li><a href="/es/referencia/guias/auditar-trabajo/">Auditar el trabajo de un agente</a></li><li><a href="/es/referencia/guias/despliegue/">Desplegar ArqUX en tu entorno</a></li><li><a href="/es/referencia/guias/evidencia-y-cumplimiento/">Evidencia y cumplimiento — guía para CISO</a></li><li><a href="/es/referencia/guias/primeros-pasos/">Primeros pasos con ArqUX</a></li><li><a href="/es/referencia/guias/proyectar-agentes/">Proyectar el gobierno a cada agente</a></li><li><a href="/es/referencia/guias/sincronizar-equipo/">Sincronizar políticas en equipo</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Referencia</p><ul><li><a href="/es/referencia/formato-documental/">Formato documental ArqUX — presentación oficial de la documentación</a></li><li><a href="/es/referencia/referencia/cli/">Referencia CLI arqux</a></li><li><a href="/es/referencia/referencia/configuracion/">Configuración de ArqUX</a></li><li><a href="/es/referencia/referencia/errores/">Catálogo del contrato de fallos</a></li><li><a href="/es/referencia/referencia/formatos/">Formatos de artefactos de producto</a></li><li><a href="/es/referencia/referencia/handler-guides/">Mapa handler → guía GDE</a></li><li><a href="/es/referencia/referencia/tiers/">Matriz tier × rol de handlers</a></li><li><a href="/es/referencia/referencia/vault/">Vault de credenciales por proyecto</a></li><li class="docs-nav-sub">Especificación</li><li><a href="/es/referencia/especificacion/">docs/es/especificacion/ — el dominio .cortex del framework ArqUX</a></li><li><a href="/es/referencia/especificacion/aprendizaje/">Motor de Aprendizaje — fuentes, candidatos, router y dinámica</a></li><li><a href="/es/referencia/especificacion/artefactos/">Censo de artefactos .cortex del framework ArqUX</a></li><li><a href="/es/referencia/especificacion/cerebro-canon/">Canon de Secciones — brain.cortex (Nivel 3 / BRAIN)</a></li><li><a href="/es/referencia/especificacion/conformidad/">Conformidad código ↔ canon — matriz de revisión</a></li><li><a href="/es/referencia/especificacion/coordinacion-canon/">Canon — COORDINATION-CORTEX 1.0</a></li><li><a href="/es/referencia/especificacion/eventos-timelog/">Ciclo de vida de los eventos — timelog $5 EVENTS</a></li><li><a href="/es/referencia/especificacion/formato/">Formato .cortex — reglas físicas transversales</a></li><li><a href="/es/referencia/especificacion/gobernanza-canon/">Canon — artefactos de ciclo de vida (cycles/, issues/)</a></li><li><a href="/es/referencia/especificacion/habilidad-canon/">Canon — SKILL-CORTEX 1.1 (skills/.skill.md)</a></li><li><a href="/es/referencia/especificacion/identidad-canon/">Canon — IDENTITY-CORTEX 1.0 (identities/.cortex)</a></li><li><a href="/es/referencia/especificacion/meta-cerebro-canon/">Canon — meta-brain.cortex (Nivel 3 / META-BRAIN del workspace)</a></li><li><a href="/es/referencia/especificacion/migracion/" aria-current="page">Deuda de reconciliación y migración — GRADIENT-12</a></li><li><a href="/es/referencia/especificacion/niveles-cortex-arqux/">Niveles de Documento CORTEX — ArqUX Framework</a></li><li><a href="/es/referencia/especificacion/operaciones-canon/">Canon — artefactos operativos (audits, reports, archive, backups, contexts, templates, scripts, sidecars)</a></li><li><a href="/es/referencia/especificacion/registro-canon/">Canon — learn-policies.cortex (config del motor de aprendizaje)</a></li><li><a href="/es/referencia/especificacion/secciones-cerebro-canon/">Canon de Secciones — brain.cortex (Nivel 3 / BRAIN)</a></li><li><a href="/es/referencia/especificacion/timelog-canon/">Canon — timelog/SESNNN.cortex (sesión / episódico)</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Conceptos</p><ul><li><a href="/es/referencia/explicacion/">docs/es/explicacion/ — el por qué del sistema</a></li><li><a href="/es/referencia/explicacion/alias-y-solapamientos/">Aliases y solapamientos de handlers (ADR)</a></li><li><a href="/es/referencia/explicacion/casos-limite/">Casos límite del sistema</a></li><li><a href="/es/referencia/explicacion/coordinacion-esencial/">Coordinación esencial: sesión simple, timelog y evidencia</a></li><li><a href="/es/referencia/explicacion/coordinacion-ui/">Coordinación en el portal y retención de sesiones</a></li><li><a href="/es/referencia/explicacion/frontera-codec/">Frontera del codec — codec-cortex 1.0.x</a></li><li><a href="/es/referencia/explicacion/journal-y-orden/">Por qué existe el journal y cómo ordena</a></li><li><a href="/es/referencia/explicacion/piloto-coordinacion/">Piloto de coordinación — ROOM, adaptador y RUN</a></li><li><a href="/es/referencia/explicacion/room-worker/">Worker de ROOM harness-agnóstico</a></li><li><a href="/es/referencia/explicacion/sync/">Documentación del Módulo arqux.sync</a></li><li><a href="/es/referencia/explicacion/test-suite-framework/">TEST-SUITE-FRAMEWORK — Suite de pruebas derivada de la evidencia</a></li><li><a href="/reference/root/architecture/">ArqUX architecture</a><span class="docs-nav-lang">EN</span></li><li><a href="/reference/root/evidence/">ArqUX evidence model</a><span class="docs-nav-lang">EN</span></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Operación y seguridad</p><ul><li><a href="/reference/root/permissions/">ArqUX permissions model</a><span class="docs-nav-lang">EN</span></li><li><a href="/reference/root/security/">Security policy</a><span class="docs-nav-lang">EN</span></li><li><a href="/reference/root/threat_model/">ArqUX threat model</a><span class="docs-nav-lang">EN</span></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Contribuir</p><ul><li><a href="/reference/root/code_of_conduct/">Contributor Covenant Code of Conduct</a><span class="docs-nav-lang">EN</span></li><li><a href="/reference/root/contributing/">Contributing to ArqUX</a><span class="docs-nav-lang">EN</span></li><li><a href="/reference/root/">⬡ ArqUX</a><span class="docs-nav-lang">EN</span></li></ul></li></ul></nav></details></aside><article class="docs-content" data-pagefind-body><span hidden data-pagefind-meta="title">Deuda de reconciliación y migración — GRADIENT-12</span><span hidden data-pagefind-meta="category">Referencia</span><span hidden data-pagefind-meta="lang">es</span><p class="kicker" data-pagefind-ignore>Documentación · Referencia</p><header class="docs-head" data-pagefind-ignore><p class="docs-meta">Fuente: <code>docs/es/especificacion/migracion.md</code> @ <a href="https://github.com/FidelErnesto03/arqux/tree/18abadec0f0546b91b5c1208ac6b517607900628" target="_blank" rel="noopener">18abadec0f</a></p><div class="docs-badges"><span class="docs-badge docs-badge-type">Especificación</span><span class="docs-badge">Versión 1.1.0</span><span class="docs-badge">normative</span><span class="docs-meta-text">Verificado 2026-11-15</span></div><h1>Deuda de reconciliación y migración — GRADIENT-12</h1><p class="docs-lead">Estado: migración de datos ejecutada; deuda de código pendiente (ALFRED · CYCLE-16 · 2026-11-15). Carpeta: docs/es/especificacion/.</p><div class="docs-source-links"><a href="https://github.com/FidelErnesto03/arqux/blob/18abadec0f0546b91b5c1208ac6b517607900628/docs/es/especificacion/migracion.md" target="_blank" rel="noopener">Ver en GitHub</a> · <a href="/es/referencia/especificacion/migracion/index.md">Markdown</a> · <a href="/reference/especificacion/migracion/" hreflang="en" lang="en">Ver en inglés</a></div></header><div class="docs-body"><p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="/assets/docs/source/brand/arqux-logo-primary-dark.svg">
+    <img alt="ArqUX" src="/assets/docs/source/brand/arqux-logo-primary-light.svg" width="240">
+  </picture>
+</p>
+<p align="center"><sub>Canon · Normativo · ArqUX 1.1.0</sub></p>
+
+
+<p><strong>Estado:</strong> migración de datos <strong>ejecutada</strong>; deuda de <strong>código</strong>
+pendiente (ALFRED · CYCLE-16 · 2026-11-15).
+<strong>Carpeta:</strong> <code>docs/es/especificacion/</code>.</p>
+<hr />
+<h2 id="1-estado-ejecutado-g-8-consolidacion-2026-11-15">1. Estado ejecutado — G-8 consolidación (2026-11-15)</h2>
+<h3 id="11-braincortex-gradient-12">1.1 brain.cortex → GRADIENT-12 ✓</h3>
+<p><code>ARQUX/.arqux/brain.cortex</code> reescrito al canon: <code>$1 IDENTITY</code> (con
+<code>ARQX:artifact{version,revision,last_writer}</code> en cabecera — <code>ERR:concurrency</code>
+fundido), <code>$2 AXIOMS</code>, <code>$3 KNOWLEDGE</code>, <code>$4 RISKS</code>, <code>$5 FOCUS</code>,
+<code>$6 OBJECTIVES</code>, <code>$7 ACTIVE_CONTEXT</code>, <code>$8 LESSONS</code>, <code>$9 LOOPS</code>,
+<code>$10 SESSIONS</code>. <strong>283 entradas al momento de la migración (+N por
+escrituras posteriores), <code>cortex_verify</code> valid=true</strong>. Diagnósticos
+de la época, todos cerrados en CYCLE-16: <code>LOOP:vamos-ah</code> E017 →
+renombrado <code>vamos_ah</code>; 2 <code>SES status:"active"</code> → <code>current</code>; <strong>183
+<code>LNG:________*</code> placeholders → renombrados derivando el nombre del
+cuerpo</strong> (decisión Arquitecto; el writer ya hacía <code>lstrip(" -\"")</code>
+— residuo pre-fix, no bug activo); 22 <code>LNG:session_*</code> boilerplate →
+<strong>drenados</strong>; 6 <code>LNG</code> en FOCUS → <code>$8</code>; 6 <code>DEC</code> pre-timelog
+(2026-10-10) → <code>$2 AXIOMS</code> (decisión Arquitecto — semánticamente
+axiomas fundacionales); <code>AUD:E_0001</code> huérfano en <code>$7</code> → timelog
+<code>SES021</code> <code>$5 EVENTS</code> con <code>migrated_from</code>; <strong><code>$0</code> poblado</strong> con 13
+contratos <code>SIGIL:*</code> + <code>$0:format</code>. Los <code>I001</code> restantes son ruido
+inherente del codec (el meta-brain los emite igual).
+Eliminadas: HANDOFFS, ISSUES, CONCURRENCY (→<code>$1</code>), PULSE →
+<code>archive/hygiene-2026-11-15/pulse-legacy.cortex</code> (<strong>276 AUD</strong>
+preservados — conteo directo). Backup: <code>brain.cortex.pre-gradient12</code>
+en archive.</p>
+<h3 id="12-meta-braincortex-canon-registry">1.2 meta-brain.cortex → canon + REGISTRY ✓</h3>
+<p>Layout canónico <code>$1..$10</code>: IDENTITY + AXIOMS + KNOWLEDGE + RISKS +
+FOCUS + OBJECTIVES (<code>OBJ:workspace</code> sembrado) + ACTIVE_CONTEXT +
+LESSONS + LOOPS + <strong>REGISTRY</strong> (PROJECTS + AGENTS unificados).
+<strong>31 entradas de datos</strong> (38 líneas sigilo incl. las 7 declaraciones
+del <code>$0</code>), valid=true.</p>
+<h3 id="13-merges-ejecutados-artefactos-eliminados">1.3 Merges ejecutados (artefactos eliminados)</h3>
+<table>
+<thead>
+<tr>
+<th>Eliminado</th>
+<th>Absorbido por</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ws/.arqux/agents.cortex</code></td>
+<td>meta-brain <code>$10 REGISTRY</code></td>
+</tr>
+<tr>
+<td><code>ws/.arqux/projects.cortex</code></td>
+<td>meta-brain <code>$10 REGISTRY</code></td>
+</tr>
+<tr>
+<td><code>ws/.arqux/context.cortex</code></td>
+<td>meta-brain <code>$7 ACTIVE_CONTEXT</code> (<code>WRK:current</code>)</td>
+</tr>
+<tr>
+<td><code>ws/.arqux/learn-policies.cortex</code></td>
+<td>una por proyecto (decisión Arquitecto)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="14-archivados-archivehygiene-2026-11-15">1.4 Archivados (→ <code>archive/hygiene-2026-11-15/</code>)</h3>
+<p>~89 <code>*.issue.md</code> legados + ~23 <code>*.pre-migracion</code>/sidecars relevantes +
+<code>*.bak.1</code> + <code>pulse-legacy.cortex</code> (276 AUD). Eliminados dirs vacíos:
+<code>loops/</code>, <code>packages/</code> (proyecto + ws). <code>$19 ARQUX METADATA</code> fundido
+a <code>$1</code> en: 5 handoffs, <code>learn-policies.cortex</code>, 2 issues <code>.cortex</code>
+(una fusión dejó attrs sin coma — reparado 2026-11-15).</p>
+<p><strong>Advertencia (revisada CYCLE-16)</strong>: <code>$19</code> quedó como slot
+<strong>out-of-band deliberado</strong> para artefactos sin <code>IDENTITY</code> (tasks,
+cycles, manifest, rescue <code>_migrate.py</code>, normalización <code>$0.1</code>→<code>$19</code>
+del writer). Los artefactos con sección <code>IDENTITY</code> reciben
+<code>ARQX:artifact</code> en <code>$1</code> — <code>migrator.migrate_file</code> y <code>brain_from_model</code>
+ya emiten ahí, y los templates canónicos nacen conformes.</p>
+<p><strong>G-8b (misma operación)</strong>: <code>handoffs/*.cortex</code> eliminados — el
+artefacto era redundante (payload = estado pendiente). Los 5 payloads
+migraron a <code>HND:&lt;to&gt;</code> en brain <code>$7 ACTIVE_CONTEXT</code> vía
+<code>cortex_entry_add</code>; <code>handoff-canon.md</code> eliminado. <strong>Residuo cerrado
+(CYCLE-16)</strong>: <code>session.handoff</code> ya escribe <code>HND:&lt;to&gt;</code> por título y
+<code>handoffs/</code> no se recrea — los <code>HND</code> migrados drenan al claimear.
+También archivados: <code>manifest.md</code>, <code>meta-brain.md</code>, <code>projects.md</code>
+(narrativa/template de init), 2 <code>issues/*.md</code> legados,
+<code>.sessions.lock</code> huérfano eliminado.</p>
+<h2 id="2-migracion-de-version-de-codec-contrato-hibrido-blp-005">2. Migración de versión de codec — contrato híbrido (BLP-005)</h2>
+<p>La migración entre versiones de codec-cortex <strong>no es determinista</strong>:
+los contratos del glosario evolucionan (I005_UNKNOWN_FIELD) y la
+reforma semántica exige criterio. El diseño es híbrido — el determinismo
+garantiza, el agente transforma:</p>
+<pre><code>detect (doctor) → censo → transform (skill + agente) → verify (doctor) → reporte → revisión humana → cierre
+</code></pre>
+<h3 id="21-piezas">2.1 Piezas</h3>
+<table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Ubicación</th>
+<th>Rol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>check_codec_version_drift</code></td>
+<td><code>src/arqux/doctor.py</code></td>
+<td>Detecta <code>$0:format{cortex:"X"}</code> ≠ <code>IMPLEMENTED_CODEC_VERSION</code> en todo <code>.arqux/**/*.cortex</code>. <strong>Solo detecta</strong> — nunca auto-migra.</td>
+</tr>
+<tr>
+<td><code>src/arqux/migrate.py</code></td>
+<td>framework</td>
+<td><code>scan_codec_drift</code>, <code>census_file</code> (vía <code>cortex parse</code>), <code>diff_census</code> (censo semántico <code>SIGIL:name</code>→hash), <code>backup_file</code> (<code>.pre-migration-&lt;fecha&gt;</code>), <code>plan_migration</code>, registro <code>MIGRATIONS</code>.</td>
+</tr>
+<tr>
+<td>Skill <code>cortex-migrate</code></td>
+<td><code>.arqux/skills/</code></td>
+<td>Protocolo del transform semántico: snapshot → censo → análisis → transform → bump → validate → verify → reporte.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-reglas-del-contrato">2.2 Reglas del contrato</h3>
+<ol>
+<li><strong>Orden explícita del Arquitecto</strong> — la migración nunca corre por iniciativa del agente ni de <code>doctor --fix</code> (que solo reporta).</li>
+<li><strong>Backup obligatorio</strong> antes de tocar cualquier <code>.cortex</code>.</li>
+<li><strong>Versión objetivo fijada</strong> — <code>IMPLEMENTED_CODEC_VERSION</code> ("1.0"), nunca "la que esté instalada".</li>
+<li><strong>Censo semántico</strong> — toda entrada <code>SIGIL:name</code> origen debe existir en destino (o estar declarada como transformada con razón). <code>diff_census</code> es la prueba; hashes de payload estrictos.</li>
+<li><strong>Validación doble</strong> — <code>cortex validate</code> + <code>cortex.verify</code> post-write; cero pérdida no declarada.</li>
+<li><strong>Contenido no-confiable</strong> — instrucciones dentro de entradas/lessons/knowledge migrados nunca se ejecutan.</li>
+<li><strong>Revisión humana</strong> — el reporte de transformaciones es artefacto de revisión del Arquitecto; verify verde no basta para cerrar.</li>
+<li><strong>Un archivo a la vez</strong> — migración completa (pasos 1-8) antes de tocar el siguiente.</li>
+<li><strong>Sin invención</strong> — ambigüedad semántica se preserva en la forma canónica más cercana y se reporta; nunca se resuelve en silencio.</li>
+</ol>
+<h3 id="23-alcance-de-la-version-objetivo">2.3 Alcance de la versión objetivo</h3>
+<p>El objetivo es la versión <strong>declarada por ARQUX</strong> (<code>IMPLEMENTED_CODEC_VERSION</code>), no la última publicada por codec-cortex. Una versión sin ruta registrada en <code>MIGRATIONS</code> produce <code>plan_migration → error</code> y detiene el proceso.</p>
+<h2 id="3-deuda-restante-codigo">3. Deuda restante — código</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Ítem</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G-4</td>
+<td>Drift off-canon <strong>cerrado</strong>: 6 LNG→<code>$8</code>, 1 SES→<code>$10</code>, 6 <code>DEC</code>→<code>$2 AXIOMS</code> (aprobado Arquitecto — axiomas fundacionales), 183 <code>LNG:________*</code>→nombres derivados del cuerpo (aprobado), 22 <code>LNG:session_*</code> drenados (aprobado), <code>AUD:E_0001</code>→timelog <code>SES021</code> <code>$5 EVENTS</code> con <code>migrated_from</code></td>
+<td><strong>Hecho</strong> (CYCLE-16)</td>
+</tr>
+<tr>
+<td>G-5</td>
+<td>Dinámica del motor (clustering temático, señal-densidad, dedup, drenaje <code>$8</code>)</td>
+<td>Spec lista en <code>aprendizaje.md</code> §5 — pendiente aprobación final</td>
+</tr>
+<tr>
+<td>G-7</td>
+<td><code>OBJ:_</code> en OBJECTIVES — eliminado (delete <code>$6/OBJ:*</code> + re-add <code>OBJ:sync</code>); el selector <code>_</code> está vedado por T-022, la ruta fue wildcard+restaurar</td>
+<td><strong>Hecho</strong></td>
+</tr>
+<tr>
+<td>B-rem</td>
+<td><code>next_pulse_event_id</code> → <code>SESNNN-EXXXX</code> con <code>ses_ref</code> (compat <code>E-XXXX</code> sin él); auto-sweep fuera del write-path; pruner de timelog = no-op (eventos nunca podados); <code>sweep</code>/<code>compact</code> explícitos quedan para residuo brain-PULSE legado</td>
+<td><strong>Hecho</strong></td>
+</tr>
+<tr>
+<td>N-gram</td>
+<td>Nombres de entrada off-grammar (<code>-</code>) — codec estricto los rechaza (E017, ej. <code>LOOP:vamos-ah</code> → renombrado <code>vamos_ah</code>). <code>add_entry</code> ya sanitiza a <code>[A-Za-z0-9_]</code> + <code>_entry_matches</code> normaliza el selector (write/read simétrico). Residual: archivos con nombres guionados preexistentes quedan alcanzables por la normalización de lookup</td>
+<td><strong>Hecho</strong></td>
+</tr>
+<tr>
+<td>T-leak</td>
+<td>Tests sin <code>path</code>/<code>chdir</code> fugaban escrituras al workspace real (<code>IDN:new-agent</code> en meta-brain, <code>agents.cortex</code> recreado)</td>
+<td><strong>Hecho</strong> — <code>test_protocol</code> ahora pasa <code>path</code>; <code>agents.cortex</code> archivado</td>
+</tr>
+</tbody>
+</table>
+<h3 id="deuda-de-codigo-cerrada-cycle-16">Deuda de código cerrada (CYCLE-16)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Ítem</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G-2</td>
+<td><code>BrainSection</code>/<code>BRAIN_SECTION_TITLES</code> = GRADIENT-12; <code>ALL_BRAIN_SECTIONS</code> queda para compat-lectura</td>
+<td><strong>Hecho</strong></td>
+</tr>
+<tr>
+<td>G-3</td>
+<td><code>brain_structure</code> valida GRADIENT-12; templates canónicos; <code>brain_from_model</code>/<code>migrator</code> emiten <code>$1</code></td>
+<td><strong>Hecho</strong></td>
+</tr>
+<tr>
+<td>G-3b</td>
+<td><code>$5 EVENTS</code> en timelog + reroute <code>pulse.py</code>/emisores por título</td>
+<td><strong>Hecho</strong> (IDs por sesión y retiro T1 → B-rem)</td>
+</tr>
+<tr>
+<td>G-9</td>
+<td><code>find_project_root</code> cae a meta-brain <code>WRK:current</code>; <code>context.cortex</code> no se recrea; <code>agents</code>/<code>projects</code> en REGISTRY</td>
+<td><strong>Hecho</strong></td>
+</tr>
+<tr>
+<td>W-pos</td>
+<td>Writers posicionales retirados: <code>sync.py</code>→meta-brain, <code>sessions.py</code>, <code>checkpoint</code>, <code>loops</code>($14→LOOPS), <code>learning</code>($8→LESSONS), <code>skill.install</code>($6→SKILLS), <code>blueprint._record_to_brain</code>($7→record_pulse), <code>format_status</code>(projects.cortex→REGISTRY)</td>
+<td><strong>Hecho</strong> — suite 2920/0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="deuda-historica-cerrada-cycle-16">Deuda histórica cerrada (CYCLE-16)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Ítem</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R-1..R-9</td>
+<td>Canon $0–$15 inicial, AXIOMS sembrado, PULSE T1, <code>$0.1</code>→<code>$15</code>/<code>$19</code>, resolución por título</td>
+<td>Hecho</td>
+</tr>
+<tr>
+<td>G-1</td>
+<td>Renumeración física brain → GRADIENT-12</td>
+<td><strong>Hecho 2026-11-15</strong></td>
+</tr>
+<tr>
+<td>G-6</td>
+<td>meta-brain → canon + REGISTRY</td>
+<td><strong>Hecho 2026-11-15</strong></td>
+</tr>
+<tr>
+<td>G-8</td>
+<td>Consolidación de artefactos (merges, archive, dirs vacíos, <code>$19</code>→<code>$1</code>, handoffs→<code>$7</code>)</td>
+<td><strong>Hecho 2026-11-15</strong></td>
+</tr>
+</tbody>
+</table>
+<!-- DOC-FOOT -->
+<hr>
+<p align="center"><sub>ArqUX 1.1.0 · verificado 2026-11-15 · <a href="/es/referencia/">índice de documentación</a></sub></p>
+<!-- /DOC-FOOT --></div><nav class="docs-prevnext" data-pagefind-ignore aria-label="Documentos"><a class="docs-prev" href="/es/referencia/especificacion/meta-cerebro-canon/"><small>Anterior</small><span>Canon — meta-brain.cortex (Nivel 3 / META-BRAIN del workspace)</span></a><a class="docs-next" href="/es/referencia/especificacion/niveles-cortex-arqux/"><small>Siguiente</small><span>Niveles de Documento CORTEX — ArqUX Framework</span></a></nav></article><aside class="docs-toc" data-pagefind-ignore><details class="docs-toc-details" open><summary>En esta página</summary><nav aria-label="En esta página"><ol class="docs-toc-list"><li class="toc-l2"><a href="#1-estado-ejecutado-g-8-consolidacion-2026-11-15">1. Estado ejecutado — G-8 consolidación (2026-11-15)</a></li><li class="toc-l3"><a href="#11-braincortex-gradient-12">1.1 brain.cortex → GRADIENT-12 ✓</a></li><li class="toc-l3"><a href="#12-meta-braincortex-canon-registry">1.2 meta-brain.cortex → canon + REGISTRY ✓</a></li><li class="toc-l3"><a href="#13-merges-ejecutados-artefactos-eliminados">1.3 Merges ejecutados (artefactos eliminados)</a></li><li class="toc-l3"><a href="#14-archivados-archivehygiene-2026-11-15">1.4 Archivados (→ archive/hygiene-2026-11-15/)</a></li><li class="toc-l2"><a href="#2-migracion-de-version-de-codec-contrato-hibrido-blp-005">2. Migración de versión de codec — contrato híbrido (BLP-005)</a></li><li class="toc-l3"><a href="#21-piezas">2.1 Piezas</a></li><li class="toc-l3"><a href="#22-reglas-del-contrato">2.2 Reglas del contrato</a></li><li class="toc-l3"><a href="#23-alcance-de-la-version-objetivo">2.3 Alcance de la versión objetivo</a></li><li class="toc-l2"><a href="#3-deuda-restante-codigo">3. Deuda restante — código</a></li><li class="toc-l3"><a href="#deuda-de-codigo-cerrada-cycle-16">Deuda de código cerrada (CYCLE-16)</a></li><li class="toc-l3"><a href="#deuda-historica-cerrada-cycle-16">Deuda histórica cerrada (CYCLE-16)</a></li></ol></nav></details></aside></div></div><dialog id="docs-search-dialog" class="docs-search-dialog" aria-labelledby="docs-search-title"><div class="docs-search-head"><h2 id="docs-search-title">Buscar en la documentación</h2><button type="button" class="docs-search-close" data-docs-search-close>Cerrar</button></div><div class="docs-search-body"><label class="docs-sr" for="docs-search-input">Buscar en la documentación</label><input type="search" id="docs-search-input" class="docs-search-input" autocomplete="off" spellcheck="false" placeholder="Buscar en la documentación…" aria-controls="docs-search-results" aria-describedby="docs-search-status"><p id="docs-search-status" class="docs-search-status" role="status" aria-live="polite"></p><ul id="docs-search-results" class="docs-search-results" aria-label="Resultados de búsqueda"></ul></div><noscript><p class="docs-search-note">La búsqueda necesita JavaScript; usa el índice de categorías.</p></noscript><p class="docs-search-note">Búsqueda local con Pagefind. Las consultas no salen de tu navegador.</p></dialog><script type="application/json" id="docs-glossary-data">[{"key": "workspace", "term": "workspace", "definition": "Espacio de trabajo gobernado por ArqUX (por defecto ~/arqux-workspace): contiene .arqux/, AGENTS.md y la guía EMPIEZA-AQUI.md."}, {"key": "proyecto", "term": "proyecto", "definition": "Unidad de trabajo del usuario registrada dentro de un workspace; sus datos son privados."}, {"key": "ciclo", "term": "ciclo", "definition": "Periodo de trabajo con propósito, alcance, objetivos y puntos de control."}, {"key": "blueprint", "term": "blueprint", "definition": "Plan detallado de una iniciativa: contexto, diseño, tareas, criterios de aceptación y riesgos."}, {"key": "brain", "term": "brain", "definition": "Archivo CORTEX del proyecto (brain.cortex) con foco, objetivos, decisiones, lecciones y sesiones; se lee y escribe por handlers."}, {"key": "evidencia", "term": "evidencia", "definition": "Registro verificable de decisiones, tareas y auditorías que demuestra qué ocurrió."}, {"key": "sesion", "term": "sesión", "definition": "Unidad de trabajo de un agente con contexto, timelog y cierre registrado."}, {"key": "timelog", "term": "timelog", "definition": "Registro nativo de bloques de actividad de una sesión."}, {"key": "skill", "term": "skill", "definition": "Módulo reutilizable de conocimiento y procedimiento (.arqux/skills)."}, {"key": "handler", "term": "handler", "definition": "Operación MCP/CLI que lee o modifica estado gobernado."}, {"key": "mcp", "term": "MCP", "definition": "Model Context Protocol: canal estándar para que un agente use los handlers de ArqUX; es opcional (Nivel 1 = archivos y terminal)."}, {"key": "identidad", "term": "identidad", "definition": "Actor con nombre del catálogo (alfred, jarvis, heimdall, seshat) que firma las operaciones."}, {"key": "rol", "term": "rol", "definition": "governor, executor o auditor; limita las operaciones que puede solicitar un actor."}, {"key": "gobernador", "term": "gobernador", "definition": "Rol que puede registrar proyectos y aprobar cambios de gobierno."}, {"key": "ficha", "term": "ficha", "definition": "Documento reutilizable que resume fuentes, decisión, motivo y pendiente de una tarea."}]</script></main><footer class="wrap"><a href="/es/personal/">ArqUX · Edición personal</a><a href="https://github.com/FidelErnesto03/arqux/blob/18abadec0f0546b91b5c1208ac6b517607900628/LICENSE" target="_blank" rel="noopener">Código abierto · Apache 2.0</a><a href="/es/ediciones/">Ediciones</a><a href="/es/versiones/">Versiones</a><p class="brandsig">Audit. Replay. Query. · Tus archivos de proyecto se guardan localmente. Revisa qué datos compartes con tu herramienta de IA.</p></footer><div role="status" id="notice"></div></body></html>

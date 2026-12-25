@@ -6,16 +6,26 @@ import sys,csv,xml.etree.ElementTree as ET,json,re,hashlib
 root=Path(sys.argv[1] if len(sys.argv)>1 else Path(__file__).resolve().parent/'dist').resolve()
 def get(p):return (root/p).read_text(encoding='utf-8')
 routes=list(csv.reader(get('tests/fixtures/rutas.csv').splitlines()))[1:]
-assert len(routes)==29
+manifest=json.loads(get('assets/docs/docs-manifest.json'))
+single_routes={r['route'] for r in manifest['single']}
+paired_expected=len(manifest['paired'])
+assert paired_expected==45 and len(manifest['single'])==9 and len(manifest['hubs'])==2
+assert len(routes)==29+paired_expected,(len(routes),paired_expected)
 items={u:(es,en) for _,en,es in routes for u in (en,es)}
-assert len(items)==58
+assert len(items)==2*len(routes)
+assert len(items)+len(single_routes)==157
 host='https://arqux.ai'
+all_urls=set(items)|single_routes
 smap=ET.fromstring(get('sitemap.xml'))
-assert {x.text for x in smap.findall('.//{*}loc')}=={host+v for v in items}
-assert len(smap)==58
+assert {x.text for x in smap.findall('.//{*}loc')}=={host+v for v in all_urls}
+assert len(smap)==len(all_urls)
 for node in smap:
-    es,en=items[node[0].text[len(host):]]
-    assert {q.attrib['hreflang']:q.attrib['href'] for q in node[1:]}==dict(es=host+es,en=host+en,**{'x-default':host+en})
+    loc=node[0].text[len(host):]
+    if loc in items:
+        es,en=items[loc]
+        assert {q.attrib['hreflang']:q.attrib['href'] for q in node[1:]}==dict(es=host+es,en=host+en,**{'x-default':host+en}),(loc,'sitemap alt')
+    else:
+        assert loc in single_routes and len(node)==1,(loc,'sitemap single')
 class Page(HTMLParser):
     def __init__(self,s):
         super().__init__()
@@ -70,6 +80,7 @@ for u,p in docs.items():
         if a.path!=u:inbound.add(a.path)
         if a.path in items:
             assert not a.fragment or a.fragment in docs[a.path].ids,(u,l)
+        elif a.path in single_routes:assert (root/a.path.strip('/')/'index.html').is_file(),(u,l)
         else:assert (root/a.path.lstrip('/')).is_file(),(u,l)
 assert not set(items)-inbound
 analytics=get('assets/arqux-map/analytics.js')
@@ -82,9 +93,9 @@ assert len(list((root/'assets/work').glob('*.svg')))==6
 assert 8+6+6==20 and 16-8-6==2 and 4<6 and 10<14 and 6+8==14
 assert 48-22+8-2==32 and 420+180+300==900 and 900+180==1080
 assert 14*60+40+40==15*60+20 and 15*60+10+40==15*60+50
-print('58 rutas / 29 pares, canónicas, alternos, títulos H1, sitemap, recursos, JSON-LD y '+str(links)+' enlaces internos correctos.')
+print(f'{len(items)} rutas / {len(routes)} pares + {len(single_routes)} docs solo idioma, canónicas, alternos, títulos H1, sitemap, recursos, JSON-LD y {links} enlaces internos correctos.')
 print('12 simulaciones con documentos, dos respuestas y ficha. 6 SVG válidos. Mapa y alias principales presentes.')
-print('Analítica inactiva y sin identificador. Noindex en las 58 rutas. No se comprueban destinos externos.')
+print(f'Analítica inactiva y sin identificador. Noindex en las {len(all_urls)} rutas. No se comprueban destinos externos.')
 
 # ---- v3.1 frame assertions (T-003) ----
 root=Path(sys.argv[1] if len(sys.argv)>1 else Path(__file__).resolve().parent/'dist').resolve()
@@ -93,6 +104,8 @@ for u in items:
     f=root/'index.html' if u=='/' else root/(u.strip('/')+'/index.html')
     pages[u]=f
 pages['/404.html']=root/'404.html'
+for _sr in manifest['single']:
+    pages[_sr['route']]=root/(_sr['route'].strip('/')+'/index.html')
 MAP_CHILD={'/es/indice/','/es/tu/','/es/espacio/','/es/agentes/','/es/definir/','/es/ejecutar/','/es/verificar/','/es/memoria/','/es/sesiones/','/es/proyectos/','/es/caso/','/es/caso/relevo/','/es/caso/prueba/','/topics/','/you/','/workspace/','/agents/','/define/','/execute/','/verify/','/memory/','/sessions/','/projects/','/walkthrough/','/walkthrough/handoff/','/walkthrough/evidence/'}
 case_pages={u for u in items if (u.startswith('/cases/') and u!='/cases/') or (u.startswith('/es/casos/') and u!='/es/casos/')}
 for u,f in pages.items():
@@ -201,3 +214,93 @@ assert 'Not using an AI agent yet?' in pages['/start/'].read_text(encoding='utf-
 assert 'You do not need an AI agent to use ArqUX' in pages['/start/'].read_text(encoding='utf-8') and 'does not recommend or sponsor' in pages['/start/'].read_text(encoding='utf-8')
 assert 'agenthelp' in css and '.agenthelp ol' in css and '.agenthelp-strong' in css
 print('v5.1 agentes: guia para principiantes, criterios y prueba de compatibilidad en 3 pasos OK (sin busquedas Google).')
+
+
+# ---- v6 docs portal (BLP-002) ----
+_dm=json.loads(get('assets/docs/docs-manifest.json'))
+assert _dm['schema']=='arqux-landing-docs-manifest/1'
+assert _dm['commit']=='18abadec0f0546b91b5c1208ac6b517607900628' and len(_dm['commit'])==40
+assert _dm['counts']=={'documents':101,'doc_routes':99,'hub_routes':2,'paired_paths':45,'single_documents':9,'route_rows_csv':74}
+assert len(_dm['files'])==99 and len(_dm['paired'])==45 and len(_dm['single'])==9 and len(_dm['assets'])==2
+assert {r['route'] for r in _dm['single']}==single_routes
+assert set(_dm['hubs'])=={'/es/referencia/','/reference/'}
+assert _dm['pagefind']['version']=='1.6.0'
+for _a in _dm['assets']:
+    _ap=root/_a['route'].lstrip('/')
+    assert _ap.is_file(),('asset missing',_a['route'])
+    assert hashlib.sha256(_ap.read_bytes()).hexdigest()==_a['sha256'],('asset sha',_a['route'])
+_exercise_count=0
+_toc_count=0
+for _f in _dm['files']:
+    _route=_f['route'];_page=root/(_route.strip('/')+'/index.html')
+    assert _page.is_file(),('docs page missing',_route)
+    _raw=root/(_route.strip('/')+'/index.md')
+    assert _raw.is_file(),('raw md missing',_route)
+    assert hashlib.sha256(_raw.read_bytes()).hexdigest()==_f['sha256'],(_route,'raw md sha256')
+    _src=_page.read_text(encoding='utf-8');_pg=Page(_src)
+    assert _pg.no and _pg.lang==_f['lang'],(_route,'noindex/lang')
+    assert _pg.can==[host+_route],(_route,'canonical')
+    if _f['paired']:
+        _en=_route if _f['lang']=='en' else _f['pair_route']
+        _es=_route if _f['lang']=='es' else _f['pair_route']
+        assert _pg.alt==dict(en=host+_en,es=host+_es,**{'x-default':host+_en}),(_route,'hreflang paired')
+    else:
+        assert _f['pair_route'] is None and not _pg.alt,(_route,'hreflang single')
+    assert sum(t=='h1' for t,a in _pg.tags)==1,(_route,'h1')
+    assert 'class="docs-sidebar"' in _src and 'class="docs-breadcrumb"' in _src and 'class="docs-prevnext"' in _src,(_route,'docs nav')
+    assert 'class="kicker"' in _src and 'data-pagefind-body' in _src,(_route,'docs frame')
+    _body=_src.split('class="docs-body"',1)[1].split('</article>',1)[0]
+    if re.search(r'<h2\b',_body):
+        assert 'class="docs-toc"' in _src,(_route,'toc')
+        _toc_count+=1
+    _src_path=f"docs/{_f['lang']}/{_f['rel']}"
+    assert _src_path in _src and _dm['commit'][:10] in _src,(_route,'pinned source')
+    assert 'github.com/FidelErnesto03/arqux/blob/master' not in _src and 'github.com/FidelErnesto03/arqux/tree/master' not in _src,(_route,'master link')
+    assert not re.search(r'<(?:img|script|source)\b[^>]+(?:src|srcset)="https?://',_src),(_route,'external media')
+    assert not re.search(r'<link\b[^>]+rel="(?:stylesheet|preload|icon)"[^>]+href="https?://',_src),(_route,'external asset')
+    assert _src.count('id="docs-search-dialog"')==1 and 'id="docs-search-input"' in _src and 'id="docs-search-results"' in _src,(_route,'search ui')
+    if 'class="docs-exercise"' in _src:_exercise_count+=1
+    if _f['pair_route']:
+        assert f'href="{_f["pair_route"]}"' in _src,(_route,'language switch')
+assert _exercise_count==8,('exercise blocks expected 8, got',_exercise_count)
+assert _toc_count>=90,('toc pages expected >=90, got',_toc_count)
+for _hub in ('/es/referencia/','/reference/'):
+    _hs=(root/_hub.strip('/')/'index.html').read_text(encoding='utf-8');_hp=Page(_hs)
+    assert _hp.no and sum(t=='h1' for t,a in _hp.tags)==1,(_hub,'hub frame')
+    assert _hp.can==[host+_hub],(_hub,'hub canonical')
+    for _cat in ('start','guides','reference','concepts','operations','contribute'):
+        assert f'id="cat-{_cat}"' in _hs,(_hub,'category '+_cat)
+    assert _hs.count('class="docs-card"')>=45,(_hub,'cards')
+    for _needle in ('id="docs-command-builder"','id="docs-validator"','id="docs-glossary"','data-docs-checklist','data-docs-search','id="docs-search-dialog"','llms-full.txt','llms.txt','data-pagefind-meta="title"','data-pagefind-meta="category"','data-pagefind-meta="lang"'):
+        assert _needle in _hs,(_hub,'hub missing '+_needle)
+    assert 'github.com/FidelErnesto03/arqux/blob/master' not in _hs and 'github.com/FidelErnesto03/arqux/tree/master' not in _hs,(_hub,'master link')
+    assert not re.search(r'<(?:img|script|source)\b[^>]+(?:src|srcset)="https?://',_hs),(_hub,'external media')
+    assert _dm['commit'][:10] in _hs,(_hub,'pinned snapshot')
+    _lang='es' if _hub.startswith('/es/') else 'en'
+    assert f'docs/{_lang}/README.md' in _hs,(_hub,'source index provenance')
+    assert f'class="language" href="{"/reference/" if _lang=="es" else "/es/referencia/"}"' in _hs,(_hub,'language link')
+    assert _hs.count('data-docs-search')>=2,(_hub,'search openers')
+_llms=get('llms-full.txt')
+assert _dm['commit'] in _llms and _llms.count('<!-- doc: docs/')==99,('llms-full',_llms.count('<!-- doc: docs/'))
+_llms_txt=get('llms.txt')
+for _needle in ('https://arqux.ai/reference/','https://arqux.ai/es/referencia/','https://arqux.ai/llms-full.txt','https://arqux.ai/bootstrap.md'):
+    assert _needle in _llms_txt,('llms.txt',_needle)
+assert hashlib.sha256((root/'bootstrap.md').read_bytes()).hexdigest()=='507747cc9ec13ca168d585524fec95e03baeb836d97f4b77fa4437502615ec10','bootstrap.md sha changed'
+assert not (root/'bootstrap.cortex').exists(),'bootstrap.cortex must not exist'
+assert (root/'pagefind/pagefind.js').is_file() and (root/'pagefind/pagefind-entry.json').is_file()
+_pf=json.loads(get('pagefind/pagefind-entry.json'))
+assert set(_pf['languages'])=={'en','es'},_pf['languages']
+assert _pf['languages']['en']['page_count']==54 and _pf['languages']['es']['page_count']==47,('pagefind scope',_pf['languages'])
+for _r in _dm['routes']:
+    assert "'"+_r+"':" in analytics,('analytics missing',_r)
+_docs_js=get('assets/docs/docs.js');_docs_css=get('assets/docs/docs.css')
+assert 'sessionStorage' in _docs_js and 'document.cookie' not in _docs_js and 'localStorage' not in _docs_js,('docs.js privacy')
+assert 'http://' not in _docs_js and 'https://' not in _docs_js,('docs.js external url')
+_found_css={h.lower() for h in re.findall(r'#[0-9a-fA-F]{3,6}',_docs_css)}
+assert not (_found_css-allowed),('docs.css hex fuera de tokens',sorted(_found_css-allowed))
+for _ring in ('es/referencia/','reference/'):
+    for _p in (root/_ring).rglob('*.html'):
+        _t=_p.read_text(encoding='utf-8')
+        assert 'github.com/FidelErnesto03/arqux/blob/master' not in _t and 'github.com/FidelErnesto03/arqux/tree/master' not in _t,('master link in',_p)
+assert "'/es/referencia/':'docs'" in analytics and "'/reference/':'docs'" in analytics
+print(f'v6 docs: {len(_dm["files"])} docs + 2 hubs, raw md sha256, llms-full ({_dm["counts"]["documents"]} docs), Pagefind 1.6.0 (en 54 / es 47), búsqueda local, raw/hreflang/single, privacidad y tokens OK.')

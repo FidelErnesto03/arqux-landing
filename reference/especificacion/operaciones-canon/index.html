@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canon — operative artifacts (audits, reports, archive, backups, contexts, templates, scripts, sidecars) · ArqUX</title><meta name="description" content="Canon — operative artifacts (audits, reports, archive, backups, contexts, templates, scripts, sidecars) — English translation — canonical source: docs/es/especificacion/operaciones-canon.md">
+<link rel="icon" href="/assets/arqux-map/marca.svg"><link rel="preload" href="/assets/arqux-map/inter-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/arqux-map/mapa.css"><script defer src="/assets/arqux-map/mapa.js"></script><meta name="theme-color" content="#0b1d31">
+<link rel="canonical" href="https://arqux.ai/reference/especificacion/operaciones-canon/">
+
+<link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/operaciones-canon/">
+<link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/operaciones-canon/">
+<link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/operaciones-canon/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://arqux.ai/reference/especificacion/operaciones-canon/">
+<meta property="og:title" content="Canon — operative artifacts (audits, reports, archive, backups, contexts, templates, scripts, sidecars) · ArqUX"><meta property="og:description" content="Canon — operative artifacts (audits, reports, archive, backups, contexts, templates, scripts, sidecars) — English translation — canonical source: docs/es/especificacion/operaciones-canon.md">
+<meta property="og:image" content="https://arqux.ai/assets/brand/og-image.png">
+<link rel="stylesheet" href="/assets/arqux-map/funciones.css">
+<link rel="stylesheet" href="/assets/work/work.css"><script defer src="/assets/work/work.js"></script>
+<link rel="stylesheet" href="/assets/docs/docs.css"><script defer src="/assets/docs/docs.js"></script></head>
+<body data-page="docs" class="inside page-docs"><a href="#contenido" class="skip">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="/" aria-label="ArqUX · Home"><img width="42" height="46" alt="" src="/assets/arqux-map/marca.svg">ArqUX</a>
+<nav id="mainlinks" aria-label="Main navigation"><a href="/">Home</a><a href="/cases/">Work examples</a><a href="/map/">Map</a><a href="/reference/" class="is-section">Docs</a><a href="/guidance/">Guidance</a></nav>
+<div class="actions"><a class="language" href="/es/referencia/especificacion/operaciones-canon/" hreflang="es" lang="es" aria-label="Ver en español">ES</a><a class="gitlink" href="https://github.com/FidelErnesto03/arqux" target="_blank" rel="noopener" aria-label="ArqUX on GitHub"><svg aria-hidden="true" class="ic git" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.26.79-.56v-2.23c-3.23.7-3.91-1.38-3.91-1.38-.52-1.34-1.29-1.69-1.29-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.19 1.78 1.19 1.03 1.77 2.71 1.25 3.37.96.1-.75.4-1.26.73-1.54-2.58-.29-5.28-1.29-5.28-5.73 0-1.27.45-2.31 1.19-3.12-.12-.29-.51-1.48.11-3.08 0 0 .98-.31 3.19 1.19a11.2 11.2 0 0 1 5.82 0c2.22-1.5 3.19-1.19 3.19-1.19.62 1.6.23 2.79.11 3.08.74.81 1.19 1.85 1.19 3.12 0 4.45-2.71 5.43-5.29 5.72.42.36.79 1.06.79 2.14v3.27c0 .3.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg><span>GitHub</span></a><a class="cta" href="/start/">Get started</a><button type="button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="mainlinks"><svg aria-hidden="true" class="ic burger" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg aria-hidden="true" class="ic close" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></div></header><main id="contenido" tabindex="-1"><div class="page wrap topic docs-shell"><div class="docs-top"><nav class="docs-breadcrumb" aria-label="Breadcrumb"><a href="/reference/">Documentation</a> <span aria-hidden="true">/</span><span>Reference</span> <span aria-hidden="true">/</span><span>Canon — operative artifacts (audits, reports, archive, backups, contexts, templates, scripts, sidecars)</span></nav><button type="button" class="docs-search-btn" data-docs-search aria-haspopup="dialog" aria-controls="docs-search-dialog">Search documentation</button></div><div class="docs-grid"><aside class="docs-sidebar" data-pagefind-ignore><details class="docs-nav-details" open><summary>Documentation index</summary><nav aria-label="Documentation index"><ul class="docs-nav-cats"><li class="docs-nav-cat"><p class="docs-nav-cat-title">Get started</p><ul><li><a href="/reference/tutorial/inicio-rapido/">Quick start — your first governed workspace in 10 minutes</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Guides</p><ul><li><a href="/reference/guias/actualizar-a-1-0/">Upgrading a workspace from 0.9.0 to 1.0.0</a></li><li><a href="/reference/guias/arranque-agente/">Booting an agent with governed context</a></li><li><a href="/reference/guias/auditar-trabajo/">Auditing an agent&#x27;s work</a></li><li><a href="/reference/guias/despliegue/">Deploying ArqUX in your environment</a></li><li><a href="/reference/guias/evidencia-y-cumplimiento/">Evidence and compliance — CISO guide</a></li><li><a href="/reference/guias/primeros-pasos/">Getting started with ArqUX</a></li><li><a href="/reference/guias/proyectar-agentes/">Projecting governance to every agent</a></li><li><a href="/reference/guias/sincronizar-equipo/">Synchronizing policies across a team</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Reference</p><ul><li><a href="/reference/formato-documental/">ArqUX document format — official documentation presentation</a></li><li><a href="/reference/referencia/cli/">arqux CLI reference</a></li><li><a href="/reference/referencia/configuracion/">ArqUX configuration</a></li><li><a href="/reference/referencia/errores/">Failure contract catalog</a></li><li><a href="/reference/referencia/formatos/">Product artifact formats</a></li><li><a href="/reference/referencia/handler-guides/">Handler → GDE guide map</a></li><li><a href="/reference/referencia/tiers/">Handler tier × role matrix</a></li><li><a href="/reference/referencia/vault/">Per-project credential vault</a></li><li class="docs-nav-sub">Especificación</li><li><a href="/reference/especificacion/">docs/en/especificacion/ — the .cortex domain of the ArqUX framework</a></li><li><a href="/reference/especificacion/aprendizaje/">Learning Engine — sources, candidates, router and dynamics</a></li><li><a href="/reference/especificacion/artefactos/">Census of .cortex artifacts in the ArqUX framework</a></li><li><a href="/reference/especificacion/cerebro-canon/">Section Canon — brain.cortex (Level 3 / BRAIN)</a></li><li><a href="/reference/especificacion/conformidad/">Code ↔ canon conformance — review matrix</a></li><li><a href="/reference/especificacion/coordinacion-canon/">Canon — COORDINATION-CORTEX 1.0</a></li><li><a href="/reference/especificacion/eventos-timelog/">Event lifecycle — timelog $5 EVENTS</a></li><li><a href="/reference/especificacion/formato/">.cortex format — transversal physical rules</a></li><li><a href="/reference/especificacion/gobernanza-canon/">Canon — lifecycle artifacts (cycles/, issues/)</a></li><li><a href="/reference/especificacion/habilidad-canon/">Canon — SKILL-CORTEX 1.1 (skills/.skill.md)</a></li><li><a href="/reference/especificacion/identidad-canon/">Canon — IDENTITY-CORTEX 1.0 (identities/.cortex)</a></li><li><a href="/reference/especificacion/meta-cerebro-canon/">Canon — meta-brain.cortex (Level 3 / workspace META-BRAIN)</a></li><li><a href="/reference/especificacion/migracion/">Reconciliation and migration debt — GRADIENT-12</a></li><li><a href="/reference/especificacion/niveles-cortex-arqux/">CORTEX Document Levels — ArqUX Framework</a></li><li><a href="/reference/especificacion/operaciones-canon/" aria-current="page">Canon — operative artifacts (audits, reports, archive, backups, contexts, templates, scripts, sidecars)</a></li><li><a href="/reference/especificacion/registro-canon/">Canon — learn-policies.cortex (learning engine config)</a></li><li><a href="/reference/especificacion/timelog-canon/">Canon — timelog/SESNNN.cortex (session / episodic)</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Concepts</p><ul><li><a href="/reference/explicacion/">docs/en/explicacion/ — the why of the system</a></li><li><a href="/reference/explicacion/alias-y-solapamientos/">Handler aliases and overlaps (ADR)</a></li><li><a href="/reference/explicacion/casos-limite/">System edge cases</a></li><li><a href="/reference/explicacion/coordinacion-esencial/">Essential coordination: simple session, timelog and evidence</a></li><li><a href="/reference/explicacion/coordinacion-ui/">Coordination in the portal and session retention</a></li><li><a href="/reference/explicacion/frontera-codec/">Codec boundary — codec-cortex 1.0.x</a></li><li><a href="/reference/explicacion/journal-y-orden/">Why the journal exists and how it orders</a></li><li><a href="/reference/explicacion/piloto-coordinacion/">Coordination pilot — ROOM, adapter and RUN</a></li><li><a href="/reference/explicacion/room-worker/">Harness-agnostic ROOM worker</a></li><li><a href="/reference/explicacion/sync/">arqux.sync module documentation</a></li><li><a href="/reference/explicacion/test-suite-framework/">TEST-SUITE-FRAMEWORK — Evidence-derived test suite</a></li><li><a href="/reference/root/architecture/">ArqUX architecture</a></li><li><a href="/reference/root/evidence/">ArqUX evidence model</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Operations and security</p><ul><li><a href="/reference/root/permissions/">ArqUX permissions model</a></li><li><a href="/reference/root/security/">Security policy</a></li><li><a href="/reference/root/threat_model/">ArqUX threat model</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Contribute</p><ul><li><a href="/reference/root/code_of_conduct/">Contributor Covenant Code of Conduct</a></li><li><a href="/reference/root/contributing/">Contributing to ArqUX</a></li><li><a href="/reference/root/">⬡ ArqUX</a></li></ul></li></ul></nav></details></aside><article class="docs-content" data-pagefind-body><span hidden data-pagefind-meta="title">Canon — operative artifacts (audits, reports, archive, backups, contexts, templates, scripts, sidecars)</span><span hidden data-pagefind-meta="category">Reference</span><span hidden data-pagefind-meta="lang">en</span><p class="kicker" data-pagefind-ignore>Documentation · Reference</p><header class="docs-head" data-pagefind-ignore><p class="docs-meta">Source: <code>docs/en/especificacion/operaciones-canon.md</code> @ <a href="https://github.com/FidelErnesto03/arqux/tree/18abadec0f0546b91b5c1208ac6b517607900628" target="_blank" rel="noopener">18abadec0f</a></p><div class="docs-badges"><span class="docs-badge docs-badge-type">Specification</span><span class="docs-badge">Version 1.1.0</span><span class="docs-badge">normative</span><span class="docs-meta-text">Verified 2026-11-15</span></div><h1>Canon — operative artifacts (audits, reports, archive, backups, contexts, templates, scripts, sidecars)</h1><p class="docs-lead">English translation — canonical source: docs/es/especificacion/operaciones-canon.md</p><div class="docs-source-links"><a href="https://github.com/FidelErnesto03/arqux/blob/18abadec0f0546b91b5c1208ac6b517607900628/docs/en/especificacion/operaciones-canon.md" target="_blank" rel="noopener">View on GitHub</a> · <a href="/reference/especificacion/operaciones-canon/index.md">Markdown</a> · <a href="/es/referencia/especificacion/operaciones-canon/" hreflang="es" lang="es">Ver en español</a></div></header><div class="docs-body"><p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="/assets/docs/source/brand/arqux-logo-primary-dark.svg">
+    <img alt="ArqUX" src="/assets/docs/source/brand/arqux-logo-primary-light.svg" width="240">
+  </picture>
+</p>
+<p align="center"><sub>Canon · Normative · ArqUX 1.1.0</sub></p>
+
+
+<p><em>English translation — canonical source: <code>docs/es/especificacion/operaciones-canon.md</code></em></p>
+<p><strong>Status:</strong> current canon (ALFRED · CYCLE-16 · 2026-11-15, audited
+by Heimdall).</p>
+<hr />
+<h2 id="1-the-map-verified-levels">1. The map (verified levels)</h2>
+<table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>Location</th>
+<th>Format</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>audits/</code></td>
+<td><code>&lt;project&gt;/.arqux/</code> <strong>and <code>docs/audits/</code></strong> (or the team's internal area, if content is not published)</td>
+<td><code>.md</code>/<code>.cortex</code></td>
+<td>audits — operation output</td>
+</tr>
+<tr>
+<td><code>reports/</code></td>
+<td><code>&lt;project&gt;/.arqux/</code></td>
+<td><code>.md</code></td>
+<td>review reports (Heimdall/others)</td>
+</tr>
+<tr>
+<td><code>archive/</code></td>
+<td>both levels</td>
+<td>per-date dir (<code>hygiene-YYYY-MM-DD/</code>) <strong>+ <code>.arqux.prev/</code></strong> (full pre-operation snapshot)</td>
+<td>dignified retirement</td>
+</tr>
+<tr>
+<td><code>backups/</code></td>
+<td><code>&lt;project&gt;/.arqux/</code></td>
+<td>per-cause dir (<code>&lt;date&gt;-&lt;cause&gt;/</code> or <code>&lt;cause&gt;/</code> — date optional)</td>
+<td>pre-operation precaution</td>
+</tr>
+<tr>
+<td><code>contexts/</code></td>
+<td><code>&lt;ws&gt;/.arqux/</code></td>
+<td><code>.cortex</code></td>
+<td><strong>live</strong> execution contexts (<code>exec-*.cortex</code>)</td>
+</tr>
+<tr>
+<td><code>templates/</code></td>
+<td><code>&lt;ws&gt;/.arqux/</code></td>
+<td><code>.md</code>/<code>.cortex</code>/<code>.yaml</code></td>
+<td>artifact templates</td>
+</tr>
+<tr>
+<td><code>scripts/</code></td>
+<td><code>&lt;project&gt;/.arqux/</code></td>
+<td><code>.py</code>/<code>.sh</code></td>
+<td>enforcement hooks (<code>arqux_response_hook.py</code>, <code>arqux_session_gate.sh</code>)</td>
+</tr>
+<tr>
+<td><code>*.bak</code>, <code>*.pre-migracion</code>, <code>*.lock</code>, <code>sentinel.txt</code></td>
+<td>beside the artifact</td>
+<td>sidecar</td>
+<td>mechanism, not artifact</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-rules-by-class">2. Rules by class</h2>
+<h3 id="audits-and-reports-output-not-store"><code>audits/</code> and <code>reports/</code> — output, not store</h3>
+<p>Product of an operation; cited as evidence, never rewritten. Real
+mixed naming (date/author <strong>and</strong> per-cycle); <code>.cortex</code> variant in
+<code>docs/audits/</code>. Audits also exist <strong>inside</strong> cycles
+(<code>HEIMDALL_AUDIT.md</code>, <code>FINAL_AUDIT.md</code> in a prior cycle;
+<code>audit-BLP-004.hcortex.md</code> in another).</p>
+<h3 id="archive-dignified-retirement"><code>archive/</code> — dignified retirement</h3>
+<p>Two real patterns: <code>hygiene-YYYY-MM-DD/</code> (deliberate hygiene) and
+<code>.arqux.prev/</code> (full snapshot of the previous <code>.arqux</code>, with
+<code>sentinel.txt</code>). Archive ≠ backups: deliberate retirement vs
+pre-operation precaution.</p>
+<h3 id="backups-precaution-with-cause"><code>backups/</code> — precaution with cause</h3>
+<p><code>&lt;cause&gt;/</code> with optional date — never generic. Real ARQUX set:
+<code>blp001-pre-dialect/</code> (<strong>binary</strong> backup
+<code>corpus-pre-migracion.tar.gz</code>), <code>blp001-remigracion/</code> (carries a
+<strong>workspace</strong> <code>meta-brain.cortex</code> — known level contamination),
+<code>2026-11-14-corrupcion-cruzada/</code> (<code>BLP-001/002.md</code>).</p>
+<h3 id="contexts-per-execution-pointers-live"><code>contexts/</code> — per-execution pointers (live)</h3>
+<p><code>exec-&lt;id&gt;.cortex</code>: the in-flight execution's context — the
+<strong>winning</strong> pointer over the removed <code>context.cortex</code> (<code>_project.py</code>
+<code>_context_candidates</code>). Layout: <code>$0</code> + <code>$1 CURRENT</code> + <code>$19</code>.</p>
+<h3 id="templates-the-mold"><code>templates/</code> — the mold</h3>
+<p>Real set: <code>AGENTS.full/lite.md</code>, <code>BLP_TEMPLATE.md</code>,
+<code>CYCLE_MANIFEST_TEMPLATE.md</code>, <code>brain.{cortex,md,yaml}</code>,
+<code>meta-brain.{cortex,md}</code>, <code>learn-policies.cortex</code>. Three formats;
+they are instantiated, not governed.</p>
+<h3 id="scripts-active-enforcement"><code>scripts/</code> — active enforcement</h3>
+<p>The hooks AGENTS invokes (pre-turn gate, pre-response header).
+Executable code inside <code>.arqux/</code> — the only executable case on the
+governed boundary.</p>
+<h3 id="sidecars-mechanism-not-content">Sidecars — mechanism, not content</h3>
+<ul>
+<li><code>*.lock</code> — transient per write (today: <code>meta-brain.cortex.lock</code>,
+  <code>alfred.cortex.lock</code>)</li>
+<li><code>*.bak</code> — writer pre-write; the sanitized residue lives in
+  <code>archive/hygiene-2026-11-15/bak-residue/</code></li>
+<li><code>*.pre-migracion</code> — frozen before a format migration</li>
+<li><code>sentinel.txt</code> — snapshot mark in archive</li>
+</ul>
+<h3 id="removed-in-g-8-2026-11-15">Removed in G-8 (2026-11-15)</h3>
+<ul>
+<li><code>loops/</code> (ARQUX) — its state lives in brain <code>$9 LOOPS</code>. <strong>Note</strong>: the
+  directory DOES have a design purpose — it is the WAKE transport of
+  autonomous loops (<code>autonomia.skill.md</code>) and stays active in other
+  projects (EXPERTA); in ARQUX it never gained content.</li>
+<li><code>packages/</code> (both levels) — staging; reborn if needed.</li>
+<li><code>contexts/</code> (project) — exec-contexts live only in workspace.</li>
+</ul>
+<h2 id="3-references">3. References</h2>
+<ul>
+<li><code>artefactos.md</code> §1 — full census</li>
+<li><code>gobernanza-canon.md</code> — cycles/issues</li>
+<li><code>migracion.md</code> — executed sweeps</li>
+</ul>
+<!-- DOC-FOOT -->
+<hr>
+<p align="center"><sub>ArqUX 1.1.0 · verified 2026-11-15 · <a href="/reference/">documentation index</a></sub></p>
+<!-- /DOC-FOOT --></div><nav class="docs-prevnext" data-pagefind-ignore aria-label="Documents"><a class="docs-prev" href="/reference/especificacion/niveles-cortex-arqux/"><small>Previous</small><span>CORTEX Document Levels — ArqUX Framework</span></a><a class="docs-next" href="/reference/especificacion/registro-canon/"><small>Next</small><span>Canon — learn-policies.cortex (learning engine config)</span></a></nav></article><aside class="docs-toc" data-pagefind-ignore><details class="docs-toc-details" open><summary>On this page</summary><nav aria-label="On this page"><ol class="docs-toc-list"><li class="toc-l2"><a href="#1-the-map-verified-levels">1. The map (verified levels)</a></li><li class="toc-l2"><a href="#2-rules-by-class">2. Rules by class</a></li><li class="toc-l3"><a href="#audits-and-reports-output-not-store">audits/ and reports/ — output, not store</a></li><li class="toc-l3"><a href="#archive-dignified-retirement">archive/ — dignified retirement</a></li><li class="toc-l3"><a href="#backups-precaution-with-cause">backups/ — precaution with cause</a></li><li class="toc-l3"><a href="#contexts-per-execution-pointers-live">contexts/ — per-execution pointers (live)</a></li><li class="toc-l3"><a href="#templates-the-mold">templates/ — the mold</a></li><li class="toc-l3"><a href="#scripts-active-enforcement">scripts/ — active enforcement</a></li><li class="toc-l3"><a href="#sidecars-mechanism-not-content">Sidecars — mechanism, not content</a></li><li class="toc-l3"><a href="#removed-in-g-8-2026-11-15">Removed in G-8 (2026-11-15)</a></li><li class="toc-l2"><a href="#3-references">3. References</a></li></ol></nav></details></aside></div></div><dialog id="docs-search-dialog" class="docs-search-dialog" aria-labelledby="docs-search-title"><div class="docs-search-head"><h2 id="docs-search-title">Search documentation</h2><button type="button" class="docs-search-close" data-docs-search-close>Close</button></div><div class="docs-search-body"><label class="docs-sr" for="docs-search-input">Search documentation</label><input type="search" id="docs-search-input" class="docs-search-input" autocomplete="off" spellcheck="false" placeholder="Search documentation…" aria-controls="docs-search-results" aria-describedby="docs-search-status"><p id="docs-search-status" class="docs-search-status" role="status" aria-live="polite"></p><ul id="docs-search-results" class="docs-search-results" aria-label="Search results"></ul></div><noscript><p class="docs-search-note">Search needs JavaScript; use the category index instead.</p></noscript><p class="docs-search-note">Local search with Pagefind. Queries never leave your browser.</p></dialog><script type="application/json" id="docs-glossary-data">[{"key": "workspace", "term": "workspace", "definition": "Governed ArqUX working space (default ~/arqux-workspace): holds .arqux/, AGENTS.md and the EMPIEZA-AQUI.md guide."}, {"key": "proyecto", "term": "project", "definition": "A user work unit registered inside a workspace; its data is private."}, {"key": "ciclo", "term": "cycle", "definition": "A work period with purpose, scope, objectives and control points."}, {"key": "blueprint", "term": "blueprint", "definition": "Detailed plan for an initiative: context, design, tasks, acceptance criteria and risks."}, {"key": "brain", "term": "brain", "definition": "Project CORTEX file (brain.cortex) with focus, objectives, decisions, lessons and sessions; read and written through handlers."}, {"key": "evidencia", "term": "evidence", "definition": "Verifiable record of decisions, tasks and audits showing what happened."}, {"key": "sesion", "term": "session", "definition": "An agent work unit with context, timelog and recorded closure."}, {"key": "timelog", "term": "timelog", "definition": "Native record of a session's activity blocks."}, {"key": "skill", "term": "skill", "definition": "Reusable knowledge and procedure module (.arqux/skills)."}, {"key": "handler", "term": "handler", "definition": "MCP/CLI operation that reads or changes governed state."}, {"key": "mcp", "term": "MCP", "definition": "Model Context Protocol: standard channel for an agent to use ArqUX handlers; it is optional (Level 1 = files and terminal)."}, {"key": "identidad", "term": "identity", "definition": "Named catalog actor (alfred, jarvis, heimdall, seshat) that signs operations."}, {"key": "rol", "term": "role", "definition": "governor, executor or auditor; limits the operations an actor may request."}, {"key": "gobernador", "term": "governor", "definition": "Role that can register projects and approve governance changes."}, {"key": "ficha", "term": "brief", "definition": "Reusable document summarizing sources, decision, reason and pending items for a task."}]</script></main><footer class="wrap"><a href="/personal/">ArqUX · Personal edition</a><a href="https://github.com/FidelErnesto03/arqux/blob/18abadec0f0546b91b5c1208ac6b517607900628/LICENSE" target="_blank" rel="noopener">Open source · Apache 2.0</a><a href="/editions/">Editions</a><a href="/releases/">Releases</a><p class="brandsig">Audit. Replay. Query. · Your project files stay on your computer. Check what you share with your AI tool.</p></footer><div role="status" id="notice"></div></body></html>

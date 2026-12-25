@@ -58,8 +58,8 @@ def main():
     expected_en_docs = {
         "/workspace/": ["ARCHITECTURE"],
         "/verify/": ["EVIDENCE"],
-        "/reference/": ["ARCHITECTURE", "EVIDENCE", "SECURITY", "THREAT_MODEL", "CONTRIBUTING"],
     }
+    reference_docs = ["/reference/root/architecture/", "/reference/root/evidence/", "/reference/root/security/", "/reference/root/threat_model/", "/reference/root/contributing/"]
     for r in routes:
         s = page(ROOT / file_for(r))
         if r.startswith("/es/"):
@@ -68,8 +68,12 @@ def main():
         else:
             for d in ROOT_DOCS:
                 check(f"master/{d}.md" not in s, f"EN page {r} links the Spanish root doc ({d})")
-            for d in expected_en_docs.get(r, []):
-                check(f"master/docs/en/root/{d}.md" in s, f"EN page {r} links docs/en/root/{d}")
+            if r == "/reference/":
+                for route_doc in reference_docs:
+                    check(f'href="{route_doc}"' in s, f"EN /reference/ links {route_doc} in-site")
+            else:
+                for d in expected_en_docs.get(r, []):
+                    check(f"master/docs/en/root/{d}.md" in s, f"EN page {r} links docs/en/root/{d}")
 
     # 3. quickstart: cinco bloques y dos variables
     for path, word in (("start/index.html", "Set the agent’s identity"), ("es/empezar/index.html", "Define la identidad del agente")):

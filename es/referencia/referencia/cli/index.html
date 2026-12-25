@@ -1,0 +1,1004 @@
+<!doctype html>
+<html lang="es"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referencia CLI arqux · ArqUX</title><meta name="description" content="Referencia CLI arqux — Referencia exhaustiva de la CLI de ArqUX 1.0.1: cada comando, cada flag, cada exit code, un ejemplo real ejecutado. Fuente única de verdad: el árbol click de src/arqux/cli.py —...">
+<link rel="icon" href="/assets/arqux-map/marca.svg"><link rel="preload" href="/assets/arqux-map/inter-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/arqux-map/mapa.css"><script defer src="/assets/arqux-map/mapa.js"></script><meta name="theme-color" content="#0b1d31">
+<link rel="canonical" href="https://arqux.ai/es/referencia/referencia/cli/">
+
+<link rel="alternate" hreflang="en" href="https://arqux.ai/reference/referencia/cli/">
+<link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/referencia/cli/">
+<link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/referencia/cli/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://arqux.ai/es/referencia/referencia/cli/">
+<meta property="og:title" content="Referencia CLI arqux · ArqUX"><meta property="og:description" content="Referencia CLI arqux — Referencia exhaustiva de la CLI de ArqUX 1.0.1: cada comando, cada flag, cada exit code, un ejemplo real ejecutado. Fuente única de verdad: el árbol click de src/arqux/cli.py —...">
+<meta property="og:image" content="https://arqux.ai/assets/brand/og-image.png">
+<link rel="stylesheet" href="/assets/arqux-map/funciones.css">
+<link rel="stylesheet" href="/assets/work/work.css"><script defer src="/assets/work/work.js"></script>
+<link rel="stylesheet" href="/assets/docs/docs.css"><script defer src="/assets/docs/docs.js"></script></head>
+<body data-page="docs" class="inside page-docs"><a href="#contenido" class="skip">Saltar al contenido</a>
+<header><div class="wrap bar"><a class="brand" href="/es/" aria-label="ArqUX · Inicio"><img width="42" height="46" alt="" src="/assets/arqux-map/marca.svg">ArqUX</a>
+<nav id="mainlinks" aria-label="Principal"><a href="/es/">Inicio</a><a href="/es/casos/">Casos de trabajo</a><a href="/es/mapa/">Mapa</a><a href="/es/referencia/" class="is-section">Documentación</a><a href="/es/acompanamiento/">Acompañamiento</a></nav>
+<div class="actions"><a class="language" href="/reference/referencia/cli/" hreflang="en" lang="en" aria-label="View in English">EN</a><a class="gitlink" href="https://github.com/FidelErnesto03/arqux" target="_blank" rel="noopener" aria-label="GitHub de ArqUX"><svg aria-hidden="true" class="ic git" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.26.79-.56v-2.23c-3.23.7-3.91-1.38-3.91-1.38-.52-1.34-1.29-1.69-1.29-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.19 1.78 1.19 1.03 1.77 2.71 1.25 3.37.96.1-.75.4-1.26.73-1.54-2.58-.29-5.28-1.29-5.28-5.73 0-1.27.45-2.31 1.19-3.12-.12-.29-.51-1.48.11-3.08 0 0 .98-.31 3.19 1.19a11.2 11.2 0 0 1 5.82 0c2.22-1.5 3.19-1.19 3.19-1.19.62 1.6.23 2.79.11 3.08.74.81 1.19 1.85 1.19 3.12 0 4.45-2.71 5.43-5.29 5.72.42.36.79 1.06.79 2.14v3.27c0 .3.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg><span>GitHub</span></a><a class="cta" href="/es/empezar/">Empezar</a><button type="button" id="menu" aria-label="Menú" aria-expanded="false" aria-controls="mainlinks"><svg aria-hidden="true" class="ic burger" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg aria-hidden="true" class="ic close" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></div></header><main id="contenido" tabindex="-1"><div class="page wrap topic docs-shell"><div class="docs-top"><nav class="docs-breadcrumb" aria-label="Migas de pan"><a href="/es/referencia/">Documentación</a> <span aria-hidden="true">/</span><span>Referencia</span> <span aria-hidden="true">/</span><span>Referencia CLI arqux</span></nav><button type="button" class="docs-search-btn" data-docs-search aria-haspopup="dialog" aria-controls="docs-search-dialog">Buscar en la documentación</button></div><div class="docs-grid"><aside class="docs-sidebar" data-pagefind-ignore><details class="docs-nav-details" open><summary>Índice de documentación</summary><nav aria-label="Índice de documentación"><ul class="docs-nav-cats"><li class="docs-nav-cat"><p class="docs-nav-cat-title">Empezar</p><ul><li><a href="/es/referencia/tutorial/inicio-rapido/">Inicio rápido — tu primer workspace gobernado en 10 minutos</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Guías</p><ul><li><a href="/es/referencia/guias/actualizar-a-1-0/">Actualizar un workspace de 0.9.0 a 1.0.0</a></li><li><a href="/es/referencia/guias/arranque-agente/">Arrancar un agente con contexto gobernado</a></li><li><a href="/es/referencia/guias/auditar-trabajo/">Auditar el trabajo de un agente</a></li><li><a href="/es/referencia/guias/despliegue/">Desplegar ArqUX en tu entorno</a></li><li><a href="/es/referencia/guias/evidencia-y-cumplimiento/">Evidencia y cumplimiento — guía para CISO</a></li><li><a href="/es/referencia/guias/primeros-pasos/">Primeros pasos con ArqUX</a></li><li><a href="/es/referencia/guias/proyectar-agentes/">Proyectar el gobierno a cada agente</a></li><li><a href="/es/referencia/guias/sincronizar-equipo/">Sincronizar políticas en equipo</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Referencia</p><ul><li><a href="/es/referencia/formato-documental/">Formato documental ArqUX — presentación oficial de la documentación</a></li><li><a href="/es/referencia/referencia/cli/" aria-current="page">Referencia CLI arqux</a></li><li><a href="/es/referencia/referencia/configuracion/">Configuración de ArqUX</a></li><li><a href="/es/referencia/referencia/errores/">Catálogo del contrato de fallos</a></li><li><a href="/es/referencia/referencia/formatos/">Formatos de artefactos de producto</a></li><li><a href="/es/referencia/referencia/handler-guides/">Mapa handler → guía GDE</a></li><li><a href="/es/referencia/referencia/tiers/">Matriz tier × rol de handlers</a></li><li><a href="/es/referencia/referencia/vault/">Vault de credenciales por proyecto</a></li><li class="docs-nav-sub">Especificación</li><li><a href="/es/referencia/especificacion/">docs/es/especificacion/ — el dominio .cortex del framework ArqUX</a></li><li><a href="/es/referencia/especificacion/aprendizaje/">Motor de Aprendizaje — fuentes, candidatos, router y dinámica</a></li><li><a href="/es/referencia/especificacion/artefactos/">Censo de artefactos .cortex del framework ArqUX</a></li><li><a href="/es/referencia/especificacion/cerebro-canon/">Canon de Secciones — brain.cortex (Nivel 3 / BRAIN)</a></li><li><a href="/es/referencia/especificacion/conformidad/">Conformidad código ↔ canon — matriz de revisión</a></li><li><a href="/es/referencia/especificacion/coordinacion-canon/">Canon — COORDINATION-CORTEX 1.0</a></li><li><a href="/es/referencia/especificacion/eventos-timelog/">Ciclo de vida de los eventos — timelog $5 EVENTS</a></li><li><a href="/es/referencia/especificacion/formato/">Formato .cortex — reglas físicas transversales</a></li><li><a href="/es/referencia/especificacion/gobernanza-canon/">Canon — artefactos de ciclo de vida (cycles/, issues/)</a></li><li><a href="/es/referencia/especificacion/habilidad-canon/">Canon — SKILL-CORTEX 1.1 (skills/.skill.md)</a></li><li><a href="/es/referencia/especificacion/identidad-canon/">Canon — IDENTITY-CORTEX 1.0 (identities/.cortex)</a></li><li><a href="/es/referencia/especificacion/meta-cerebro-canon/">Canon — meta-brain.cortex (Nivel 3 / META-BRAIN del workspace)</a></li><li><a href="/es/referencia/especificacion/migracion/">Deuda de reconciliación y migración — GRADIENT-12</a></li><li><a href="/es/referencia/especificacion/niveles-cortex-arqux/">Niveles de Documento CORTEX — ArqUX Framework</a></li><li><a href="/es/referencia/especificacion/operaciones-canon/">Canon — artefactos operativos (audits, reports, archive, backups, contexts, templates, scripts, sidecars)</a></li><li><a href="/es/referencia/especificacion/registro-canon/">Canon — learn-policies.cortex (config del motor de aprendizaje)</a></li><li><a href="/es/referencia/especificacion/secciones-cerebro-canon/">Canon de Secciones — brain.cortex (Nivel 3 / BRAIN)</a></li><li><a href="/es/referencia/especificacion/timelog-canon/">Canon — timelog/SESNNN.cortex (sesión / episódico)</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Conceptos</p><ul><li><a href="/es/referencia/explicacion/">docs/es/explicacion/ — el por qué del sistema</a></li><li><a href="/es/referencia/explicacion/alias-y-solapamientos/">Aliases y solapamientos de handlers (ADR)</a></li><li><a href="/es/referencia/explicacion/casos-limite/">Casos límite del sistema</a></li><li><a href="/es/referencia/explicacion/coordinacion-esencial/">Coordinación esencial: sesión simple, timelog y evidencia</a></li><li><a href="/es/referencia/explicacion/coordinacion-ui/">Coordinación en el portal y retención de sesiones</a></li><li><a href="/es/referencia/explicacion/frontera-codec/">Frontera del codec — codec-cortex 1.0.x</a></li><li><a href="/es/referencia/explicacion/journal-y-orden/">Por qué existe el journal y cómo ordena</a></li><li><a href="/es/referencia/explicacion/piloto-coordinacion/">Piloto de coordinación — ROOM, adaptador y RUN</a></li><li><a href="/es/referencia/explicacion/room-worker/">Worker de ROOM harness-agnóstico</a></li><li><a href="/es/referencia/explicacion/sync/">Documentación del Módulo arqux.sync</a></li><li><a href="/es/referencia/explicacion/test-suite-framework/">TEST-SUITE-FRAMEWORK — Suite de pruebas derivada de la evidencia</a></li><li><a href="/reference/root/architecture/">ArqUX architecture</a><span class="docs-nav-lang">EN</span></li><li><a href="/reference/root/evidence/">ArqUX evidence model</a><span class="docs-nav-lang">EN</span></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Operación y seguridad</p><ul><li><a href="/reference/root/permissions/">ArqUX permissions model</a><span class="docs-nav-lang">EN</span></li><li><a href="/reference/root/security/">Security policy</a><span class="docs-nav-lang">EN</span></li><li><a href="/reference/root/threat_model/">ArqUX threat model</a><span class="docs-nav-lang">EN</span></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Contribuir</p><ul><li><a href="/reference/root/code_of_conduct/">Contributor Covenant Code of Conduct</a><span class="docs-nav-lang">EN</span></li><li><a href="/reference/root/contributing/">Contributing to ArqUX</a><span class="docs-nav-lang">EN</span></li><li><a href="/reference/root/">⬡ ArqUX</a><span class="docs-nav-lang">EN</span></li></ul></li></ul></nav></details></aside><article class="docs-content" data-pagefind-body><span hidden data-pagefind-meta="title">Referencia CLI arqux</span><span hidden data-pagefind-meta="category">Referencia</span><span hidden data-pagefind-meta="lang">es</span><p class="kicker" data-pagefind-ignore>Documentación · Referencia</p><header class="docs-head" data-pagefind-ignore><p class="docs-meta">Fuente: <code>docs/es/referencia/cli.md</code> @ <a href="https://github.com/FidelErnesto03/arqux/tree/18abadec0f0546b91b5c1208ac6b517607900628" target="_blank" rel="noopener">18abadec0f</a></p><div class="docs-badges"><span class="docs-badge docs-badge-type">Referencia</span><span class="docs-badge">Versión 1.1.0</span><span class="docs-badge">normative</span><span class="docs-meta-text">Verificado 2026-12-12</span></div><h1>Referencia CLI arqux</h1><p class="docs-lead">Referencia exhaustiva de la CLI de ArqUX 1.0.1: cada comando, cada flag, cada exit code, un ejemplo real ejecutado. Fuente única de verdad: el árbol click de src/arqux/cli.py —...</p><div class="docs-source-links"><a href="https://github.com/FidelErnesto03/arqux/blob/18abadec0f0546b91b5c1208ac6b517607900628/docs/es/referencia/cli.md" target="_blank" rel="noopener">Ver en GitHub</a> · <a href="/es/referencia/referencia/cli/index.md">Markdown</a> · <a href="/reference/referencia/cli/" hreflang="en" lang="en">Ver en inglés</a></div></header><div class="docs-body"><p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="/assets/docs/source/brand/arqux-logo-primary-dark.svg">
+    <img alt="ArqUX" src="/assets/docs/source/brand/arqux-logo-primary-light.svg" width="240">
+  </picture>
+</p>
+<p align="center"><sub>Referencia · Normativo · ArqUX 1.1.0</sub></p>
+
+
+<p>Referencia exhaustiva de la CLI de ArqUX 1.0.1: cada comando, cada flag, cada exit code, un ejemplo real ejecutado. Fuente única de verdad: el árbol click de <code>src/arqux/cli.py</code> — si esta página difiere del código, la página miente.</p>
+<h2 id="convenciones">Convenciones</h2>
+<ul>
+<li><code>arqux &lt;cmd&gt; --help</code> es siempre autoritativo sobre esta página.</li>
+<li><code>--path</code> existe en varios comandos; default: directorio actual.</li>
+<li><code>arqux call &lt;handler&gt; key=valor</code> invoca cualquier handler sin MCP — las llaves del handler son <code>key=value</code> en línea.</li>
+<li>Variables de entorno (<code>ARQUX_AGENT_ID</code>, <code>ARQUX_AGENT_ROLE</code>, <code>ARQUX_STRICT_*</code>): ver <code>docs/es/referencia/configuracion.md</code> cuando exista.</li>
+<li>Exit codes: 0 éxito; 1 error funcional o verificación fallida; 2 error de uso (parser click). Códigos simbólicos (<code>ERR_*</code>, <code>EXPORT_BLOCKED</code>) se documentan por comando.</li>
+</ul>
+<h2 id="tabla-resumen">Tabla resumen</h2>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Propósito</th>
+<th>Grupo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>init</code></td>
+<td>Inicializar <code>.arqux/</code></td>
+<td>Inicio</td>
+</tr>
+<tr>
+<td><code>quickstart</code></td>
+<td>Onboarding guiado de workspace</td>
+<td>Inicio</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>Estado workspace+proyecto+ciclo</td>
+<td>Inspección</td>
+</tr>
+<tr>
+<td><code>doctor</code></td>
+<td>Diagnóstico de salud con <code>--fix</code></td>
+<td>Inspección</td>
+</tr>
+<tr>
+<td><code>call</code></td>
+<td>Invocar un handler directo</td>
+<td>Gobierno</td>
+</tr>
+<tr>
+<td><code>cycle</code>, <code>project</code></td>
+<td>Atajos a handlers <code>cycle.*</code>/<code>project.*</code></td>
+<td>Gobierno</td>
+</tr>
+<tr>
+<td><code>handlers</code></td>
+<td>Listar handlers disponibles</td>
+<td>Gobierno</td>
+</tr>
+<tr>
+<td><code>validate</code></td>
+<td>Validar un <code>.cortex</code></td>
+<td>CORTEX</td>
+</tr>
+<tr>
+<td><code>cortex-verify</code></td>
+<td>Verificar sello SHA-256</td>
+<td>CORTEX</td>
+</tr>
+<tr>
+<td><code>cortex-migrate</code></td>
+<td>Migrar formato legacy a CODEC 1.0</td>
+<td>CORTEX</td>
+</tr>
+<tr>
+<td><code>migrate</code></td>
+<td>Inyectar <code>ARQX:artifact</code> en <code>.cortex</code></td>
+<td>CORTEX</td>
+</tr>
+<tr>
+<td><code>elevate</code></td>
+<td>Elevar una lección (dry-run por defecto)</td>
+<td>CORTEX</td>
+</tr>
+<tr>
+<td><code>review</code></td>
+<td>Ciclo → HCORTEX Markdown</td>
+<td>Reportes</td>
+</tr>
+<tr>
+<td><code>from-hcortex</code></td>
+<td>HCORTEX → <code>.cortex</code> (round-trip)</td>
+<td>Reportes</td>
+</tr>
+<tr>
+<td><code>evidence export</code></td>
+<td>Bundle de evidencia con gate de privacidad</td>
+<td>Evidencia</td>
+</tr>
+<tr>
+<td><code>policy keygen/sign/verify</code></td>
+<td>Ed25519 para artefactos</td>
+<td>Evidencia</td>
+</tr>
+<tr>
+<td><code>backup</code>, <code>restore</code></td>
+<td>Respaldo <code>.tar.gz</code> + restauración</td>
+<td>Operación</td>
+</tr>
+<tr>
+<td><code>push-delta</code>, <code>pull-policy</code></td>
+<td>Journal autoritativo de políticas</td>
+<td>Sync</td>
+</tr>
+<tr>
+<td><code>sync-harnesses</code>, <code>drift-check</code></td>
+<td>Proyección a AGENTS/CLAUDE/GEMINI + drift</td>
+<td>Sync</td>
+</tr>
+<tr>
+<td><code>loop-watch</code></td>
+<td>Vigilar loops autónomos</td>
+<td>Sync</td>
+</tr>
+<tr>
+<td><code>wake</code></td>
+<td>Boot payload denso para agentes</td>
+<td>Agentes</td>
+</tr>
+<tr>
+<td><code>identity list/resolve/elevate</code></td>
+<td>Identidades de agente</td>
+<td>Agentes</td>
+</tr>
+<tr>
+<td><code>skill list/resolve/import</code></td>
+<td>Skills con procedencia</td>
+<td>Agentes</td>
+</tr>
+<tr>
+<td><code>serve</code></td>
+<td>Servidor MCP por stdio</td>
+<td>Servicios</td>
+</tr>
+<tr>
+<td><code>session-bridge serve</code></td>
+<td>Broker host-bridge (socket Unix)</td>
+<td>Servicios</td>
+</tr>
+<tr>
+<td><code>serve-plantuml</code>, <code>setup-plantuml</code>, <code>render-diagram</code></td>
+<td>Render de diagramas</td>
+<td>Servicios</td>
+</tr>
+<tr>
+<td><code>comms-serve</code>, <code>comms-doctor</code></td>
+<td>Extensión comms (<code>arqux[comms]</code>)</td>
+<td>Extensiones</td>
+</tr>
+<tr>
+<td><code>voice-serve</code>, <code>voice-doctor</code>, <code>voice-daemon</code></td>
+<td>Prototipo voice no terminado (<code>arqux[voice]</code>)</td>
+<td>Extensiones</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="inicio-y-estado">Inicio y estado</h2>
+<h3 id="arqux-init"><code>arqux init</code></h3>
+<p>Inicializa <code>.arqux/</code> en el directorio. Sobre workspace ya gobernado aborta sin <code>--force</code> — nunca sobrescribe <code>.arqux/*.cortex</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Tipo</th>
+<th>Default</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--path</code></td>
+<td>texto</td>
+<td>cwd</td>
+<td>Ruta a inicializar</td>
+</tr>
+<tr>
+<td><code>--verbose</code></td>
+<td>flag</td>
+<td>off</td>
+<td>Perfil OUT-AUDIT</td>
+</tr>
+<tr>
+<td><code>--force</code></td>
+<td>flag</td>
+<td>off</td>
+<td>Re-inicializar workspace gobernado</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-bash">$ ARQUX_AGENT_ID=alfred ARQUX_AGENT_ROLE=governor arqux init --path /tmp/ws
+OUT-MIN workspace=/tmp/ws/.arqux governor=Alfred workspace.init ok
+</code></pre>
+<p>Requiere <code>ARQUX_AGENT_ID</code>; sin identidad devuelve <code>NO_IDENTITY</code> y salida distinta de cero.</p>
+<h3 id="arqux-quickstart"><code>arqux quickstart</code></h3>
+<p>Onboarding guiado: valida workspace gobernado + <code>AGENTS.md</code> y lista los siguientes pasos (identidad, rol, primeros comandos).</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Tipo</th>
+<th>Default</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--path</code></td>
+<td>texto</td>
+<td>cwd</td>
+<td>Directorio a bootstrap</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-bash">$ arqux quickstart --path /tmp/ws
+✅ Workspace already governed at /tmp/ws
+📋 Next steps:
+  1. Set your identity:     export ARQUX_AGENT_ID=&lt;name&gt;
+  2. Set your role:          export ARQUX_AGENT_ROLE=governor  # executor|auditor
+</code></pre>
+<p>En Windows PowerShell la misma salida usa <code>$env:ARQUX_AGENT_ID=&lt;name&gt;</code> y
+<code>$env:ARQUX_AGENT_ROLE=governor</code>.</p>
+<h3 id="arqux-status"><code>arqux status</code></h3>
+<p>Estado combinado: workspace, proyecto activo, ciclo.</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Tipo</th>
+<th>Default</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--path</code></td>
+<td>texto</td>
+<td>cwd</td>
+<td>Ruta a inspeccionar</td>
+</tr>
+<tr>
+<td><code>--verbose</code></td>
+<td>flag</td>
+<td>off</td>
+<td>Salida extendida</td>
+</tr>
+<tr>
+<td><code>--dashboard</code></td>
+<td>flag</td>
+<td>off</td>
+<td>Dashboard visual</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-bash">$ arqux status --path /tmp/ws
+OUT-MIN workspace=/tmp/ws/.arqux manifest=true meta_brain=True
+OUT-ERROR code=NOT_FOUND no project initialized
+</code></pre>
+<h3 id="arqux-doctor"><code>arqux doctor</code></h3>
+<p>Diagnóstico de salud del workspace/proyecto (8+ checks). <code>--fix</code> aplica reparaciones.</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Tipo</th>
+<th>Default</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--fix</code></td>
+<td>flag</td>
+<td>off</td>
+<td>Aplicar reparaciones automáticas</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-bash">$ arqux doctor
+OUT-WORK context=workspace checks=8 passed=8 failed=0 warned=0
+  [✅] nested .arqux: No .arqux inside .arqux
+  [✅] meta-brain.cortex: ok (4096 bytes)
+</code></pre>
+<hr />
+<h2 id="gobierno">Gobierno</h2>
+<h3 id="arqux-call-handler-keyvalor"><code>arqux call HANDLER [key=valor ...]</code></h3>
+<p>Invoca cualquier handler directamente — sin servidor MCP. La forma de depuración y scripting.</p>
+<pre><code class="language-bash">$ arqux call workspace.status
+OUT-MIN workspace=/tmp/ws/.arqux manifest=true …
+$ arqux call blueprint.list status=done cycle=CYCLE-16
+</code></pre>
+<h3 id="arqux-cycle-sub-args-arqux-project-sub-args"><code>arqux cycle SUB [ARGS]</code>, <code>arqux project SUB [ARGS]</code></h3>
+<p>Atajos de primer nivel a los handlers <code>cycle.*</code> y <code>project.*</code>. <code>SUB</code> es el sufijo del handler; los args son <code>key=value</code>.</p>
+<pre><code class="language-bash">$ arqux cycle current
+$ arqux cycle create name=CYCLE-17
+$ arqux project status
+</code></pre>
+<h3 id="arqux-handlers"><code>arqux handlers</code></h3>
+<p>Lista todos los handlers registrados (nombres punteados <code>workspace.status</code>, <code>blueprint.claim</code>, …).</p>
+<pre><code class="language-bash">$ arqux handlers | wc -l
+116
+</code></pre>
+<hr />
+<h2 id="cortex">CORTEX</h2>
+<h3 id="arqux-validate-path"><code>arqux validate PATH</code></h3>
+<p>Valida un <code>.cortex</code>: <code>ARQX:artifact</code> + estructura + semántica. Exit 0 pasa (warnings permitidos), <code>--strict</code> convierte warnings en fallos.</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Tipo</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--strict</code></td>
+<td>flag</td>
+<td>Fallar también en warnings</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-bash">$ arqux validate .arqux/meta-brain.cortex
+Validation: PASS
+  [WARN] E027_MALFORMED_SECTION: Section $10 title mismatch…
+</code></pre>
+<h3 id="arqux-cortex-verify-path"><code>arqux cortex-verify PATH</code></h3>
+<p>Verifica el sello de integridad SHA-256 (y los <code>HSH</code> de <code>seal.cortex</code>).</p>
+<p><strong>Exit codes</strong>: 0 — integridad verificada; 1 — tamper detectado, <code>ERR_HASH_MISMATCH</code>, o sin header <code>$INTEGRITY</code>.</p>
+<pre><code class="language-bash">$ arqux cortex-verify .arqux/brain.cortex
+OK: .arqux/brain.cortex integrity verified
+$ arqux cortex-verify seal.cortex        # tras alterar un artefacto
+FAIL: [ERR_HASH_MISMATCH] cycle.cortex: recorded=148f… actual=01ed…   (exit 1)
+</code></pre>
+<h3 id="arqux-cortex-migrate-path"><code>arqux cortex-migrate PATH</code></h3>
+<p>Inspecciona o migra archivos CORTEX legacy a CODEC-CORTEX 1.0. Preview no-mutante por defecto.</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Tipo</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--apply</code></td>
+<td>flag</td>
+<td>Escribir cambios (default: dry-run)</td>
+</tr>
+<tr>
+<td><code>--no-backup</code></td>
+<td>flag</td>
+<td>No retener backup atómico</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-bash">$ arqux cortex-migrate archivo.cortex       # preview
+[ { &quot;dry_run&quot;: true, &quot;status&quot;: &quot;preview&quot; } ]
+</code></pre>
+<h3 id="arqux-migrate-path"><code>arqux migrate PATH</code></h3>
+<p>Inyecta <code>ARQX:artifact</code> + contrato en un <code>.cortex</code>. Idempotente.</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Tipo</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--level</code></td>
+<td>entero</td>
+<td><strong>req.</strong> 0=PACKAGE, 1=BEHAVIORAL, 2=SKILL, 3=BRAIN</td>
+</tr>
+<tr>
+<td><code>--name</code></td>
+<td>texto</td>
+<td><strong>req.</strong> Nombre canónico del artefacto</td>
+</tr>
+<tr>
+<td><code>--usage</code></td>
+<td>texto</td>
+<td><strong>req.</strong> <code>state\|skill\|identity\|lesson\|config</code></td>
+</tr>
+<tr>
+<td><code>--kind</code></td>
+<td>texto</td>
+<td><code>native\|inherited\|adapted</code></td>
+</tr>
+<tr>
+<td><code>--agent</code></td>
+<td>texto</td>
+<td>Nombre de agente (lecciones)</td>
+</tr>
+<tr>
+<td><code>--source</code>, <code>--upstream-version</code></td>
+<td>texto</td>
+<td>Procedencia externa</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-bash">$ arqux migrate doc.cortex --level 3 --name demo --usage state
+MIGRATED: doc.cortex
+</code></pre>
+<h3 id="arqux-elevate"><code>arqux elevate</code></h3>
+<p>Eleva una lección al nivel destino. Dry-run por defecto; <code>--apply</code> escribe.</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Tipo</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--source</code></td>
+<td>texto</td>
+<td><strong>req.</strong> Contenedor origen</td>
+</tr>
+<tr>
+<td><code>--target</code></td>
+<td>texto</td>
+<td><strong>req.</strong> Contenedor/sección destino</td>
+</tr>
+<tr>
+<td><code>--type</code></td>
+<td>texto</td>
+<td><strong>req.</strong> <code>AXIOM\|LIMIT</code> (behavioral), <code>CNST\|CLAIM</code> (procedural), <code>KNW</code> (contextual)</td>
+</tr>
+<tr>
+<td><code>--lesson-id</code></td>
+<td>texto</td>
+<td><strong>req.</strong> Nombre del sigilo de la lección</td>
+</tr>
+<tr>
+<td><code>--line</code></td>
+<td><code>behavioral\|procedural\|contextual</code></td>
+<td>Línea de elevación</td>
+</tr>
+<tr>
+<td><code>--agent</code></td>
+<td>texto</td>
+<td>Requerido para behavioral</td>
+</tr>
+<tr>
+<td><code>--apply</code></td>
+<td>flag</td>
+<td>Aplicar (default: dry-run)</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-bash">$ arqux elevate --source b.cortex --target b.cortex --type KNW --lesson-id demo
+ERROR: Behavioral line only accepts contracts {'LIMIT','AXIOM'}; got 'KNW'
+# la línea default es behavioral; KNW requiere --line contextual
+</code></pre>
+<h3 id="arqux-review-cycle-id"><code>arqux review --cycle ID</code></h3>
+<p>Renderiza un ciclo a HCORTEX Markdown (humano + round-trip). Ver <code>docs/es/referencia/formatos.md</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Tipo</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--cycle</code></td>
+<td>texto</td>
+<td><strong>req.</strong> ID del ciclo</td>
+</tr>
+<tr>
+<td><code>--path</code></td>
+<td>texto</td>
+<td>Raíz del proyecto (default: cwd)</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-bash">$ arqux review --cycle CYCLE-16 &gt; revision.md
+# Cycle Review — CYCLE-16 …
+</code></pre>
+<h3 id="arqux-from-hcortex-md_path"><code>arqux from-hcortex MD_PATH</code></h3>
+<p>Recompila un reporte HCORTEX a <code>.cortex</code>. <strong>Exit codes</strong>: 0 — <code>loss_count == 0</code>; 1 — errores o pérdida &gt; 0.</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Tipo</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--out</code></td>
+<td>texto</td>
+<td><code>.cortex</code> destino (default: <code>&lt;nombre&gt;.cortex</code>)</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-bash">$ arqux from-hcortex revision.md
+recompiled revision.cortex entries=2 loss_count=0
+</code></pre>
+<hr />
+<h2 id="evidencia-y-firma">Evidencia y firma</h2>
+<h3 id="arqux-evidence-export"><code>arqux evidence export</code></h3>
+<p>Bundle de evidencia desde <code>.arqux/timelog/SES*.cortex</code> con gate de privacidad fail-closed. Spec completa: <code>docs/es/referencia/formatos.md</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Tipo</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--out</code></td>
+<td>ruta</td>
+<td><strong>req.</strong> Bundle destino</td>
+</tr>
+<tr>
+<td><code>--path</code></td>
+<td>ruta</td>
+<td>Raíz del proyecto (default: cwd)</td>
+</tr>
+<tr>
+<td><code>--redact-private</code></td>
+<td>flag</td>
+<td>Excluir <code>visibility:"private"</code> registrando conteo</td>
+</tr>
+<tr>
+<td><code>--allow-raw</code></td>
+<td>flag</td>
+<td>Incluir privado verbatim (auditoría; <code>raw:true</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exit codes</strong>: 0 — bundle escrito; 1 — <code>EXPORT_BLOCKED</code> (privado sin flag) o flags mutuamente excluyentes.</p>
+<pre><code class="language-bash">$ arqux evidence export --out b.cortex
+EXPORT_BLOCKED: 1 private-marked field(s) found — export blocked.   (exit 1)
+$ arqux evidence export --out b.cortex --redact-private
+bundle b.cortex spans=1 events=2 redacted=1
+</code></pre>
+<h3 id="arqux-policy-keygen-key_path"><code>arqux policy keygen KEY_PATH</code></h3>
+<p>Genera keypair Ed25519: <code>seed:</code> + <code>public:</code> hex, archivo <code>0600</code>.</p>
+<pre><code class="language-bash">$ arqux policy keygen emisor.key
+key_id:e4178958… created emisor.key
+</code></pre>
+<h3 id="arqux-policy-sign-doc-key-path"><code>arqux policy sign DOC --key PATH</code></h3>
+<p>Anexa <code>SIG:signature</code> al documento (e inyecta <code>SIG:sig_contract</code> en <code>$0</code>). <strong>Modifica el archivo</strong> — trabajar sobre copia en demostraciones.</p>
+<h3 id="arqux-policy-verify-doc"><code>arqux policy verify DOC</code></h3>
+<p>Verifica la firma. <code>--key</code> opcional: sin él, resuelve <code>public:</code> en <code>.arqux/keys/</code> junto al documento.</p>
+<p><strong>Exit codes</strong>: 0 — <code>SIGNATURE_VALID</code>; 1 — <code>ERR_INVALID_SIGNATURE</code>, <code>ERR_NO_SIGNATURE</code>, <code>ERR_KEY_MISMATCH</code>, <code>ERR_KEY_NOT_FOUND</code>.</p>
+<pre><code class="language-bash">$ arqux policy verify bundle.cortex --key emisor.key
+SIGNATURE_VALID key_id:e4178958…
+</code></pre>
+<hr />
+<h2 id="operacion">Operación</h2>
+<h3 id="arqux-backup"><code>arqux backup</code></h3>
+<p>Respaldo <code>.tar.gz</code> de <code>.arqux/</code> con timestamp + archivo <code>.sha256</code> hermano, en el directorio actual.</p>
+<pre><code class="language-bash">$ arqux backup
+backup created: arqux-20261115T215719Z.tar.gz (62623 bytes, sha256=c93325d7…)
+</code></pre>
+<h3 id="arqux-restore-backup_file"><code>arqux restore BACKUP_FILE</code></h3>
+<p>Restaura <code>.arqux/</code> <strong>al path original registrado en el backup</strong>; el estado previo se preserva como <code>.arqux.prev</code>.</p>
+<pre><code class="language-bash">$ arqux restore arqux-20261115T215719Z.tar.gz
+restore ok from arqux-20261115T215719Z.tar.gz previous_backup=/tmp/ws/.arqux.prev
+</code></pre>
+<hr />
+<h2 id="sync">Sync</h2>
+<h3 id="arqux-push-delta"><code>arqux push-delta</code></h3>
+<p>Aplica un delta de políticas al journal autoritativo. Optimistic locking.</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Tipo</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--workspace</code></td>
+<td>texto</td>
+<td><strong>req.</strong> ID del workspace emisor</td>
+</tr>
+<tr>
+<td><code>--delta</code></td>
+<td>ruta</td>
+<td><strong>req.</strong> <code>.cortex</code> con las reglas</td>
+</tr>
+<tr>
+<td><code>--base</code></td>
+<td>entero</td>
+<td><strong>req.</strong> Versión del journal sobre la que se construyó</td>
+</tr>
+<tr>
+<td><code>--path</code></td>
+<td>ruta</td>
+<td>Workspace con el journal (default: cwd)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exit codes</strong>: 0 — aplicado; 1 — <code>ERR_CONFLICT_VERSION</code> o <code>ERR_EMPTY_DELTA</code>.</p>
+<pre><code class="language-bash">$ arqux push-delta --workspace ws-1 --delta d.cortex --base 0
+applied delta from ws-1: version=1 rules=1
+$ arqux push-delta --workspace ws-1 --delta d.cortex --base 0   # mismo base, journal ya en 1
+ERR_CONFLICT_VERSION: journal is at version 1, delta claims base 0   (exit 1)
+</code></pre>
+<h3 id="arqux-pull-policy"><code>arqux pull-policy</code></h3>
+<p>Imprime la sección de política vigente del journal.</p>
+<pre><code class="language-bash">$ arqux pull-policy
+# journal policy — version 1
+RUL:no_raw_private{check:&quot;secret_pattern&quot;, action:&quot;deny&quot;, …}
+</code></pre>
+<h3 id="arqux-sync-harnesses"><code>arqux sync-harnesses</code></h3>
+<p>Renderiza la fuente efectiva (<code>AGENTS.md</code> del workspace, <code>.arqux/AGENTS.md</code> del proyecto o la plantilla empaquetada) a <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>GEMINI.md</code> y <code>.opencode/instructions.md</code> con <code>source_hash</code> compartido.</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Tipo</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--path</code></td>
+<td>texto</td>
+<td>Raíz del proyecto (default: cwd)</td>
+</tr>
+<tr>
+<td><code>--force</code></td>
+<td>flag</td>
+<td>Sobrescribe proyecciones desviadas tras guardar respaldo en <code>.arqux/backups/harnesses/</code></td>
+</tr>
+<tr>
+<td><code>--dry-run</code></td>
+<td>flag</td>
+<td>Muestra qué cambiaría sin escribir</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-bash">$ arqux sync-harnesses
+source /ruta/a/mi-espacio/AGENTS.md
+source_hash:0badd4d4…
+  wrote          AGENTS.md
+  wrote          CLAUDE.md
+  wrote          GEMINI.md
+  wrote          .opencode/instructions.md
+</code></pre>
+<p>Sin <code>--force</code>, una proyección desviada se reporta como <code>blocked</code> y el comando sale con código 1.</p>
+<h3 id="arqux-drift-check"><code>arqux drift-check</code></h3>
+<p>Detecta ediciones manuales en las proyecciones. <strong>Exit codes</strong>: 0 — todo coincide; 1 — <code>DRIFT_DETECTED</code> + diff.</p>
+<pre><code class="language-bash">$ arqux drift-check
+OK AGENTS.md
+OK CLAUDE.md
+OK GEMINI.md
+OK .opencode/instructions.md
+</code></pre>
+<h3 id="arqux-loop-watch"><code>arqux loop-watch</code></h3>
+<p>Vigilante de loops autónomos: detecta stalls, encola WAKEs.</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Tipo</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--path</code></td>
+<td>texto</td>
+<td>Proyecto a vigilar</td>
+</tr>
+<tr>
+<td><code>--interval</code></td>
+<td>float</td>
+<td>Segundos entre ticks</td>
+</tr>
+<tr>
+<td><code>--once</code></td>
+<td>flag</td>
+<td>Un solo tick (pruebas)</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-bash">$ arqux loop-watch --once
+loop-watch tick scanned=0 wakes=[] stalled=[] errors=0
+</code></pre>
+<hr />
+<h2 id="agentes-y-skills">Agentes y skills</h2>
+<h3 id="arqux-wake-identity-nombre"><code>arqux wake --identity NOMBRE</code></h3>
+<p>Payload de arranque ultra-denso para agentes: cortex:1.0 válido con estado del registry, reglas enforce y tarea en curso.</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Tipo</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--identity</code></td>
+<td>texto</td>
+<td><strong>req.</strong> Identidad/rol (ver <code>.arqux/identities/*.cortex</code>)</td>
+</tr>
+<tr>
+<td><code>--path</code></td>
+<td>texto</td>
+<td>Raíz del proyecto (default: cwd)</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-bash">$ arqux wake --identity alfred
+$0:format{cortex:1.0, encoding:UTF-8}
+IDN:wake{identity:&quot;alfred&quot;, kind:&quot;generic&quot;, workspace:&quot;…&quot;, project:&quot;none&quot;, …}
+TSK:none{task_id:&quot;none&quot;, note:&quot;no in-progress task&quot;}
+</code></pre>
+<h3 id="arqux-identity-list-arqux-identity-resolve-name"><code>arqux identity list</code> / <code>arqux identity resolve NAME</code></h3>
+<p>Inventario y resolución de identidades de agente. <code>--identities-dir</code> sobreescribe el directorio.</p>
+<pre><code class="language-bash">$ arqux identity list
+alfred  auditor  executor  governor  heimdall  jarvis  seshat
+$ arqux identity resolve alfred
+AXM contracts: 7 … LIM contracts: 4 …
+</code></pre>
+<h3 id="arqux-identity-elevate"><code>arqux identity elevate</code></h3>
+<p>Inyecta un <code>AXM</code>/<code>LIM</code> en la identidad de un agente.</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Tipo</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--agent</code></td>
+<td>texto</td>
+<td><strong>req.</strong> Nombre del agente</td>
+</tr>
+<tr>
+<td><code>--lesson-id</code></td>
+<td>texto</td>
+<td><strong>req.</strong> Sigilo de la lección</td>
+</tr>
+<tr>
+<td><code>--type</code></td>
+<td><code>AXIOM\|LIMIT</code></td>
+<td><strong>req.</strong></td>
+</tr>
+<tr>
+<td><code>--pattern</code></td>
+<td>texto</td>
+<td>Cuerpo de la regla</td>
+</tr>
+<tr>
+<td><code>--evidence-ref</code></td>
+<td>texto</td>
+<td>Referencia de evidencia</td>
+</tr>
+<tr>
+<td><code>--identities-dir</code></td>
+<td>texto</td>
+<td>Directorio alternativo</td>
+</tr>
+</tbody>
+</table>
+<h3 id="arqux-skill-list-arqux-skill-resolve-name-arqux-skill-import-name"><code>arqux skill list</code> / <code>arqux skill resolve NAME</code> / <code>arqux skill import NAME</code></h3>
+<p>Skills con procedencia (<code>Adapted &gt; Original &gt; Native</code>). <code>import</code> incorpora skills de terceros.</p>
+<table>
+<thead>
+<tr>
+<th>Flag (import)</th>
+<th>Tipo</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--source</code></td>
+<td>texto</td>
+<td><strong>req.</strong> URL/path upstream</td>
+</tr>
+<tr>
+<td><code>--content</code> / <code>--from-file</code></td>
+<td>texto</td>
+<td>Contenido inline o archivo</td>
+</tr>
+<tr>
+<td><code>--upstream-version</code></td>
+<td>texto</td>
+<td>Tag de versión</td>
+</tr>
+<tr>
+<td><code>--arqux-root</code></td>
+<td>texto</td>
+<td>Override raíz <code>.arqux/</code></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-bash">$ arqux skill list
+autonomia        native   adapted  .arqux/skills/autonomia.skill.md
+cortex           native   adapted  .arqux/skills/cortex.skill.md
+…
+</code></pre>
+<hr />
+<h2 id="servicios">Servicios</h2>
+<p>Procesos de larga duración; no producen salida propia al arrancar correctamente.</p>
+<h3 id="arqux-serve"><code>arqux serve</code></h3>
+<p>Servidor MCP por stdio — el punto de entrada de los handlers para el agente.</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Tipo</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--verbose</code></td>
+<td>flag</td>
+<td>Arranque verboso</td>
+</tr>
+</tbody>
+</table>
+<h3 id="arqux-session-bridge-serve"><code>arqux session-bridge serve</code></h3>
+<p>Broker host-bridge en foreground — socket Unix (POSIX/macOS; en Windows la capa de socket AF_UNIX depende del sistema) entre sesiones de agente.</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Tipo</th>
+<th>Default</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--socket</code></td>
+<td>texto</td>
+<td><code>ARQUX_HOST_BRIDGE_SOCKET</code> o <code>XDG_RUNTIME_DIR</code></td>
+<td>Path del socket</td>
+</tr>
+<tr>
+<td><code>--request-timeout</code></td>
+<td>float</td>
+<td>90.0</td>
+<td>Timeout de petición</td>
+</tr>
+</tbody>
+</table>
+<h3 id="arqux-serve-plantuml"><code>arqux serve-plantuml</code></h3>
+<p>Servidor de render PlantUML.</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Tipo</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--port</code></td>
+<td>entero</td>
+<td>Puerto de escucha (default 9876)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="arqux-setup-plantuml"><code>arqux setup-plantuml</code></h3>
+<p>Instala <code>plantuml.jar</code> en <code>~/.arqux/bin/</code>. <code>--force</code> re-descarga.</p>
+<h3 id="arqux-render-diagram-puml_file"><code>arqux render-diagram PUML_FILE</code></h3>
+<p>Render único de <code>.puml</code> a imagen.</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Tipo</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--format</code></td>
+<td><code>svg\|png</code></td>
+<td>Formato de salida</td>
+</tr>
+<tr>
+<td><code>-o</code>, <code>--output</code></td>
+<td>texto</td>
+<td>Directorio destino</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-bash">$ arqux render-diagram diagramas/arquitectura.puml --format svg -o /tmp
+/tmp/arquitectura.svg
+</code></pre>
+<hr />
+<h2 id="extensiones">Extensiones</h2>
+<p>Extras opcionales — requieren <code>pip install arqux[comms]</code> (multiplataforma, soportada) / <code>arqux[voice]</code> (<strong>prototipo no terminado</strong>, Linux con PipeWire; no es capacidad soportada).</p>
+<h3 id="arqux-comms-serve-arqux-comms-doctor"><code>arqux comms-serve</code> / <code>arqux comms-doctor</code></h3>
+<p>Servidor MCP de la extensión comms y su diagnóstico. <code>comms-doctor</code> verifica dependencias, token, allowlist y egress — <strong>fail-closed</strong>: sin token y allowlist vacía, reporta fallos.</p>
+<pre><code class="language-bash">$ arqux comms-doctor
+[PASS] dep:httpx        import ok
+[FAIL] telegram:token   MISSING (set ARQUX_COMMS_TELEGRAM_TOKEN)
+[FAIL] allowlist        EMPTY (fail-closed: nobody allowed)
+[PASS] egress           OFF (default)
+2 failure(s)
+</code></pre>
+<h3 id="arqux-voice-serve-arqux-voice-doctor-arqux-voice-daemon"><code>arqux voice-serve</code> / <code>arqux voice-doctor</code> / <code>arqux voice-daemon</code></h3>
+<p>Extensión de voz (<strong>prototipo no terminado</strong>, no una capacidad soportada). <code>voice-daemon</code> gestiona el demonio persistente:</p>
+<table>
+<thead>
+<tr>
+<th>Subcomando</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>start</code></td>
+<td>Escuchar en background. Flags: <code>--foreground</code>, <code>--name</code>, <code>--mode solo\|meet</code>, <code>--agent</code>, <code>--lang</code>, <code>--mic</code></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>Estado del demonio y la reunión</td>
+</tr>
+<tr>
+<td><code>stop</code></td>
+<td>Detener y liberar dispositivos</td>
+</tr>
+<tr>
+<td><code>restart</code></td>
+<td>Reinicio con sesión fresca (mismos flags que <code>start</code> menos <code>--foreground</code>)</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-bash">$ arqux voice-daemon status          # sin el extra instalado:
+ERROR: voice extra not installed (No module named 'numpy')   (exit 1)
+</code></pre>
+<p><strong>Nota honesta</strong>: <code>voice-doctor</code> sin el extra <code>arqux[voice]</code> termina en <code>ModuleNotFoundError: numpy</code> — un defecto de UX del producto (debería reportar como <code>voice-daemon</code>); para experimentar con el prototipo, instala <code>pip install arqux[voice]</code> (Linux + PipeWire). No es una capacidad soportada.</p>
+<h3 id="python-m-arquxaudit_verdict-validate-veredicto-de-auditoria-read-only"><code>python -m arqux.audit_verdict validate</code> — veredicto de auditoría read-only</h3>
+<p>Valida un veredicto sin escribir archivos: vocabulario <code>PASS|FAIL|NO-CONCLUSIVO|INVALIDO</code>, identidades y rol auditor desde identity artifacts, sesiones reales y distintas en el brain del proyecto, <code>scorecard_cases &gt; 0</code>, <code>trace_path</code> no vacío y referencias de evidencia dentro de <code>evidence_root</code> sin path traversal. Devuelve <code>OUT-WORK</code> con exit 0 si es válido y <code>OUT-ERROR</code> con exit 2 si no lo es.</p>
+<pre><code class="language-bash"># inválido: veredicto fuera de contrato o evidencia incompleta → exit 2
+$ python -m arqux.audit_verdict validate --artifact verdict.json --project-root . --evidence-root runs/run-01
+OUT-ERROR valid=false verdict=&quot;APPROVED&quot; errors=[verdict 'APPROVED' invalid; allowed: ...]
+
+# válido: auditor independiente, sesiones distintas y traza/scorecard presentes → exit 0
+$ python -m arqux.audit_verdict validate --artifact verdict.json --project-root . --evidence-root runs/run-01
+OUT-WORK valid=true verdict=PASS subject=alfred auditor=heimdall
+</code></pre>
+<p>El validador es sólo lectura y no sustituye el validador de layout completo del subproyecto <code>BENCHMARK</code>: ArqUX valida el contrato portable del veredicto y la independencia del auditor.</p>
+<hr />
+<h2 id="referencias">Referencias</h2>
+<ul>
+<li><code>docs/es/referencia/formatos.md</code> — artefactos producidos por estos comandos</li>
+<li><code>docs/es/guias/evidencia-y-cumplimiento.md</code> — flujo CISO con evidence/policy</li>
+<li><code>THREAT_MODEL.md</code> — exit codes de seguridad (<code>ERR_*</code>, <code>PERMISSION_DENIED</code>)</li>
+</ul>
+<!-- DOC-FOOT -->
+<hr>
+<p align="center"><sub>ArqUX 1.1.0 · verificado 2026-12-12 · <a href="/es/referencia/">índice de documentación</a></sub></p>
+<!-- /DOC-FOOT --></div><nav class="docs-prevnext" data-pagefind-ignore aria-label="Documentos"><a class="docs-prev" href="/es/referencia/formato-documental/"><small>Anterior</small><span>Formato documental ArqUX — presentación oficial de la documentación</span></a><a class="docs-next" href="/es/referencia/referencia/configuracion/"><small>Siguiente</small><span>Configuración de ArqUX</span></a></nav></article><aside class="docs-toc" data-pagefind-ignore><details class="docs-toc-details" open><summary>En esta página</summary><nav aria-label="En esta página"><ol class="docs-toc-list"><li class="toc-l2"><a href="#convenciones">Convenciones</a></li><li class="toc-l2"><a href="#tabla-resumen">Tabla resumen</a></li><li class="toc-l2"><a href="#inicio-y-estado">Inicio y estado</a></li><li class="toc-l3"><a href="#arqux-init">arqux init</a></li><li class="toc-l3"><a href="#arqux-quickstart">arqux quickstart</a></li><li class="toc-l3"><a href="#arqux-status">arqux status</a></li><li class="toc-l3"><a href="#arqux-doctor">arqux doctor</a></li><li class="toc-l2"><a href="#gobierno">Gobierno</a></li><li class="toc-l3"><a href="#arqux-call-handler-keyvalor">arqux call HANDLER [key=valor ...]</a></li><li class="toc-l3"><a href="#arqux-cycle-sub-args-arqux-project-sub-args">arqux cycle SUB [ARGS], arqux project SUB [ARGS]</a></li><li class="toc-l3"><a href="#arqux-handlers">arqux handlers</a></li><li class="toc-l2"><a href="#cortex">CORTEX</a></li><li class="toc-l3"><a href="#arqux-validate-path">arqux validate PATH</a></li><li class="toc-l3"><a href="#arqux-cortex-verify-path">arqux cortex-verify PATH</a></li><li class="toc-l3"><a href="#arqux-cortex-migrate-path">arqux cortex-migrate PATH</a></li><li class="toc-l3"><a href="#arqux-migrate-path">arqux migrate PATH</a></li><li class="toc-l3"><a href="#arqux-elevate">arqux elevate</a></li><li class="toc-l3"><a href="#arqux-review-cycle-id">arqux review --cycle ID</a></li><li class="toc-l3"><a href="#arqux-from-hcortex-md_path">arqux from-hcortex MD_PATH</a></li><li class="toc-l2"><a href="#evidencia-y-firma">Evidencia y firma</a></li><li class="toc-l3"><a href="#arqux-evidence-export">arqux evidence export</a></li><li class="toc-l3"><a href="#arqux-policy-keygen-key_path">arqux policy keygen KEY_PATH</a></li><li class="toc-l3"><a href="#arqux-policy-sign-doc-key-path">arqux policy sign DOC --key PATH</a></li><li class="toc-l3"><a href="#arqux-policy-verify-doc">arqux policy verify DOC</a></li><li class="toc-l2"><a href="#operacion">Operación</a></li><li class="toc-l3"><a href="#arqux-backup">arqux backup</a></li><li class="toc-l3"><a href="#arqux-restore-backup_file">arqux restore BACKUP_FILE</a></li><li class="toc-l2"><a href="#sync">Sync</a></li><li class="toc-l3"><a href="#arqux-push-delta">arqux push-delta</a></li><li class="toc-l3"><a href="#arqux-pull-policy">arqux pull-policy</a></li><li class="toc-l3"><a href="#arqux-sync-harnesses">arqux sync-harnesses</a></li><li class="toc-l3"><a href="#arqux-drift-check">arqux drift-check</a></li><li class="toc-l3"><a href="#arqux-loop-watch">arqux loop-watch</a></li><li class="toc-l2"><a href="#agentes-y-skills">Agentes y skills</a></li><li class="toc-l3"><a href="#arqux-wake-identity-nombre">arqux wake --identity NOMBRE</a></li><li class="toc-l3"><a href="#arqux-identity-list-arqux-identity-resolve-name">arqux identity list / arqux identity resolve NAME</a></li><li class="toc-l3"><a href="#arqux-identity-elevate">arqux identity elevate</a></li><li class="toc-l3"><a href="#arqux-skill-list-arqux-skill-resolve-name-arqux-skill-import-name">arqux skill list / arqux skill resolve NAME / arqux skill import NAME</a></li><li class="toc-l2"><a href="#servicios">Servicios</a></li><li class="toc-l3"><a href="#arqux-serve">arqux serve</a></li><li class="toc-l3"><a href="#arqux-session-bridge-serve">arqux session-bridge serve</a></li><li class="toc-l3"><a href="#arqux-serve-plantuml">arqux serve-plantuml</a></li><li class="toc-l3"><a href="#arqux-setup-plantuml">arqux setup-plantuml</a></li><li class="toc-l3"><a href="#arqux-render-diagram-puml_file">arqux render-diagram PUML_FILE</a></li><li class="toc-l2"><a href="#extensiones">Extensiones</a></li><li class="toc-l3"><a href="#arqux-comms-serve-arqux-comms-doctor">arqux comms-serve / arqux comms-doctor</a></li><li class="toc-l3"><a href="#arqux-voice-serve-arqux-voice-doctor-arqux-voice-daemon">arqux voice-serve / arqux voice-doctor / arqux voice-daemon</a></li><li class="toc-l3"><a href="#python-m-arquxaudit_verdict-validate-veredicto-de-auditoria-read-only">python -m arqux.audit_verdict validate — veredicto de auditoría read-only</a></li><li class="toc-l2"><a href="#referencias">Referencias</a></li></ol></nav></details></aside></div></div><dialog id="docs-search-dialog" class="docs-search-dialog" aria-labelledby="docs-search-title"><div class="docs-search-head"><h2 id="docs-search-title">Buscar en la documentación</h2><button type="button" class="docs-search-close" data-docs-search-close>Cerrar</button></div><div class="docs-search-body"><label class="docs-sr" for="docs-search-input">Buscar en la documentación</label><input type="search" id="docs-search-input" class="docs-search-input" autocomplete="off" spellcheck="false" placeholder="Buscar en la documentación…" aria-controls="docs-search-results" aria-describedby="docs-search-status"><p id="docs-search-status" class="docs-search-status" role="status" aria-live="polite"></p><ul id="docs-search-results" class="docs-search-results" aria-label="Resultados de búsqueda"></ul></div><noscript><p class="docs-search-note">La búsqueda necesita JavaScript; usa el índice de categorías.</p></noscript><p class="docs-search-note">Búsqueda local con Pagefind. Las consultas no salen de tu navegador.</p></dialog><script type="application/json" id="docs-glossary-data">[{"key": "workspace", "term": "workspace", "definition": "Espacio de trabajo gobernado por ArqUX (por defecto ~/arqux-workspace): contiene .arqux/, AGENTS.md y la guía EMPIEZA-AQUI.md."}, {"key": "proyecto", "term": "proyecto", "definition": "Unidad de trabajo del usuario registrada dentro de un workspace; sus datos son privados."}, {"key": "ciclo", "term": "ciclo", "definition": "Periodo de trabajo con propósito, alcance, objetivos y puntos de control."}, {"key": "blueprint", "term": "blueprint", "definition": "Plan detallado de una iniciativa: contexto, diseño, tareas, criterios de aceptación y riesgos."}, {"key": "brain", "term": "brain", "definition": "Archivo CORTEX del proyecto (brain.cortex) con foco, objetivos, decisiones, lecciones y sesiones; se lee y escribe por handlers."}, {"key": "evidencia", "term": "evidencia", "definition": "Registro verificable de decisiones, tareas y auditorías que demuestra qué ocurrió."}, {"key": "sesion", "term": "sesión", "definition": "Unidad de trabajo de un agente con contexto, timelog y cierre registrado."}, {"key": "timelog", "term": "timelog", "definition": "Registro nativo de bloques de actividad de una sesión."}, {"key": "skill", "term": "skill", "definition": "Módulo reutilizable de conocimiento y procedimiento (.arqux/skills)."}, {"key": "handler", "term": "handler", "definition": "Operación MCP/CLI que lee o modifica estado gobernado."}, {"key": "mcp", "term": "MCP", "definition": "Model Context Protocol: canal estándar para que un agente use los handlers de ArqUX; es opcional (Nivel 1 = archivos y terminal)."}, {"key": "identidad", "term": "identidad", "definition": "Actor con nombre del catálogo (alfred, jarvis, heimdall, seshat) que firma las operaciones."}, {"key": "rol", "term": "rol", "definition": "governor, executor o auditor; limita las operaciones que puede solicitar un actor."}, {"key": "gobernador", "term": "gobernador", "definition": "Rol que puede registrar proyectos y aprobar cambios de gobierno."}, {"key": "ficha", "term": "ficha", "definition": "Documento reutilizable que resume fuentes, decisión, motivo y pendiente de una tarea."}]</script></main><footer class="wrap"><a href="/es/personal/">ArqUX · Edición personal</a><a href="https://github.com/FidelErnesto03/arqux/blob/18abadec0f0546b91b5c1208ac6b517607900628/LICENSE" target="_blank" rel="noopener">Código abierto · Apache 2.0</a><a href="/es/ediciones/">Ediciones</a><a href="/es/versiones/">Versiones</a><p class="brandsig">Audit. Replay. Query. · Tus archivos de proyecto se guardan localmente. Revisa qué datos compartes con tu herramienta de IA.</p></footer><div role="status" id="notice"></div></body></html>

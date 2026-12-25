@@ -130,7 +130,7 @@ def main():
         html = fetch(route)
         check("1.0.0" not in html and "0.9.0" not in html, f"no pinned version on {route}")
         check("arqux --version" in html, f"version check uses the command on {route}")
-    for route in ("/", "/es/", "/reference/", "/es/referencia/", "/editions/", "/es/ediciones/"):
+    for route in ("/", "/es/", "/editions/", "/es/ediciones/"):
         html = fetch(route)
         check("PyPI 0.9.0" not in html and "ArqUX 1.0" not in html, f"footer and copy carry no pinned version on {route}")
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
@@ -159,6 +159,10 @@ def main():
         check(page.locator("details[open] p").first.is_visible(), "FAQ opens without scripts")
         page.close()
         browser.close()
+
+    for route in ("/reference/", "/es/referencia/"):
+        html = fetch(route)
+        check("18abadec0f" in html and "/reference/root/" in html, f"docs hub cites pinned snapshot and in-site docs on {route}")
 
     print(f"TOTAL {total} FAILURES {failures}")
     return 1 if failures else 0

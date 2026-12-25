@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="es"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desplegar ArqUX en tu entorno · ArqUX</title><meta name="description" content="Desplegar ArqUX en tu entorno — Guía de despliegue y operación para la versión 1.0.0. Todo valor declarado aquí se verificó contra pyproject.toml, el código fuente y mediciones reales.">
+<link rel="icon" href="/assets/arqux-map/marca.svg"><link rel="preload" href="/assets/arqux-map/inter-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/arqux-map/mapa.css"><script defer src="/assets/arqux-map/mapa.js"></script><meta name="theme-color" content="#0b1d31">
+<link rel="canonical" href="https://arqux.ai/es/referencia/guias/despliegue/">
+
+<link rel="alternate" hreflang="en" href="https://arqux.ai/reference/guias/despliegue/">
+<link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/guias/despliegue/">
+<link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/guias/despliegue/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://arqux.ai/es/referencia/guias/despliegue/">
+<meta property="og:title" content="Desplegar ArqUX en tu entorno · ArqUX"><meta property="og:description" content="Desplegar ArqUX en tu entorno — Guía de despliegue y operación para la versión 1.0.0. Todo valor declarado aquí se verificó contra pyproject.toml, el código fuente y mediciones reales.">
+<meta property="og:image" content="https://arqux.ai/assets/brand/og-image.png">
+<link rel="stylesheet" href="/assets/arqux-map/funciones.css">
+<link rel="stylesheet" href="/assets/work/work.css"><script defer src="/assets/work/work.js"></script>
+<link rel="stylesheet" href="/assets/docs/docs.css"><script defer src="/assets/docs/docs.js"></script></head>
+<body data-page="docs" class="inside page-docs"><a href="#contenido" class="skip">Saltar al contenido</a>
+<header><div class="wrap bar"><a class="brand" href="/es/" aria-label="ArqUX · Inicio"><img width="42" height="46" alt="" src="/assets/arqux-map/marca.svg">ArqUX</a>
+<nav id="mainlinks" aria-label="Principal"><a href="/es/">Inicio</a><a href="/es/casos/">Casos de trabajo</a><a href="/es/mapa/">Mapa</a><a href="/es/referencia/" class="is-section">Documentación</a><a href="/es/acompanamiento/">Acompañamiento</a></nav>
+<div class="actions"><a class="language" href="/reference/guias/despliegue/" hreflang="en" lang="en" aria-label="View in English">EN</a><a class="gitlink" href="https://github.com/FidelErnesto03/arqux" target="_blank" rel="noopener" aria-label="GitHub de ArqUX"><svg aria-hidden="true" class="ic git" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.26.79-.56v-2.23c-3.23.7-3.91-1.38-3.91-1.38-.52-1.34-1.29-1.69-1.29-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.19 1.78 1.19 1.03 1.77 2.71 1.25 3.37.96.1-.75.4-1.26.73-1.54-2.58-.29-5.28-1.29-5.28-5.73 0-1.27.45-2.31 1.19-3.12-.12-.29-.51-1.48.11-3.08 0 0 .98-.31 3.19 1.19a11.2 11.2 0 0 1 5.82 0c2.22-1.5 3.19-1.19 3.19-1.19.62 1.6.23 2.79.11 3.08.74.81 1.19 1.85 1.19 3.12 0 4.45-2.71 5.43-5.29 5.72.42.36.79 1.06.79 2.14v3.27c0 .3.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg><span>GitHub</span></a><a class="cta" href="/es/empezar/">Empezar</a><button type="button" id="menu" aria-label="Menú" aria-expanded="false" aria-controls="mainlinks"><svg aria-hidden="true" class="ic burger" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg aria-hidden="true" class="ic close" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></div></header><main id="contenido" tabindex="-1"><div class="page wrap topic docs-shell"><div class="docs-top"><nav class="docs-breadcrumb" aria-label="Migas de pan"><a href="/es/referencia/">Documentación</a> <span aria-hidden="true">/</span><span>Guías</span> <span aria-hidden="true">/</span><span>Desplegar ArqUX en tu entorno</span></nav><button type="button" class="docs-search-btn" data-docs-search aria-haspopup="dialog" aria-controls="docs-search-dialog">Buscar en la documentación</button></div><div class="docs-grid"><aside class="docs-sidebar" data-pagefind-ignore><details class="docs-nav-details" open><summary>Índice de documentación</summary><nav aria-label="Índice de documentación"><ul class="docs-nav-cats"><li class="docs-nav-cat"><p class="docs-nav-cat-title">Empezar</p><ul><li><a href="/es/referencia/tutorial/inicio-rapido/">Inicio rápido — tu primer workspace gobernado en 10 minutos</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Guías</p><ul><li><a href="/es/referencia/guias/actualizar-a-1-0/">Actualizar un workspace de 0.9.0 a 1.0.0</a></li><li><a href="/es/referencia/guias/arranque-agente/">Arrancar un agente con contexto gobernado</a></li><li><a href="/es/referencia/guias/auditar-trabajo/">Auditar el trabajo de un agente</a></li><li><a href="/es/referencia/guias/despliegue/" aria-current="page">Desplegar ArqUX en tu entorno</a></li><li><a href="/es/referencia/guias/evidencia-y-cumplimiento/">Evidencia y cumplimiento — guía para CISO</a></li><li><a href="/es/referencia/guias/primeros-pasos/">Primeros pasos con ArqUX</a></li><li><a href="/es/referencia/guias/proyectar-agentes/">Proyectar el gobierno a cada agente</a></li><li><a href="/es/referencia/guias/sincronizar-equipo/">Sincronizar políticas en equipo</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Referencia</p><ul><li><a href="/es/referencia/formato-documental/">Formato documental ArqUX — presentación oficial de la documentación</a></li><li><a href="/es/referencia/referencia/cli/">Referencia CLI arqux</a></li><li><a href="/es/referencia/referencia/configuracion/">Configuración de ArqUX</a></li><li><a href="/es/referencia/referencia/errores/">Catálogo del contrato de fallos</a></li><li><a href="/es/referencia/referencia/formatos/">Formatos de artefactos de producto</a></li><li><a href="/es/referencia/referencia/handler-guides/">Mapa handler → guía GDE</a></li><li><a href="/es/referencia/referencia/tiers/">Matriz tier × rol de handlers</a></li><li><a href="/es/referencia/referencia/vault/">Vault de credenciales por proyecto</a></li><li class="docs-nav-sub">Especificación</li><li><a href="/es/referencia/especificacion/">docs/es/especificacion/ — el dominio .cortex del framework ArqUX</a></li><li><a href="/es/referencia/especificacion/aprendizaje/">Motor de Aprendizaje — fuentes, candidatos, router y dinámica</a></li><li><a href="/es/referencia/especificacion/artefactos/">Censo de artefactos .cortex del framework ArqUX</a></li><li><a href="/es/referencia/especificacion/cerebro-canon/">Canon de Secciones — brain.cortex (Nivel 3 / BRAIN)</a></li><li><a href="/es/referencia/especificacion/conformidad/">Conformidad código ↔ canon — matriz de revisión</a></li><li><a href="/es/referencia/especificacion/coordinacion-canon/">Canon — COORDINATION-CORTEX 1.0</a></li><li><a href="/es/referencia/especificacion/eventos-timelog/">Ciclo de vida de los eventos — timelog $5 EVENTS</a></li><li><a href="/es/referencia/especificacion/formato/">Formato .cortex — reglas físicas transversales</a></li><li><a href="/es/referencia/especificacion/gobernanza-canon/">Canon — artefactos de ciclo de vida (cycles/, issues/)</a></li><li><a href="/es/referencia/especificacion/habilidad-canon/">Canon — SKILL-CORTEX 1.1 (skills/.skill.md)</a></li><li><a href="/es/referencia/especificacion/identidad-canon/">Canon — IDENTITY-CORTEX 1.0 (identities/.cortex)</a></li><li><a href="/es/referencia/especificacion/meta-cerebro-canon/">Canon — meta-brain.cortex (Nivel 3 / META-BRAIN del workspace)</a></li><li><a href="/es/referencia/especificacion/migracion/">Deuda de reconciliación y migración — GRADIENT-12</a></li><li><a href="/es/referencia/especificacion/niveles-cortex-arqux/">Niveles de Documento CORTEX — ArqUX Framework</a></li><li><a href="/es/referencia/especificacion/operaciones-canon/">Canon — artefactos operativos (audits, reports, archive, backups, contexts, templates, scripts, sidecars)</a></li><li><a href="/es/referencia/especificacion/registro-canon/">Canon — learn-policies.cortex (config del motor de aprendizaje)</a></li><li><a href="/es/referencia/especificacion/secciones-cerebro-canon/">Canon de Secciones — brain.cortex (Nivel 3 / BRAIN)</a></li><li><a href="/es/referencia/especificacion/timelog-canon/">Canon — timelog/SESNNN.cortex (sesión / episódico)</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Conceptos</p><ul><li><a href="/es/referencia/explicacion/">docs/es/explicacion/ — el por qué del sistema</a></li><li><a href="/es/referencia/explicacion/alias-y-solapamientos/">Aliases y solapamientos de handlers (ADR)</a></li><li><a href="/es/referencia/explicacion/casos-limite/">Casos límite del sistema</a></li><li><a href="/es/referencia/explicacion/coordinacion-esencial/">Coordinación esencial: sesión simple, timelog y evidencia</a></li><li><a href="/es/referencia/explicacion/coordinacion-ui/">Coordinación en el portal y retención de sesiones</a></li><li><a href="/es/referencia/explicacion/frontera-codec/">Frontera del codec — codec-cortex 1.0.x</a></li><li><a href="/es/referencia/explicacion/journal-y-orden/">Por qué existe el journal y cómo ordena</a></li><li><a href="/es/referencia/explicacion/piloto-coordinacion/">Piloto de coordinación — ROOM, adaptador y RUN</a></li><li><a href="/es/referencia/explicacion/room-worker/">Worker de ROOM harness-agnóstico</a></li><li><a href="/es/referencia/explicacion/sync/">Documentación del Módulo arqux.sync</a></li><li><a href="/es/referencia/explicacion/test-suite-framework/">TEST-SUITE-FRAMEWORK — Suite de pruebas derivada de la evidencia</a></li><li><a href="/reference/root/architecture/">ArqUX architecture</a><span class="docs-nav-lang">EN</span></li><li><a href="/reference/root/evidence/">ArqUX evidence model</a><span class="docs-nav-lang">EN</span></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Operación y seguridad</p><ul><li><a href="/reference/root/permissions/">ArqUX permissions model</a><span class="docs-nav-lang">EN</span></li><li><a href="/reference/root/security/">Security policy</a><span class="docs-nav-lang">EN</span></li><li><a href="/reference/root/threat_model/">ArqUX threat model</a><span class="docs-nav-lang">EN</span></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Contribuir</p><ul><li><a href="/reference/root/code_of_conduct/">Contributor Covenant Code of Conduct</a><span class="docs-nav-lang">EN</span></li><li><a href="/reference/root/contributing/">Contributing to ArqUX</a><span class="docs-nav-lang">EN</span></li><li><a href="/reference/root/">⬡ ArqUX</a><span class="docs-nav-lang">EN</span></li></ul></li></ul></nav></details></aside><article class="docs-content" data-pagefind-body><span hidden data-pagefind-meta="title">Desplegar ArqUX en tu entorno</span><span hidden data-pagefind-meta="category">Guías</span><span hidden data-pagefind-meta="lang">es</span><p class="kicker" data-pagefind-ignore>Documentación · Guías</p><header class="docs-head" data-pagefind-ignore><p class="docs-meta">Fuente: <code>docs/es/guias/despliegue.md</code> @ <a href="https://github.com/FidelErnesto03/arqux/tree/18abadec0f0546b91b5c1208ac6b517607900628" target="_blank" rel="noopener">18abadec0f</a></p><div class="docs-badges"><span class="docs-badge docs-badge-type">Guía</span><span class="docs-badge">Versión 1.1.0</span><span class="docs-badge">informative</span><span class="docs-meta-text">Verificado 2026-11-15</span></div><h1>Desplegar ArqUX en tu entorno</h1><p class="docs-lead">Guía de despliegue y operación para la versión 1.0.0. Todo valor declarado aquí se verificó contra pyproject.toml, el código fuente y mediciones reales.</p><div class="docs-source-links"><a href="https://github.com/FidelErnesto03/arqux/blob/18abadec0f0546b91b5c1208ac6b517607900628/docs/es/guias/despliegue.md" target="_blank" rel="noopener">Ver en GitHub</a> · <a href="/es/referencia/guias/despliegue/index.md">Markdown</a> · <a href="/reference/guias/despliegue/" hreflang="en" lang="en">Ver en inglés</a></div></header><div class="docs-body"><p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="/assets/docs/source/brand/arqux-logo-primary-dark.svg">
+    <img alt="ArqUX" src="/assets/docs/source/brand/arqux-logo-primary-light.svg" width="240">
+  </picture>
+</p>
+<p align="center"><sub>Guía · Informativo · ArqUX 1.1.0</sub></p>
+
+
+<p>Guía de despliegue y operación para la versión <strong>1.0.0</strong>. Todo valor declarado aquí se verificó contra <code>pyproject.toml</code>, el código fuente y mediciones reales.</p>
+<h2 id="elige-tu-modo-de-despliegue">Elige tu modo de despliegue</h2>
+<table>
+<thead>
+<tr>
+<th>Modo</th>
+<th>Qué es</th>
+<th>Cuándo elegirlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Standalone local</strong></td>
+<td>CLI <code>arqux</code> sobre un repo; gobierno en <code>.arqux/</code></td>
+<td>Un humano (o script) opera el gobierno directamente</td>
+</tr>
+<tr>
+<td><strong>Servidor MCP</strong></td>
+<td><code>arqux serve</code> expone los handlers registrados por stdio</td>
+<td>Un agente (Claude, Cursor, opencode) necesita handlers gobernados</td>
+</tr>
+<tr>
+<td><strong>Multi-harness compartido</strong></td>
+<td>MCP + <code>sync-harnesses</code> proyecta <code>AGENTS.md</code>/<code>CLAUDE.md</code>/<code>GEMINI.md</code>; journal compartido por el equipo</td>
+<td>Varios agentes/personas trabajan sobre el mismo workspace</td>
+</tr>
+</tbody>
+</table>
+<p>Los modos se acumulan: un equipo típico despliega standalone + MCP + proyección de harnesses.</p>
+<h2 id="prerequisitos-y-extras">Prerequisitos y extras</h2>
+<p>Prerequisitos comunes (los tres modos):</p>
+<ul>
+<li>Python ≥ 3.10</li>
+<li><code>pip install arqux</code> — instala la última versión publicada en PyPI (línea 1.0.0). Para desplegar el árbol del repo: <code>pip install -e .</code>.</li>
+</ul>
+<p>Dependencias de runtime (declaradas en <code>pyproject.toml</code>):</p>
+<ul>
+<li><code>mcp&gt;=1.30.0,&lt;2</code> — servidor MCP (pin deliberado: <code>server.py</code> usa la API lowlevel; piso 1.30.0 por GHSAs)</li>
+<li><code>codec-cortex&gt;=1.0,&lt;1.1</code> — codec CORTEX/HCORTEX (línea 1.0.x, pin de frontera)</li>
+<li><code>jsonschema&gt;=4.20</code>, <code>click&gt;=8.1.0</code>, <code>rich&gt;=13.0.0</code></li>
+</ul>
+<p>Extras opcionales:</p>
+<ul>
+<li><code>pip install "arqux[crypto]"</code> — <code>cryptography&gt;=41</code> solo para la API legacy <code>arqux.security</code>. <code>arqux policy sign/verify</code> usa Ed25519 en Python puro y <strong>no</strong> lo necesita.</li>
+<li><code>pip install "arqux[comms]"</code> — extensión Telegram multiplataforma (Linux/macOS/Windows).</li>
+<li><code>pip install "arqux[voice]"</code> — <strong>prototipo no terminado</strong> de voz local (faster-whisper + Piper/Kokoro + Silero VAD, Linux + PipeWire): no es una capacidad soportada y no se requiere para gobierno.</li>
+<li><code>pip install "arqux[dev]"</code> — toolchain de desarrollo (pytest, ruff, mypy, pre-commit).</li>
+</ul>
+<p>El núcleo funciona igual en Linux, macOS y Windows (capas de lock OS-native: <code>fcntl.flock</code> en POSIX, <code>msvcrt.locking</code> en Windows; archivos de texto con LF canónico).</p>
+<h2 id="despliegue-por-modo">Despliegue por modo</h2>
+<h3 id="1-standalone-local">1. Standalone local</h3>
+<pre><code class="language-bash">pip install -e .            # o pip install arqux para la línea PyPI
+cd mi-repo
+arqux init                  # crea .arqux/ + AGENTS.md — ~0.2s
+</code></pre>
+<p><code>.arqux/</code> es el único estado del producto: brain, blueprints, journal, identidades, políticas. Borrar <code>.arqux/</code> = desinstalar el gobierno (los archivos de proyecto quedan intactos).</p>
+<h3 id="2-servidor-mcp-para-agentes">2. Servidor MCP para agentes</h3>
+<pre><code class="language-bash">arqux serve                 # stdio, un workspace por proceso
+</code></pre>
+<p>Registra el servidor en el cliente MCP (mismo patrón en todos):</p>
+<pre><code class="language-json">{&quot;mcpServers&quot;: {&quot;arqux&quot;: {&quot;command&quot;: &quot;arqux&quot;, &quot;args&quot;: [&quot;serve&quot;], &quot;cwd&quot;: &quot;/ruta/al/workspace&quot;}}}
+</code></pre>
+<p>En Windows usá la ruta absoluta del ejecutable (<code>.venv\Scripts\arqux.exe</code>) y
+un <code>cwd</code> absoluto de Windows. Un <code>tools/list</code> debe devolver todos los handlers
+registrados. Si el agente se identifica, exporta <code>ARQUX_AGENT_ID</code> (ver tabla
+env) antes de lanzar el cliente.</p>
+<h3 id="3-multi-harness-compartido">3. Multi-harness compartido</h3>
+<pre><code class="language-bash">arqux sync-harnesses        # genera AGENTS.md, CLAUDE.md, GEMINI.md, .opencode/instructions.md
+arqux drift-check           # verifica que las proyecciones no se editaron a mano
+arqux pull-policy           # trae el journal del equipo
+arqux push-delta            # publica tus deltas
+</code></pre>
+<p>Detalles del ritual en <a href="/es/referencia/guias/sincronizar-equipo/">Sincronizar equipo</a> y <a href="/es/referencia/guias/proyectar-agentes/">Proyectar el gobierno</a>.</p>
+<h2 id="variables-de-entorno">Variables de entorno</h2>
+<p>Vars de despliegue relevantes (grep-verificado contra <code>src/arqux/</code>) — la lista exhaustiva está en <a href="/es/referencia/referencia/configuracion/">Configuración</a>:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Para qué</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ARQUX_DIR</code></td>
+<td>Raíz del estado gobernado</td>
+<td><code>.arqux/</code> en el cwd</td>
+</tr>
+<tr>
+<td><code>ARQUX_AGENT_ID</code></td>
+<td>Identidad del agente que llama</td>
+<td>anónimo (warning al init)</td>
+</tr>
+<tr>
+<td><code>ARQUX_AGENT_ROLE</code></td>
+<td>Rol: <code>GOVERNOR</code> / <code>EXECUTOR</code> / <code>AUDITOR</code></td>
+<td><code>EXECUTOR</code></td>
+</tr>
+<tr>
+<td><code>ARQUX_AGENT_SECRET</code></td>
+<td>Secreto HMAC para handlers firmados</td>
+<td>vacío (firmado deshabilitado)</td>
+</tr>
+<tr>
+<td><code>ARQUX_AGENT_SIGNATURE</code>, <code>ARQUX_AGENT_TIMESTAMP</code></td>
+<td>Firma+ts de la llamada (handlers HMAC)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>ARQUX_EXECUTION_KEY</code></td>
+<td>Clave de elevación de ejecución</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>ARQUX_STRICT_ROLES</code></td>
+<td>Deniega roles no declarados</td>
+<td>off</td>
+</tr>
+<tr>
+<td><code>ARQUX_STRICT_SECURITY</code></td>
+<td>Hardening de la superficie de seguridad</td>
+<td>off</td>
+</tr>
+<tr>
+<td><code>ARQUX_STRICT_EXECUTION</code></td>
+<td>Ejecución estricta de blueprints</td>
+<td>off</td>
+</tr>
+<tr>
+<td><code>ARQUX_ALLOW_IMPLICIT_EXECUTION</code></td>
+<td>Permite ejecutor implícito por contexto</td>
+<td>off</td>
+</tr>
+<tr>
+<td><code>ARQUX_COMMS_EGRESS</code></td>
+<td>Salida del bridge de comms</td>
+<td>off</td>
+</tr>
+<tr>
+<td><code>ARQUX_COMMS_ALLOWLIST</code></td>
+<td>Lista blanca de destinos comms</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>ARQUX_COMMS_TELEGRAM_TOKEN</code></td>
+<td>Token del bot Telegram (bridge)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Detalle por escenario en <a href="/es/referencia/referencia/configuracion/">Configuración</a>.</p>
+<h2 id="journal-compartido-topologia-honesta">Journal compartido (topología honesta)</h2>
+<p>El journal (<code>journal.cortex</code>) es la evidencia append-only del workspace. No hay servidor propio: el transporte es <strong>archivo</strong> — el equipo lo comparte por el medio que ya use (repo git, mount compartido, artefacto CI).</p>
+<ul>
+<li><code>arqux push-delta</code> empaqueta tus deltas; <code>arqux pull-policy</code> aplica los del equipo.</li>
+<li>Conflicto de versiones concurrentes → <code>ERR_CONFLICT_VERSION</code>; resolución documentada en <a href="/es/referencia/guias/sincronizar-equipo/">Sincronizar equipo</a>.</li>
+<li>El journal es verificable offline — la cadena se audita sin servidor ArqUX.</li>
+</ul>
+<h2 id="hardening">Hardening</h2>
+<p>Checklist mínimo de producción (permisos POSIX/macOS; en Windows usá ACL del perfil con <code>icacls</code>):</p>
+<ul>
+<li>[ ] <code>.arqux/keys/</code> (si existe material de firma): <code>chmod 700</code>, claves <code>chmod 600</code> (POSIX)</li>
+<li>[ ] <code>ARQUX_AGENT_SECRET</code> en gestor de secretos — <strong>nunca</strong> en el repo ni en <code>AGENTS.md</code></li>
+<li>[ ] <code>.gitignore</code>: <code>.arqux/keys/</code>, <code>*.secret</code>, venvs; el resto de <code>.arqux/</code> <strong>sí</strong> se versiona (es la evidencia)</li>
+<li>[ ] <code>ARQUX_STRICT_ROLES=1</code> y <code>ARQUX_STRICT_SECURITY=1</code> en entornos multiagente</li>
+<li>[ ] Backup del journal: es archivo plano — incluir <code>.arqux/journal.cortex</code> en el backup del repo</li>
+<li>[ ] Pin de dependencias en producción (<code>codec-cortex&gt;=1.0,&lt;1.1</code> ya viene acotado)</li>
+<li>[ ] Windows: restringir ACL de <code>.arqux/</code> y <code>%USERPROFILE%</code> a la cuenta del operador (<code>icacls &lt;ruta&gt; /inheritance:r /grant:r "%USERNAME%":F</code>)</li>
+</ul>
+<h2 id="proteccion-opcional-del-sistema-de-archivos-c4-posixmacos">Protección opcional del sistema de archivos (C4 — POSIX/macOS)</h2>
+<p>ArqUX no la exige y no sustituye a C2. Es una opción de despliegue para separar la identidad del agente de la del proceso MCP: <code>.arqux/</code> queda escribible solo por el usuario que corre los handlers. Aplica a hosts POSIX (Linux/macOS); en Windows el equivalente es separar cuentas y aplicar ACL explícitas.</p>
+<ol>
+<li>Crea un usuario de servicio para el proceso MCP (<code>arqux-mcp</code>) distinto del usuario del agente.</li>
+<li><code>chown -R arqux-mcp:arqux-gov .arqux/</code> y <code>chmod -R u+rwX,g+rX,o-rwx .arqux/</code>.</li>
+<li>Arranca <code>arqux serve</code>/<code>serve-ui</code> como <code>arqux-mcp</code>; el agente corre con otro usuario y solo puede leer.</li>
+<li>Verifica que el agente recibe <code>Permission denied</code> al intentar escribir y que los handlers siguen escribiendo.</li>
+</ol>
+<p>Costos: los handlers deben correr como el usuario que escribe (init, backup, restore y migraciones incluidos); en instalaciones de un solo usuario hace falta una cuenta de servicio o no es aplicable; no impide lecturas nativas de quien tenga acceso al filesystem (C3), solo protege la integridad. C2 sigue siendo el control de detección.</p>
+<h2 id="rendimiento-medido">Rendimiento medido</h2>
+<p>Medido en esta máquina de desarrollo (Linux, Python 3.11, CPU modesta — tratar como rango, no contrato):</p>
+<table>
+<thead>
+<tr>
+<th>Operación</th>
+<th>Medición</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>arqux --version</code></td>
+<td>~0.16 s</td>
+</tr>
+<tr>
+<td><code>arqux wake</code></td>
+<td>~0.2 s (serializa+renderiza brain)</td>
+</tr>
+<tr>
+<td><code>arqux init</code></td>
+<td>&lt;1 s</td>
+</tr>
+<tr>
+<td>Suite completa <code>pytest</code></td>
+<td>3414 outcomes (suite Linux CI; smoke Windows/macOS en CI), ~1–2 min según máquina</td>
+</tr>
+</tbody>
+</table>
+<p>El producto es I/O sobre archivos <code>.cortex</code> planos: el coste dominante es parsear el brain, que crece con su tamaño — <code>cortex.gc</code> y el compactado periódico lo mantienen acotado.</p>
+<h2 id="checklist-de-go-live">Checklist de go-live</h2>
+<ul>
+<li>[ ] <code>arqux doctor</code> verde en el workspace</li>
+<li>[ ] <code>tools/list</code> devuelve todos los handlers registrados desde el cliente MCP</li>
+<li>[ ] <code>ARQUX_AGENT_ID</code>/role exportados por agente</li>
+<li>[ ] <code>sync-harnesses</code> ejecutado + <code>drift-check</code> en verde</li>
+<li>[ ] Journal incluido en backup; claves fuera del repo</li>
+<li>[ ] <code>pytest tests/e2e/test_docs_contract.py</code> verde (docs honestas)</li>
+</ul>
+<h2 id="ver-tambien">Ver también</h2>
+<ul>
+<li><a href="/es/referencia/guias/arranque-agente/">Arrancar un agente</a> — el ritual <code>arqux wake</code> por rol</li>
+<li><a href="/es/referencia/guias/auditar-trabajo/">Auditar el trabajo</a> — revisión de lo desplegado</li>
+<li><a href="/reference/root/architecture/">ARCHITECTURE.md</a> — internals del producto</li>
+</ul>
+<!-- DOC-FOOT -->
+<hr>
+<p align="center"><sub>ArqUX 1.1.0 · verificado 2026-11-15 · <a href="/es/referencia/">índice de documentación</a></sub></p>
+<!-- /DOC-FOOT --></div><nav class="docs-prevnext" data-pagefind-ignore aria-label="Documentos"><a class="docs-prev" href="/es/referencia/guias/auditar-trabajo/"><small>Anterior</small><span>Auditar el trabajo de un agente</span></a><a class="docs-next" href="/es/referencia/guias/evidencia-y-cumplimiento/"><small>Siguiente</small><span>Evidencia y cumplimiento — guía para CISO</span></a></nav></article><aside class="docs-toc" data-pagefind-ignore><details class="docs-toc-details" open><summary>En esta página</summary><nav aria-label="En esta página"><ol class="docs-toc-list"><li class="toc-l2"><a href="#elige-tu-modo-de-despliegue">Elige tu modo de despliegue</a></li><li class="toc-l2"><a href="#prerequisitos-y-extras">Prerequisitos y extras</a></li><li class="toc-l2"><a href="#despliegue-por-modo">Despliegue por modo</a></li><li class="toc-l3"><a href="#1-standalone-local">1. Standalone local</a></li><li class="toc-l3"><a href="#2-servidor-mcp-para-agentes">2. Servidor MCP para agentes</a></li><li class="toc-l3"><a href="#3-multi-harness-compartido">3. Multi-harness compartido</a></li><li class="toc-l2"><a href="#variables-de-entorno">Variables de entorno</a></li><li class="toc-l2"><a href="#journal-compartido-topologia-honesta">Journal compartido (topología honesta)</a></li><li class="toc-l2"><a href="#hardening">Hardening</a></li><li class="toc-l2"><a href="#proteccion-opcional-del-sistema-de-archivos-c4-posixmacos">Protección opcional del sistema de archivos (C4 — POSIX/macOS)</a></li><li class="toc-l2"><a href="#rendimiento-medido">Rendimiento medido</a></li><li class="toc-l2"><a href="#checklist-de-go-live">Checklist de go-live</a></li><li class="toc-l2"><a href="#ver-tambien">Ver también</a></li></ol></nav></details></aside></div></div><dialog id="docs-search-dialog" class="docs-search-dialog" aria-labelledby="docs-search-title"><div class="docs-search-head"><h2 id="docs-search-title">Buscar en la documentación</h2><button type="button" class="docs-search-close" data-docs-search-close>Cerrar</button></div><div class="docs-search-body"><label class="docs-sr" for="docs-search-input">Buscar en la documentación</label><input type="search" id="docs-search-input" class="docs-search-input" autocomplete="off" spellcheck="false" placeholder="Buscar en la documentación…" aria-controls="docs-search-results" aria-describedby="docs-search-status"><p id="docs-search-status" class="docs-search-status" role="status" aria-live="polite"></p><ul id="docs-search-results" class="docs-search-results" aria-label="Resultados de búsqueda"></ul></div><noscript><p class="docs-search-note">La búsqueda necesita JavaScript; usa el índice de categorías.</p></noscript><p class="docs-search-note">Búsqueda local con Pagefind. Las consultas no salen de tu navegador.</p></dialog><script type="application/json" id="docs-glossary-data">[{"key": "workspace", "term": "workspace", "definition": "Espacio de trabajo gobernado por ArqUX (por defecto ~/arqux-workspace): contiene .arqux/, AGENTS.md y la guía EMPIEZA-AQUI.md."}, {"key": "proyecto", "term": "proyecto", "definition": "Unidad de trabajo del usuario registrada dentro de un workspace; sus datos son privados."}, {"key": "ciclo", "term": "ciclo", "definition": "Periodo de trabajo con propósito, alcance, objetivos y puntos de control."}, {"key": "blueprint", "term": "blueprint", "definition": "Plan detallado de una iniciativa: contexto, diseño, tareas, criterios de aceptación y riesgos."}, {"key": "brain", "term": "brain", "definition": "Archivo CORTEX del proyecto (brain.cortex) con foco, objetivos, decisiones, lecciones y sesiones; se lee y escribe por handlers."}, {"key": "evidencia", "term": "evidencia", "definition": "Registro verificable de decisiones, tareas y auditorías que demuestra qué ocurrió."}, {"key": "sesion", "term": "sesión", "definition": "Unidad de trabajo de un agente con contexto, timelog y cierre registrado."}, {"key": "timelog", "term": "timelog", "definition": "Registro nativo de bloques de actividad de una sesión."}, {"key": "skill", "term": "skill", "definition": "Módulo reutilizable de conocimiento y procedimiento (.arqux/skills)."}, {"key": "handler", "term": "handler", "definition": "Operación MCP/CLI que lee o modifica estado gobernado."}, {"key": "mcp", "term": "MCP", "definition": "Model Context Protocol: canal estándar para que un agente use los handlers de ArqUX; es opcional (Nivel 1 = archivos y terminal)."}, {"key": "identidad", "term": "identidad", "definition": "Actor con nombre del catálogo (alfred, jarvis, heimdall, seshat) que firma las operaciones."}, {"key": "rol", "term": "rol", "definition": "governor, executor o auditor; limita las operaciones que puede solicitar un actor."}, {"key": "gobernador", "term": "gobernador", "definition": "Rol que puede registrar proyectos y aprobar cambios de gobierno."}, {"key": "ficha", "term": "ficha", "definition": "Documento reutilizable que resume fuentes, decisión, motivo y pendiente de una tarea."}]</script></main><footer class="wrap"><a href="/es/personal/">ArqUX · Edición personal</a><a href="https://github.com/FidelErnesto03/arqux/blob/18abadec0f0546b91b5c1208ac6b517607900628/LICENSE" target="_blank" rel="noopener">Código abierto · Apache 2.0</a><a href="/es/ediciones/">Ediciones</a><a href="/es/versiones/">Versiones</a><p class="brandsig">Audit. Replay. Query. · Tus archivos de proyecto se guardan localmente. Revisa qué datos compartes con tu herramienta de IA.</p></footer><div role="status" id="notice"></div></body></html>

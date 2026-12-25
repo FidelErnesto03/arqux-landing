@@ -1,0 +1,995 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CORTEX Document Levels — ArqUX Framework · ArqUX</title><meta name="description" content="CORTEX Document Levels — ArqUX Framework — English translation — canonical source: docs/es/especificacion/niveles-cortex-arqux.md">
+<link rel="icon" href="/assets/arqux-map/marca.svg"><link rel="preload" href="/assets/arqux-map/inter-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/arqux-map/mapa.css"><script defer src="/assets/arqux-map/mapa.js"></script><meta name="theme-color" content="#0b1d31">
+<link rel="canonical" href="https://arqux.ai/reference/especificacion/niveles-cortex-arqux/">
+
+<link rel="alternate" hreflang="en" href="https://arqux.ai/reference/especificacion/niveles-cortex-arqux/">
+<link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/especificacion/niveles-cortex-arqux/">
+<link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/especificacion/niveles-cortex-arqux/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://arqux.ai/reference/especificacion/niveles-cortex-arqux/">
+<meta property="og:title" content="CORTEX Document Levels — ArqUX Framework · ArqUX"><meta property="og:description" content="CORTEX Document Levels — ArqUX Framework — English translation — canonical source: docs/es/especificacion/niveles-cortex-arqux.md">
+<meta property="og:image" content="https://arqux.ai/assets/brand/og-image.png">
+<link rel="stylesheet" href="/assets/arqux-map/funciones.css">
+<link rel="stylesheet" href="/assets/work/work.css"><script defer src="/assets/work/work.js"></script>
+<link rel="stylesheet" href="/assets/docs/docs.css"><script defer src="/assets/docs/docs.js"></script></head>
+<body data-page="docs" class="inside page-docs"><a href="#contenido" class="skip">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="/" aria-label="ArqUX · Home"><img width="42" height="46" alt="" src="/assets/arqux-map/marca.svg">ArqUX</a>
+<nav id="mainlinks" aria-label="Main navigation"><a href="/">Home</a><a href="/cases/">Work examples</a><a href="/map/">Map</a><a href="/reference/" class="is-section">Docs</a><a href="/guidance/">Guidance</a></nav>
+<div class="actions"><a class="language" href="/es/referencia/especificacion/niveles-cortex-arqux/" hreflang="es" lang="es" aria-label="Ver en español">ES</a><a class="gitlink" href="https://github.com/FidelErnesto03/arqux" target="_blank" rel="noopener" aria-label="ArqUX on GitHub"><svg aria-hidden="true" class="ic git" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.26.79-.56v-2.23c-3.23.7-3.91-1.38-3.91-1.38-.52-1.34-1.29-1.69-1.29-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.19 1.78 1.19 1.03 1.77 2.71 1.25 3.37.96.1-.75.4-1.26.73-1.54-2.58-.29-5.28-1.29-5.28-5.73 0-1.27.45-2.31 1.19-3.12-.12-.29-.51-1.48.11-3.08 0 0 .98-.31 3.19 1.19a11.2 11.2 0 0 1 5.82 0c2.22-1.5 3.19-1.19 3.19-1.19.62 1.6.23 2.79.11 3.08.74.81 1.19 1.85 1.19 3.12 0 4.45-2.71 5.43-5.29 5.72.42.36.79 1.06.79 2.14v3.27c0 .3.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg><span>GitHub</span></a><a class="cta" href="/start/">Get started</a><button type="button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="mainlinks"><svg aria-hidden="true" class="ic burger" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg aria-hidden="true" class="ic close" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></div></header><main id="contenido" tabindex="-1"><div class="page wrap topic docs-shell"><div class="docs-top"><nav class="docs-breadcrumb" aria-label="Breadcrumb"><a href="/reference/">Documentation</a> <span aria-hidden="true">/</span><span>Reference</span> <span aria-hidden="true">/</span><span>CORTEX Document Levels — ArqUX Framework</span></nav><button type="button" class="docs-search-btn" data-docs-search aria-haspopup="dialog" aria-controls="docs-search-dialog">Search documentation</button></div><div class="docs-grid"><aside class="docs-sidebar" data-pagefind-ignore><details class="docs-nav-details" open><summary>Documentation index</summary><nav aria-label="Documentation index"><ul class="docs-nav-cats"><li class="docs-nav-cat"><p class="docs-nav-cat-title">Get started</p><ul><li><a href="/reference/tutorial/inicio-rapido/">Quick start — your first governed workspace in 10 minutes</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Guides</p><ul><li><a href="/reference/guias/actualizar-a-1-0/">Upgrading a workspace from 0.9.0 to 1.0.0</a></li><li><a href="/reference/guias/arranque-agente/">Booting an agent with governed context</a></li><li><a href="/reference/guias/auditar-trabajo/">Auditing an agent&#x27;s work</a></li><li><a href="/reference/guias/despliegue/">Deploying ArqUX in your environment</a></li><li><a href="/reference/guias/evidencia-y-cumplimiento/">Evidence and compliance — CISO guide</a></li><li><a href="/reference/guias/primeros-pasos/">Getting started with ArqUX</a></li><li><a href="/reference/guias/proyectar-agentes/">Projecting governance to every agent</a></li><li><a href="/reference/guias/sincronizar-equipo/">Synchronizing policies across a team</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Reference</p><ul><li><a href="/reference/formato-documental/">ArqUX document format — official documentation presentation</a></li><li><a href="/reference/referencia/cli/">arqux CLI reference</a></li><li><a href="/reference/referencia/configuracion/">ArqUX configuration</a></li><li><a href="/reference/referencia/errores/">Failure contract catalog</a></li><li><a href="/reference/referencia/formatos/">Product artifact formats</a></li><li><a href="/reference/referencia/handler-guides/">Handler → GDE guide map</a></li><li><a href="/reference/referencia/tiers/">Handler tier × role matrix</a></li><li><a href="/reference/referencia/vault/">Per-project credential vault</a></li><li class="docs-nav-sub">Especificación</li><li><a href="/reference/especificacion/">docs/en/especificacion/ — the .cortex domain of the ArqUX framework</a></li><li><a href="/reference/especificacion/aprendizaje/">Learning Engine — sources, candidates, router and dynamics</a></li><li><a href="/reference/especificacion/artefactos/">Census of .cortex artifacts in the ArqUX framework</a></li><li><a href="/reference/especificacion/cerebro-canon/">Section Canon — brain.cortex (Level 3 / BRAIN)</a></li><li><a href="/reference/especificacion/conformidad/">Code ↔ canon conformance — review matrix</a></li><li><a href="/reference/especificacion/coordinacion-canon/">Canon — COORDINATION-CORTEX 1.0</a></li><li><a href="/reference/especificacion/eventos-timelog/">Event lifecycle — timelog $5 EVENTS</a></li><li><a href="/reference/especificacion/formato/">.cortex format — transversal physical rules</a></li><li><a href="/reference/especificacion/gobernanza-canon/">Canon — lifecycle artifacts (cycles/, issues/)</a></li><li><a href="/reference/especificacion/habilidad-canon/">Canon — SKILL-CORTEX 1.1 (skills/.skill.md)</a></li><li><a href="/reference/especificacion/identidad-canon/">Canon — IDENTITY-CORTEX 1.0 (identities/.cortex)</a></li><li><a href="/reference/especificacion/meta-cerebro-canon/">Canon — meta-brain.cortex (Level 3 / workspace META-BRAIN)</a></li><li><a href="/reference/especificacion/migracion/">Reconciliation and migration debt — GRADIENT-12</a></li><li><a href="/reference/especificacion/niveles-cortex-arqux/" aria-current="page">CORTEX Document Levels — ArqUX Framework</a></li><li><a href="/reference/especificacion/operaciones-canon/">Canon — operative artifacts (audits, reports, archive, backups, contexts, templates, scripts, sidecars)</a></li><li><a href="/reference/especificacion/registro-canon/">Canon — learn-policies.cortex (learning engine config)</a></li><li><a href="/reference/especificacion/timelog-canon/">Canon — timelog/SESNNN.cortex (session / episodic)</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Concepts</p><ul><li><a href="/reference/explicacion/">docs/en/explicacion/ — the why of the system</a></li><li><a href="/reference/explicacion/alias-y-solapamientos/">Handler aliases and overlaps (ADR)</a></li><li><a href="/reference/explicacion/casos-limite/">System edge cases</a></li><li><a href="/reference/explicacion/coordinacion-esencial/">Essential coordination: simple session, timelog and evidence</a></li><li><a href="/reference/explicacion/coordinacion-ui/">Coordination in the portal and session retention</a></li><li><a href="/reference/explicacion/frontera-codec/">Codec boundary — codec-cortex 1.0.x</a></li><li><a href="/reference/explicacion/journal-y-orden/">Why the journal exists and how it orders</a></li><li><a href="/reference/explicacion/piloto-coordinacion/">Coordination pilot — ROOM, adapter and RUN</a></li><li><a href="/reference/explicacion/room-worker/">Harness-agnostic ROOM worker</a></li><li><a href="/reference/explicacion/sync/">arqux.sync module documentation</a></li><li><a href="/reference/explicacion/test-suite-framework/">TEST-SUITE-FRAMEWORK — Evidence-derived test suite</a></li><li><a href="/reference/root/architecture/">ArqUX architecture</a></li><li><a href="/reference/root/evidence/">ArqUX evidence model</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Operations and security</p><ul><li><a href="/reference/root/permissions/">ArqUX permissions model</a></li><li><a href="/reference/root/security/">Security policy</a></li><li><a href="/reference/root/threat_model/">ArqUX threat model</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Contribute</p><ul><li><a href="/reference/root/code_of_conduct/">Contributor Covenant Code of Conduct</a></li><li><a href="/reference/root/contributing/">Contributing to ArqUX</a></li><li><a href="/reference/root/">⬡ ArqUX</a></li></ul></li></ul></nav></details></aside><article class="docs-content" data-pagefind-body><span hidden data-pagefind-meta="title">CORTEX Document Levels — ArqUX Framework</span><span hidden data-pagefind-meta="category">Reference</span><span hidden data-pagefind-meta="lang">en</span><p class="kicker" data-pagefind-ignore>Documentation · Reference</p><header class="docs-head" data-pagefind-ignore><p class="docs-meta">Source: <code>docs/en/especificacion/niveles-cortex-arqux.md</code> @ <a href="https://github.com/FidelErnesto03/arqux/tree/18abadec0f0546b91b5c1208ac6b517607900628" target="_blank" rel="noopener">18abadec0f</a></p><div class="docs-badges"><span class="docs-badge docs-badge-type">Specification</span><span class="docs-badge">Version 1.1.0</span><span class="docs-badge">normative</span><span class="docs-meta-text">Verified 2026-11-15</span></div><h1>CORTEX Document Levels — ArqUX Framework</h1><p class="docs-lead">English translation — canonical source: docs/es/especificacion/niveles-cortex-arqux.md</p><div class="docs-source-links"><a href="https://github.com/FidelErnesto03/arqux/blob/18abadec0f0546b91b5c1208ac6b517607900628/docs/en/especificacion/niveles-cortex-arqux.md" target="_blank" rel="noopener">View on GitHub</a> · <a href="/reference/especificacion/niveles-cortex-arqux/index.md">Markdown</a> · <a href="/es/referencia/especificacion/niveles-cortex-arqux/" hreflang="es" lang="es">Ver en español</a></div></header><div class="docs-body"><p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="/assets/docs/source/brand/arqux-logo-primary-dark.svg">
+    <img alt="ArqUX" src="/assets/docs/source/brand/arqux-logo-primary-light.svg" width="240">
+  </picture>
+</p>
+<p align="center"><sub>Canon · Normative · ArqUX 1.1.0</sub></p>
+
+
+<p><em>English translation — canonical source: <code>docs/es/especificacion/niveles-cortex-arqux.md</code></em></p>
+<blockquote>
+<p>Complete reference of CORTEX file levels: what they are, how they are inferred, what they validate.
+Format: HCORTEX-READ | Profile: FULL | Version: 3.0</p>
+</blockquote>
+<hr />
+<h3 id="cortex-levels-quick-view">CORTEX Levels — Quick View</h3>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Name</th>
+<th>Question</th>
+<th>Type</th>
+<th>Update</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0</strong></td>
+<td>PACKAGE</td>
+<td>What do I have?</td>
+<td>Personal Library</td>
+<td>Frequent (learning)</td>
+</tr>
+<tr>
+<td><strong>1</strong></td>
+<td>BEHAVIORAL</td>
+<td>Who am I?</td>
+<td>Identity</td>
+<td>Only by elevation</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>SKILL</td>
+<td>What can I do?</td>
+<td>Procedural</td>
+<td>By design/evolution</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>BRAIN</td>
+<td>What am I doing?</td>
+<td>State</td>
+<td>Continuous (real time)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-what-is-a-level">§1: What is a Level?</h2>
+<p>CORTEX defines a universal <strong>syntax</strong> of sigils, sections and types.
+ArqUX defines <strong>governance rules</strong> over that syntax via <strong>levels</strong>.</p>
+<p>Every <code>.cortex</code> file has a level that determines:
+- Which sigils are permitted or forbidden
+- Which fields are mandatory
+- Which validation errors apply on write</p>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>CORTEX (format)</th>
+<th>ArqUX (framework)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Syntax</td>
+<td>Sigils, sections $0-$N</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Types</td>
+<td>attrs, cuerpo, attrs-pos</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Levels</td>
+<td>—</td>
+<td>Level 0, 1, 2, 3</td>
+</tr>
+<tr>
+<td>Validations</td>
+<td>Lexical parsing</td>
+<td>E023, E024, E029</td>
+</tr>
+<tr>
+<td>Rules</td>
+<td>Local schema</td>
+<td>survive, blocking, live state</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Principle:</strong> CORTEX is the metalanguage. The levels are ArqUX using CORTEX as substrate.</p>
+<hr />
+<h2 id="2-level-0-agents-personal-library">§2: Level 0 — Agent's Personal Library</h2>
+<p><strong>Type:</strong> <code>personal-library</code>
+<strong>Files:</strong> Dense, classified documents of practical use for the agent.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forbidden sigils</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Required sigils</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Restrictions</td>
+<td>Only the common rules (§7)</td>
+</tr>
+<tr>
+<td>Nature</td>
+<td><strong>LIVE</strong> — updated over time as management and governance require</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>Global (workspace) or particular (project)</td>
+</tr>
+<tr>
+<td>Creator</td>
+<td>Architect (requests) or Agent (when a learning pattern requires it)</td>
+</tr>
+<tr>
+<td>Main reader</td>
+<td>The agent</td>
+</tr>
+<tr>
+<td>Inference</td>
+<td>Default when no IDN, filename or sigils exist</td>
+</tr>
+</tbody>
+</table>
+<h3 id="purpose">Purpose</h3>
+<p>The agent's personal library: dense, classified texts of practical use for easy retrieval during routine work. They are LIVE documents that can be updated over time as management and governance require.</p>
+<h3 id="typical-use">Typical Use</h3>
+<ul>
+<li>Usage patterns the agent repeats</li>
+<li>Learned shortcuts and procedures</li>
+<li>Important contexts for easy access</li>
+<li>Lessons not yet elevated to a higher level</li>
+<li>Practical information for daily routines</li>
+</ul>
+<h3 id="characteristics">Characteristics</h3>
+<table>
+<thead>
+<tr>
+<th>Characteristic</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Classification</td>
+<td>Organized by topic or context</td>
+</tr>
+<tr>
+<td>Density</td>
+<td>Concise, direct information</td>
+</tr>
+<tr>
+<td>Accessibility</td>
+<td>Easy retrieval during work</td>
+</tr>
+<tr>
+<td>Evolution</td>
+<td>Updated as governance changes</td>
+</tr>
+<tr>
+<td>Location</td>
+<td>Global workspace context or particular project</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-level-1-behavioral">§3: Level 1 — Behavioral</h2>
+<p><strong>Type:</strong> <code>behavioral</code>
+<strong>Purpose:</strong> Defines the dimensions of behavior the agent may and must have.</p>
+<h3 id="two-fundamental-groups">Two Fundamental Groups</h3>
+<h4 id="group-1-identities">Group 1: Identities</h4>
+<p>The identity the agent may assume. Includes:</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Behavioral orientation</td>
+<td>Initial form of behavior</td>
+</tr>
+<tr>
+<td>Action principles</td>
+<td>Values and norms guiding behavior</td>
+</tr>
+<tr>
+<td>Communication</td>
+<td>Style and manner of interaction</td>
+</tr>
+<tr>
+<td>Specialization</td>
+<td>Area of focus or domain</td>
+</tr>
+<tr>
+<td>Vocational orientation</td>
+<td>Purpose or professional calling</td>
+</tr>
+<tr>
+<td>Self-discipline</td>
+<td>Self-control and constancy</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Main virtue:</strong> Establishes a clear interaction nexus between agent and user, facilitating communication depending on their directives, values and norms.</p>
+<h4 id="group-2-roles">Group 2: Roles</h4>
+<p>The attributions and limitations conferred on an identity at a given moment.</p>
+<p><strong>Example:</strong>
+- Alfred as <strong>governor</strong> → has specific attributions and restrictions
+- Alfred as <strong>executor</strong> → has different attributions and restrictions</p>
+<p><strong>Important:</strong> The same identity may assume different roles. Governor Alfred is not the same as executor Alfred. This allows executing the same action with different personalities (Jarvis, Heimdall), producing different results due to their distinct values and disciplines.</p>
+<h3 id="fundamental-rule">Fundamental Rule</h3>
+<p><strong>SKILLs</strong> are not a direct part of this level — they are <strong>procedural</strong>, not behavioral.</p>
+<h3 id="level-1-files">Level 1 Files</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Files</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identity</td>
+<td><code>&lt;agent&gt;.cortex</code></td>
+<td><code>alfred.cortex</code>, <code>jarvis.cortex</code></td>
+</tr>
+<tr>
+<td>Role (alias)</td>
+<td>Separate role contract, <strong>not a persona</strong></td>
+<td><code>governor.cortex</code>, <code>executor.cortex</code>, <code>auditor.cortex</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="role-aliases-governor-executor-auditor">Role aliases (governor / executor / auditor)</h3>
+<blockquote>
+<p><strong>Architect's decision (2026-11-20):</strong> role files stay in <code>identities/</code> as
+<strong>role aliases</strong>, not as personas.</p>
+</blockquote>
+<ul>
+<li>They exist so a client connecting with the literal <code>agent_id</code>
+  <code>governor</code>, <code>executor</code> or <code>auditor</code> resolves a role contract.</li>
+<li>The effective role is <strong>not</strong> read from that file: it is decided by the
+  active agent name (<code>_AGENT_ROLE_BY_NAME</code>) and bindings (<code>protocol.adopt</code>,
+  <code>project.bind</code>). The file documents the role; it is not the source of truth.</li>
+<li>They are not personas or working agents: real sessions use
+  <strong>Alfred / Jarvis / Heimdall / Seshat</strong>. The meta-brain entries <code>IDN:governor</code>,
+  <code>IDN:executor</code> and <code>IDN:auditor</code> are registered aliases.</li>
+<li><strong>Never write behavioral learning to them</strong>: <code>identity.record</code> /
+  <code>identity.elevate</code> target the executing persona's identity, never a role
+  alias.</li>
+<li><code>identity.switch(agent_id=auditor)</code> is possible but not recommended: it
+  yields the role contract, not a persona.</li>
+</ul>
+<h3 id="identity-learning-system">Identity Learning System</h3>
+<blockquote>
+<p><strong>Architect's rule (2026-11-15):</strong> lessons live ONLY in
+<code>brain.cortex</code> <code>$8</code> (LNG). From there they may elevate to two
+destinations:</p>
+<ul>
+<li><strong><code>$11</code> KNOWLEDGE (KNW)</strong> — project operational knowledge, inside
+  the brain (<code>cortex.learn.elevate</code>).</li>
+<li><strong><code>&lt;agent&gt;.cortex</code> <code>AXM</code>/<code>LIM</code></strong> — behavioral knowledge, inside
+  the identity contract (<code>identity.elevate</code> →
+  <code>IdentityManager.elevate_to_identity</code>).</li>
+</ul>
+<p><code>.lessons.cortex</code> (Level 0) and identities' <code>BEHAVIORAL LESSONS</code>
+section are <strong>deprecated as lesson stores</strong> — identity carries only
+elevated contracts (AXM/LIM), never raw captures.</p>
+</blockquote>
+<p><strong>Learning Flow:</strong></p>
+<pre><code>Capture (single surface)              Elevation (two destinations, governed)
+
+brain.cortex $8 LNG ──┬──▶ brain $11 KNW          (operative: cortex.learn.elevate)
+                      └──▶ &lt;agent&gt;.cortex AXM/LIM  (behavioral: identity.elevate)
+
+   type/cause/lesson/prevention/agent   dry-run → preview_hash → confirm → verify
+</code></pre>
+<p><strong>Fundamental Rule:</strong> Personality does NOT change directly. No
+capture handler writes to the identity contract — only governed
+elevation mutates <code>&lt;agent&gt;.cortex</code>, with dry-run, confirmation hash
+and atomic post-write verification (<code>silent_corruption</code> axiom).</p>
+<p><strong>Capture:</strong> <code>identity.record</code> (all kinds) and any consolidation
+path (cycle.close, pulse sweeps) write <code>LNG</code> to the project brain's
+<code>$8</code>. The LNG's <code>agent</code> field preserves originator attribution —
+needed to decide which contract a behavioral lesson elevates to.</p>
+<p><strong>Behavioral elevation (<code>identity.elevate</code>, MCP):</strong> reads the LNG
+from the brain, proposes <code>AXM</code> (contract_type=AXIOM) or <code>LIM</code>
+(LIMIT), writes via <code>IdentityManager.elevate_to_identity</code> — the only
+sanctioned identity-mutation path (atomic write with <code>.bak</code>,
+canonical escaping, dedup by <code>(sigil, name)</code>, post-write
+verification with rollback). Permission: <code>CONDITIONAL_MUTATING</code> —
+auditor previews only; governor/executor apply.</p>
+<h3 id="typical-sigils">Typical Sigils</h3>
+<table>
+<thead>
+<tr>
+<th>Sigil</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IDN</td>
+<td>Agent identity (name, role, purpose)</td>
+</tr>
+<tr>
+<td>AXM</td>
+<td>Behavioral axioms</td>
+</tr>
+<tr>
+<td>LIM</td>
+<td>Operative limits</td>
+</tr>
+<tr>
+<td>DESC</td>
+<td>Textual description of the identity</td>
+</tr>
+<tr>
+<td>ROLE</td>
+<td>Role definition (attributions and limitations)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="example">Example</h3>
+<pre><code class="language-cortex">$1: IDENTITY
+
+IDN:alfred{name:&quot;Alfred&quot;, role:&quot;assistant&quot;, kind:&quot;behavioral&quot;,
+  purpose:&quot;Asistente personal del Arquitecto&quot;, version:&quot;2.0.0&quot;}
+
+$2: BEHAVIORAL DIMENSIONS
+
+AXM:workflow_fidelity{ Respeto irrestricto a los workflows
+de gobierno. Cada paso se ejecuta en el orden definido. }
+
+$3: ROLES
+
+ROLE:governor{attributions:&quot;crear BLPs, asignar ejecutores, verificar ACs&quot;,
+  restrictions:&quot;no ejecutar tareas directamente&quot;, status:&quot;current&quot;}
+
+ROLE:executor{attributions:&quot;ejecutar tareas, reportar progreso&quot;,
+  restrictions:&quot;no modificar governance files&quot;, status:&quot;current&quot;}
+
+$4: AXIOMS
+
+AXM:workflow_fidelity{ Respeto irrestricto a los workflows
+de gobierno. Cada paso se ejecuta en el orden definido. }
+</code></pre>
+<hr />
+<h2 id="4-level-2-skill">§4: Level 2 — SKILL</h2>
+<p><strong>Type:</strong> <code>procedural</code>
+<strong>Purpose:</strong> Capabilities an agent can incorporate directly into its work — the "how to do it" in a simple, efficient, orderly and methodologically acceptable way.</p>
+<h3 id="definition">Definition</h3>
+<p>SKILLs are an <strong>industry standard</strong> for sharing specialization for agents on specialized tasks/activities. They are ultra-specialized reference books.</p>
+<h3 id="format">Format</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Physical format</td>
+<td><code>.md</code> (markdown)</td>
+</tr>
+<tr>
+<td>Internal content</td>
+<td>codec-cortex</td>
+</tr>
+<tr>
+<td>Purpose</td>
+<td>Enable universal adoption (agents + technologies)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="two-kinds-of-skills">Two Kinds of SKILLs</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Origin</th>
+<th>Modifiable</th>
+<th>Evolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Native</strong></td>
+<td>Built in ArqUX</td>
+<td>YES</td>
+<td>Adapts to our needs</td>
+</tr>
+<tr>
+<td><strong>Inherited</strong></td>
+<td>Third parties / Industry</td>
+<td>NO</td>
+<td>Used as-is (format converted)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="inherited-skill-adoption-flow">Inherited SKILL Adoption Flow</h3>
+<pre><code>Inherited SKILL (third parties)
+         ↓
+skills/originals/   ← native MD (NOT used directly)
+         ↓
+Conversion to CORTEX format
+         ↓
+skills/             ← cortex.md ready to use
+         ↓
+Internal flag: inherited/foreign/proprietary
+</code></pre>
+<h3 id="directory-structure">Directory Structure</h3>
+<pre><code>.arqux/skills/
+├── protocol.skill.md      ← Native (evolves)
+├── cortex.skill.md        ← Native (evolves)
+├── mcp-handlers.skill.md  ← Inherited (converted)
+└── originals/
+    └── mcp-handlers.md    ← Original MD (reference)
+</code></pre>
+<h3 id="inheritance-flag">Inheritance Flag</h3>
+<pre><code class="language-cortex">SKILL:mcp_handlers{source:&quot;third-party&quot;,
+  origin:&quot;opencode&quot;,
+  kind:&quot;inherited&quot;,
+  adapted:&quot;2025-07-10&quot;}
+</code></pre>
+<h3 id="current-state">Current State</h3>
+<p>All existing SKILLs in ArqUX are <strong>native</strong> and evolve with the project. The <code>originals/</code> directory will be used when third-party skills are incorporated.</p>
+<h3 id="rules">Rules</h3>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Native</td>
+<td>They evolve, adapt, refine</td>
+</tr>
+<tr>
+<td>Inherited</td>
+<td>Preserved in <code>originals/</code>, converted to CORTEX</td>
+</tr>
+<tr>
+<td>Noise</td>
+<td>Avoid introducing non-specialized content</td>
+</tr>
+<tr>
+<td>Ultra-specialized</td>
+<td>Each SKILL = one specific capability</td>
+</tr>
+</tbody>
+</table>
+<h3 id="typical-sigils_1">Typical Sigils</h3>
+<table>
+<thead>
+<tr>
+<th>Sigil</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WRK</td>
+<td>Procedures and workflows</td>
+</tr>
+<tr>
+<td>AXM</td>
+<td>Procedural axioms</td>
+</tr>
+<tr>
+<td>LIM</td>
+<td>Capability limits</td>
+</tr>
+<tr>
+<td>STP</td>
+<td>Execution steps</td>
+</tr>
+</tbody>
+</table>
+<h3 id="example_1">Example</h3>
+<pre><code class="language-cortex">$1: PROTOCOL
+
+WRK:session_start{
+  1:&quot;Leer brain.cortex&quot;,
+  2:&quot;Presentar dashboard&quot;,
+  3:&quot;Preguntar objetivo&quot;}
+
+$2: DECISION FRAMEWORK
+
+AXM:mode_aware{
+  design:&quot;documentar sin ejecutar&quot;,
+  exec:&quot;ejecutar con checkpoints&quot;,
+  review:&quot;verificar ACs&quot;}
+</code></pre>
+<hr />
+<h2 id="5-level-3-brain">§5: Level 3 — BRAIN</h2>
+<p><strong>Type:</strong> <code>brain</code>
+<strong>Files:</strong> <code>brain.cortex</code>, <code>meta-brain.cortex</code>.</p>
+<h3 id="definition_1">Definition</h3>
+<p>The Brain is the <strong>project's live state</strong> — it captures what the agent is doing right now: active cycle, running blueprints, focus and current progress.</p>
+<h3 id="fundamental-rule_1">Fundamental Rule</h3>
+<p>A brain MUST have at least one active <strong>FCS</strong> and one active <strong>OBJ</strong> at all times.
+Without active focus and objective, the brain is semantically invalid.</p>
+<h3 id="mandatory-fields">Mandatory Fields</h3>
+<table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>Required fields</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FCS</td>
+<td><code>what</code> (non-empty), <code>status</code> (current/blocked), <code>survive</code></td>
+<td><code>status:done</code> does NOT count as active</td>
+</tr>
+<tr>
+<td>OBJ</td>
+<td><code>goal</code> (non-empty), <code>status</code> (current/blocked), <code>survive</code></td>
+<td><code>status:done</code> does NOT count as active</td>
+</tr>
+<tr>
+<td>WRK</td>
+<td><code>current</code> (non-empty), <code>blocked</code> (no), <code>survive</code></td>
+<td>Current execution state</td>
+</tr>
+</tbody>
+</table>
+<h3 id="associated-errors">Associated Errors</h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Condition</th>
+<th>Severity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E024_LEVEL2_MISSING_FOCUS</td>
+<td>No active FCS with non-empty <code>what</code></td>
+<td>Non-bypassable error</td>
+</tr>
+<tr>
+<td>E024_LEVEL2_MISSING_FOCUS</td>
+<td>No active OBJ with non-empty <code>goal</code></td>
+<td>Non-bypassable error</td>
+</tr>
+<tr>
+<td>E034_CRITICAL_REQUIRED_FIELD_EMPTY</td>
+<td>Required field exists but is empty ("", "null", "tbd")</td>
+<td>Non-bypassable error</td>
+</tr>
+<tr>
+<td>E032_CRITICAL_SIGIL_INCOMPLETE</td>
+<td>A required field is missing entirely</td>
+<td>Non-bypassable error</td>
+</tr>
+</tbody>
+</table>
+<h3 id="closed-state-rule">Closed-State Rule</h3>
+<p><code>status: "done"</code> is a closed state, NOT an active state.
+A brain with FCS <code>status:done</code> does NOT satisfy Level 3.</p>
+<h3 id="canonical-brain-structure">Canonical Brain Structure</h3>
+<blockquote>
+<p><strong>Current canon:</strong> <code>docs/es/especificacion/secciones-cerebro-canon.md</code>
+($0–$15, includes <code>AXIOMS</code> in <code>$2</code> — each brain's own behavioral
+axioms, imposed by the project or elevated by forced learning).
+The table below reflects that canon — <strong>note it documents the
+historical $0–$15 layout; the current GRADIENT-12 canon lives in
+<code>cerebro-canon.md</code>.</strong></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Content</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$0</td>
+<td>Local sigil glossary</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>$1</td>
+<td>IDENTITY — governor, project</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>$2</td>
+<td>AXIOMS — project behavioral axioms</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>$3</td>
+<td>FOCUS — active FCS</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>$4</td>
+<td>OBJECTIVES — active OBJ</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>$5</td>
+<td>SESSIONS — session history</td>
+<td>Optional</td>
+</tr>
+<tr>
+<td>$6</td>
+<td>HANDOFFS — agent handoffs</td>
+<td>Optional</td>
+</tr>
+<tr>
+<td>$7</td>
+<td>PULSE — event audit (bounded)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>$8</td>
+<td>LESSONS — learned lessons</td>
+<td>Optional</td>
+</tr>
+<tr>
+<td>$9</td>
+<td>ACTIVE_CONTEXT — current WRK</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>$10</td>
+<td>RISKS — risks, limits and constraints</td>
+<td>Optional</td>
+</tr>
+<tr>
+<td>$11</td>
+<td>KNOWLEDGE — stable knowledge</td>
+<td>Optional</td>
+</tr>
+<tr>
+<td>$12</td>
+<td>CONCURRENCY — version control</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>$13</td>
+<td>ISSUES — incident record</td>
+<td>Optional</td>
+</tr>
+<tr>
+<td>$14</td>
+<td>LOOPS — autonomous loops</td>
+<td>Optional</td>
+</tr>
+<tr>
+<td>$15</td>
+<td>ARQUX_METADATA — artifact metadata</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="example_2">Example</h3>
+<pre><code class="language-cortex">$3: FOCUS
+
+FCS:current{what:&quot;Implementar validación de duplicados&quot;,
+  priority:&quot;medium&quot;, status:&quot;current&quot;, survive:&quot;work&quot;}
+
+$4: OBJECTIVES
+
+OBJ:_1{goal:&quot;Completar BLP-003 con auto-numeración&quot;,
+  status:&quot;current&quot;, success:&quot;E3 resuelto&quot;, survive:&quot;work&quot;}
+</code></pre>
+<hr />
+<h2 id="6-level-inference">§6: Level Inference</h2>
+<p>The level is determined automatically by 4 rules in precedence order:</p>
+<table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Method</th>
+<th>How determined</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>kind</code> attribute in IDN</td>
+<td><code>IDN:agent{kind:"behavioral"}</code> → Level 1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>File name</td>
+<td><code>brain.cortex</code> → Level 3, <code>&lt;agent&gt;.cortex</code> → Level 1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Sigil signature</td>
+<td><code>WRK</code>+<code>FCS</code> present → Level 3 (brain)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Default</td>
+<td>Unclassified → Level 0 (package)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sigil-signature-rule">Sigil Signature Rule</h3>
+<table>
+<thead>
+<tr>
+<th>Sigil combination</th>
+<th>Inferred level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WRK</code> + <code>FCS</code> present</td>
+<td>Level 3 (brain)</td>
+</tr>
+<tr>
+<td><code>IDN</code> + <code>AXM</code> present, <code>WRK</code> absent</td>
+<td>Level 1 (behavioral)</td>
+</tr>
+<tr>
+<td>Procedural (WRK without FCS)</td>
+<td>Level 2 (skill)</td>
+</tr>
+<tr>
+<td>No combination</td>
+<td>Level 0 (package)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-rules-common-to-all-levels">§7: Rules Common to All Levels</h2>
+<h3 id="survive-retention-policy">survive — Retention Policy</h3>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>min</code></td>
+<td>Minimum retention — survives only explicit deletion</td>
+<td>P0 (critical)</td>
+</tr>
+<tr>
+<td><code>recovery</code></td>
+<td>Recovery-mode retention</td>
+<td>P1</td>
+</tr>
+<tr>
+<td><code>work</code></td>
+<td>Normal work retention</td>
+<td>P2 (default)</td>
+</tr>
+<tr>
+<td><code>full</code></td>
+<td>Complete retention</td>
+<td>P3+</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Validation:</strong> <code>survive</code> only accepts the values above.
+Any other value produces <code>E025_INVALID_SURVIVE</code>.</p>
+<h3 id="severityblocking-independent-protection">severity:blocking — Independent Protection</h3>
+<p>A <code>CNST</code> with <code>severity:blocking</code> is protected independently of <code>survive</code>.
+Retention and protection are <strong>orthogonal</strong>.</p>
+<h3 id="attrs-pos-positional-arity">attrs-pos — Positional Arity</h3>
+<p><code>attrs-pos</code> sigils must have exactly the number of positional values their contract declares in $0.
+Excess values are silently discarded with <code>E027_ATTRS_POS_ARITY</code>.</p>
+<h3 id="secrets-absolute-prohibition">Secrets — Absolute Prohibition</h3>
+<p>No CORTEX file may contain plaintext secrets:</p>
+<ul>
+<li>API keys, tokens, passwords</li>
+<li>URLs with embedded credentials</li>
+<li>Private keys</li>
+</ul>
+<p>This applies at ALL levels without exception and is not bypassable.</p>
+<hr />
+<h2 id="8-summary-table">§8: Summary Table</h2>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Name</th>
+<th>Type</th>
+<th>Files</th>
+<th>Live state</th>
+<th>Key error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>PACKAGE</td>
+<td>Personal Library</td>
+<td>Dense documents (<code>&lt;agent&gt;.lessons.cortex</code> <strong>deprecated</strong> 2026-11-15 — lessons only in brain <code>$8</code>)</td>
+<td><strong>LIVE</strong> (updates)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>1</td>
+<td>BEHAVIORAL</td>
+<td>Identity</td>
+<td><code>&lt;agent&gt;.cortex</code></td>
+<td>FORBIDDEN (elevation only)</td>
+<td>E023_LEVEL1_LIVE_STATE</td>
+</tr>
+<tr>
+<td>2</td>
+<td>SKILL</td>
+<td>Procedural</td>
+<td><code>.md</code> with cortex content</td>
+<td>By design/evolution</td>
+<td>—</td>
+</tr>
+<tr>
+<td>3</td>
+<td>BRAIN</td>
+<td>State</td>
+<td><code>brain.cortex</code>, <code>meta-brain.cortex</code></td>
+<td>REQUIRED (FCS+OBJ)</td>
+<td>E024_LEVEL3_MISSING_FOCUS</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="9-diagrams">§9: Diagrams</h2>
+<h3 id="level-relationship-diagram">Level Relationship Diagram</h3>
+<pre><code class="language-puml">@startuml
+title CORTEX Level Relationship - ArqUX
+
+package &quot;CORTEX\n(Format)&quot; as cortex {
+  [Sigil Syntax] as syntax
+  [Sections $0..$N] as sections
+  [Types: attrs, cuerpo] as types
+}
+
+package &quot;Level 0: Personal Library&quot; as l0 {
+  [Dense documents] as docs
+  [Classified] as classified
+  [Practical use] as practical
+  note right: LIVE, updates
+}
+
+package &quot;Level 1: Behavioral&quot; as l1 {
+  [Identities] as identities
+  [Roles] as roles
+  [AXM, LIM, DESC] as behavioral_sigils
+  note right: Two groups: Identities\nand Roles. SKILLs excluded
+}
+
+package &quot;Level 2: SKILL&quot; as l2 {
+  [skill.md] as skill_file
+  [Procedural] as procedural
+  [WRK, AXM, LIM] as skill_sigils
+  note right: Native (evolves)\nor Inherited (originals/)
+}
+
+package &quot;Level 3: BRAIN&quot; as l3 {
+  [brain.cortex] as brain_file
+  [meta-brain.cortex] as metabrain
+  [FCS, OBJ, WRK] as brain_sigils
+  note right: Required: active FCS+OBJ
+}
+
+syntax --&gt; sections
+syntax --&gt; types
+
+cortex --&gt; l0 : base
+cortex --&gt; l1 : base
+cortex --&gt; l2 : base
+cortex --&gt; l3 : base
+
+l1 --&gt; l2 : agent with identity\nhas skills
+l2 --&gt; l3 : skills help\nexecute brain
+@enduml
+</code></pre>
+<h3 id="usage-sequence-diagram">Usage Sequence Diagram</h3>
+<pre><code class="language-puml">@startuml
+title CORTEX Level Usage Sequence - ArqUX
+
+actor Architect
+participant &quot;Level 1\nBehavioral&quot; as l1
+participant &quot;Level 2\nSKILL&quot; as l2
+participant &quot;Level 3\nBRAIN&quot; as l3
+
+== Phase 1: Identity ==
+Architect -&gt; l1: Create agent identity
+note right: alfred.cortex\nIDN, AXM, DESC, ROLE
+l1 --&gt; Architect: Identity ready
+
+== Phase 2: Skills ==
+Architect -&gt; l2: Load native skill
+note right: protocol.skill.md\nProcedural
+l2 --&gt; Architect: Skill ready
+
+== Phase 3: Governance ==
+Architect -&gt; l3: workspace.init(path)
+l3 -&gt; l1: Load agent identity
+l1 --&gt; l3: Identity validated
+note right: meta-brain.cortex\nFCS, OBJ, WRK
+l3 --&gt; Architect: Workspace governed
+
+Architect -&gt; l3: project.init(name, path)
+note right: brain.cortex\nactive FCS, OBJ
+l3 --&gt; Architect: Project registered
+
+== Phase 4: Execution ==
+Architect -&gt; l3: cycle.create(name)
+l3 --&gt; Architect: Cycle ready
+
+Architect -&gt; l3: blueprint.create(obj)
+l3 --&gt; Architect: BLP in draft
+
+== Phase 5: Learning ==
+Architect -&gt; l3: cycle.close()
+l3 -&gt; l3: cortex.learn (elevate LNG)
+l3 --&gt; Architect: Lessons registered
+
+note over l1, l3
+  Level 0 (PACKAGE) =
+  agent library + lesson packages
+end note
+@enduml
+</code></pre>
+<hr />
+<blockquote>
+<p>HCORTEX-READ document.
+Version: 3.0 — 2026-07-10.
+Belongs to the ArqUX framework, not CODEC-CORTEX.</p>
+</blockquote>
+<!-- DOC-FOOT -->
+<hr>
+<p align="center"><sub>ArqUX 1.1.0 · verified 2026-11-15 · <a href="/reference/">documentation index</a></sub></p>
+<!-- /DOC-FOOT --></div><nav class="docs-prevnext" data-pagefind-ignore aria-label="Documents"><a class="docs-prev" href="/reference/especificacion/migracion/"><small>Previous</small><span>Reconciliation and migration debt — GRADIENT-12</span></a><a class="docs-next" href="/reference/especificacion/operaciones-canon/"><small>Next</small><span>Canon — operative artifacts (audits, reports, archive, backups, contexts, templates, scripts, sidecars)</span></a></nav></article><aside class="docs-toc" data-pagefind-ignore><details class="docs-toc-details" open><summary>On this page</summary><nav aria-label="On this page"><ol class="docs-toc-list"><li class="toc-l3"><a href="#cortex-levels-quick-view">CORTEX Levels — Quick View</a></li><li class="toc-l2"><a href="#1-what-is-a-level">§1: What is a Level?</a></li><li class="toc-l2"><a href="#2-level-0-agents-personal-library">§2: Level 0 — Agent&#x27;s Personal Library</a></li><li class="toc-l3"><a href="#purpose">Purpose</a></li><li class="toc-l3"><a href="#typical-use">Typical Use</a></li><li class="toc-l3"><a href="#characteristics">Characteristics</a></li><li class="toc-l2"><a href="#3-level-1-behavioral">§3: Level 1 — Behavioral</a></li><li class="toc-l3"><a href="#two-fundamental-groups">Two Fundamental Groups</a></li><li class="toc-l3"><a href="#fundamental-rule">Fundamental Rule</a></li><li class="toc-l3"><a href="#level-1-files">Level 1 Files</a></li><li class="toc-l3"><a href="#role-aliases-governor-executor-auditor">Role aliases (governor / executor / auditor)</a></li><li class="toc-l3"><a href="#identity-learning-system">Identity Learning System</a></li><li class="toc-l3"><a href="#typical-sigils">Typical Sigils</a></li><li class="toc-l3"><a href="#example">Example</a></li><li class="toc-l2"><a href="#4-level-2-skill">§4: Level 2 — SKILL</a></li><li class="toc-l3"><a href="#definition">Definition</a></li><li class="toc-l3"><a href="#format">Format</a></li><li class="toc-l3"><a href="#two-kinds-of-skills">Two Kinds of SKILLs</a></li><li class="toc-l3"><a href="#inherited-skill-adoption-flow">Inherited SKILL Adoption Flow</a></li><li class="toc-l3"><a href="#directory-structure">Directory Structure</a></li><li class="toc-l3"><a href="#inheritance-flag">Inheritance Flag</a></li><li class="toc-l3"><a href="#current-state">Current State</a></li><li class="toc-l3"><a href="#rules">Rules</a></li><li class="toc-l3"><a href="#typical-sigils_1">Typical Sigils</a></li><li class="toc-l3"><a href="#example_1">Example</a></li><li class="toc-l2"><a href="#5-level-3-brain">§5: Level 3 — BRAIN</a></li><li class="toc-l3"><a href="#definition_1">Definition</a></li><li class="toc-l3"><a href="#fundamental-rule_1">Fundamental Rule</a></li><li class="toc-l3"><a href="#mandatory-fields">Mandatory Fields</a></li><li class="toc-l3"><a href="#associated-errors">Associated Errors</a></li><li class="toc-l3"><a href="#closed-state-rule">Closed-State Rule</a></li><li class="toc-l3"><a href="#canonical-brain-structure">Canonical Brain Structure</a></li><li class="toc-l3"><a href="#example_2">Example</a></li><li class="toc-l2"><a href="#6-level-inference">§6: Level Inference</a></li><li class="toc-l3"><a href="#sigil-signature-rule">Sigil Signature Rule</a></li><li class="toc-l2"><a href="#7-rules-common-to-all-levels">§7: Rules Common to All Levels</a></li><li class="toc-l3"><a href="#survive-retention-policy">survive — Retention Policy</a></li><li class="toc-l3"><a href="#severityblocking-independent-protection">severity:blocking — Independent Protection</a></li><li class="toc-l3"><a href="#attrs-pos-positional-arity">attrs-pos — Positional Arity</a></li><li class="toc-l3"><a href="#secrets-absolute-prohibition">Secrets — Absolute Prohibition</a></li><li class="toc-l2"><a href="#8-summary-table">§8: Summary Table</a></li><li class="toc-l2"><a href="#9-diagrams">§9: Diagrams</a></li><li class="toc-l3"><a href="#level-relationship-diagram">Level Relationship Diagram</a></li><li class="toc-l3"><a href="#usage-sequence-diagram">Usage Sequence Diagram</a></li></ol></nav></details></aside></div></div><dialog id="docs-search-dialog" class="docs-search-dialog" aria-labelledby="docs-search-title"><div class="docs-search-head"><h2 id="docs-search-title">Search documentation</h2><button type="button" class="docs-search-close" data-docs-search-close>Close</button></div><div class="docs-search-body"><label class="docs-sr" for="docs-search-input">Search documentation</label><input type="search" id="docs-search-input" class="docs-search-input" autocomplete="off" spellcheck="false" placeholder="Search documentation…" aria-controls="docs-search-results" aria-describedby="docs-search-status"><p id="docs-search-status" class="docs-search-status" role="status" aria-live="polite"></p><ul id="docs-search-results" class="docs-search-results" aria-label="Search results"></ul></div><noscript><p class="docs-search-note">Search needs JavaScript; use the category index instead.</p></noscript><p class="docs-search-note">Local search with Pagefind. Queries never leave your browser.</p></dialog><script type="application/json" id="docs-glossary-data">[{"key": "workspace", "term": "workspace", "definition": "Governed ArqUX working space (default ~/arqux-workspace): holds .arqux/, AGENTS.md and the EMPIEZA-AQUI.md guide."}, {"key": "proyecto", "term": "project", "definition": "A user work unit registered inside a workspace; its data is private."}, {"key": "ciclo", "term": "cycle", "definition": "A work period with purpose, scope, objectives and control points."}, {"key": "blueprint", "term": "blueprint", "definition": "Detailed plan for an initiative: context, design, tasks, acceptance criteria and risks."}, {"key": "brain", "term": "brain", "definition": "Project CORTEX file (brain.cortex) with focus, objectives, decisions, lessons and sessions; read and written through handlers."}, {"key": "evidencia", "term": "evidence", "definition": "Verifiable record of decisions, tasks and audits showing what happened."}, {"key": "sesion", "term": "session", "definition": "An agent work unit with context, timelog and recorded closure."}, {"key": "timelog", "term": "timelog", "definition": "Native record of a session's activity blocks."}, {"key": "skill", "term": "skill", "definition": "Reusable knowledge and procedure module (.arqux/skills)."}, {"key": "handler", "term": "handler", "definition": "MCP/CLI operation that reads or changes governed state."}, {"key": "mcp", "term": "MCP", "definition": "Model Context Protocol: standard channel for an agent to use ArqUX handlers; it is optional (Level 1 = files and terminal)."}, {"key": "identidad", "term": "identity", "definition": "Named catalog actor (alfred, jarvis, heimdall, seshat) that signs operations."}, {"key": "rol", "term": "role", "definition": "governor, executor or auditor; limits the operations an actor may request."}, {"key": "gobernador", "term": "governor", "definition": "Role that can register projects and approve governance changes."}, {"key": "ficha", "term": "brief", "definition": "Reusable document summarizing sources, decision, reason and pending items for a task."}]</script></main><footer class="wrap"><a href="/personal/">ArqUX · Personal edition</a><a href="https://github.com/FidelErnesto03/arqux/blob/18abadec0f0546b91b5c1208ac6b517607900628/LICENSE" target="_blank" rel="noopener">Open source · Apache 2.0</a><a href="/editions/">Editions</a><a href="/releases/">Releases</a><p class="brandsig">Audit. Replay. Query. · Your project files stay on your computer. Check what you share with your AI tool.</p></footer><div role="status" id="notice"></div></body></html>

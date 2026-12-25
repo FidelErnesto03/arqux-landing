@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="es"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo del contrato de fallos · ArqUX</title><meta name="description" content="Catálogo del contrato de fallos — Todo código de resultado que ArqUX 1.0.1 puede emitir — significado, causa típica, recuperación accionable y test que lo cubre. Extraído del código fuente (src/arqux/); ningún c...">
+<link rel="icon" href="/assets/arqux-map/marca.svg"><link rel="preload" href="/assets/arqux-map/inter-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/arqux-map/mapa.css"><script defer src="/assets/arqux-map/mapa.js"></script><meta name="theme-color" content="#0b1d31">
+<link rel="canonical" href="https://arqux.ai/es/referencia/referencia/errores/">
+
+<link rel="alternate" hreflang="en" href="https://arqux.ai/reference/referencia/errores/">
+<link rel="alternate" hreflang="es" href="https://arqux.ai/es/referencia/referencia/errores/">
+<link rel="alternate" hreflang="x-default" href="https://arqux.ai/reference/referencia/errores/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://arqux.ai/es/referencia/referencia/errores/">
+<meta property="og:title" content="Catálogo del contrato de fallos · ArqUX"><meta property="og:description" content="Catálogo del contrato de fallos — Todo código de resultado que ArqUX 1.0.1 puede emitir — significado, causa típica, recuperación accionable y test que lo cubre. Extraído del código fuente (src/arqux/); ningún c...">
+<meta property="og:image" content="https://arqux.ai/assets/brand/og-image.png">
+<link rel="stylesheet" href="/assets/arqux-map/funciones.css">
+<link rel="stylesheet" href="/assets/work/work.css"><script defer src="/assets/work/work.js"></script>
+<link rel="stylesheet" href="/assets/docs/docs.css"><script defer src="/assets/docs/docs.js"></script></head>
+<body data-page="docs" class="inside page-docs"><a href="#contenido" class="skip">Saltar al contenido</a>
+<header><div class="wrap bar"><a class="brand" href="/es/" aria-label="ArqUX · Inicio"><img width="42" height="46" alt="" src="/assets/arqux-map/marca.svg">ArqUX</a>
+<nav id="mainlinks" aria-label="Principal"><a href="/es/">Inicio</a><a href="/es/casos/">Casos de trabajo</a><a href="/es/mapa/">Mapa</a><a href="/es/referencia/" class="is-section">Documentación</a><a href="/es/acompanamiento/">Acompañamiento</a></nav>
+<div class="actions"><a class="language" href="/reference/referencia/errores/" hreflang="en" lang="en" aria-label="View in English">EN</a><a class="gitlink" href="https://github.com/FidelErnesto03/arqux" target="_blank" rel="noopener" aria-label="GitHub de ArqUX"><svg aria-hidden="true" class="ic git" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.26.79-.56v-2.23c-3.23.7-3.91-1.38-3.91-1.38-.52-1.34-1.29-1.69-1.29-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.19 1.78 1.19 1.03 1.77 2.71 1.25 3.37.96.1-.75.4-1.26.73-1.54-2.58-.29-5.28-1.29-5.28-5.73 0-1.27.45-2.31 1.19-3.12-.12-.29-.51-1.48.11-3.08 0 0 .98-.31 3.19 1.19a11.2 11.2 0 0 1 5.82 0c2.22-1.5 3.19-1.19 3.19-1.19.62 1.6.23 2.79.11 3.08.74.81 1.19 1.85 1.19 3.12 0 4.45-2.71 5.43-5.29 5.72.42.36.79 1.06.79 2.14v3.27c0 .3.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg><span>GitHub</span></a><a class="cta" href="/es/empezar/">Empezar</a><button type="button" id="menu" aria-label="Menú" aria-expanded="false" aria-controls="mainlinks"><svg aria-hidden="true" class="ic burger" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg aria-hidden="true" class="ic close" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div></div></header><main id="contenido" tabindex="-1"><div class="page wrap topic docs-shell"><div class="docs-top"><nav class="docs-breadcrumb" aria-label="Migas de pan"><a href="/es/referencia/">Documentación</a> <span aria-hidden="true">/</span><span>Referencia</span> <span aria-hidden="true">/</span><span>Catálogo del contrato de fallos</span></nav><button type="button" class="docs-search-btn" data-docs-search aria-haspopup="dialog" aria-controls="docs-search-dialog">Buscar en la documentación</button></div><div class="docs-grid"><aside class="docs-sidebar" data-pagefind-ignore><details class="docs-nav-details" open><summary>Índice de documentación</summary><nav aria-label="Índice de documentación"><ul class="docs-nav-cats"><li class="docs-nav-cat"><p class="docs-nav-cat-title">Empezar</p><ul><li><a href="/es/referencia/tutorial/inicio-rapido/">Inicio rápido — tu primer workspace gobernado en 10 minutos</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Guías</p><ul><li><a href="/es/referencia/guias/actualizar-a-1-0/">Actualizar un workspace de 0.9.0 a 1.0.0</a></li><li><a href="/es/referencia/guias/arranque-agente/">Arrancar un agente con contexto gobernado</a></li><li><a href="/es/referencia/guias/auditar-trabajo/">Auditar el trabajo de un agente</a></li><li><a href="/es/referencia/guias/despliegue/">Desplegar ArqUX en tu entorno</a></li><li><a href="/es/referencia/guias/evidencia-y-cumplimiento/">Evidencia y cumplimiento — guía para CISO</a></li><li><a href="/es/referencia/guias/primeros-pasos/">Primeros pasos con ArqUX</a></li><li><a href="/es/referencia/guias/proyectar-agentes/">Proyectar el gobierno a cada agente</a></li><li><a href="/es/referencia/guias/sincronizar-equipo/">Sincronizar políticas en equipo</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Referencia</p><ul><li><a href="/es/referencia/formato-documental/">Formato documental ArqUX — presentación oficial de la documentación</a></li><li><a href="/es/referencia/referencia/cli/">Referencia CLI arqux</a></li><li><a href="/es/referencia/referencia/configuracion/">Configuración de ArqUX</a></li><li><a href="/es/referencia/referencia/errores/" aria-current="page">Catálogo del contrato de fallos</a></li><li><a href="/es/referencia/referencia/formatos/">Formatos de artefactos de producto</a></li><li><a href="/es/referencia/referencia/handler-guides/">Mapa handler → guía GDE</a></li><li><a href="/es/referencia/referencia/tiers/">Matriz tier × rol de handlers</a></li><li><a href="/es/referencia/referencia/vault/">Vault de credenciales por proyecto</a></li><li class="docs-nav-sub">Especificación</li><li><a href="/es/referencia/especificacion/">docs/es/especificacion/ — el dominio .cortex del framework ArqUX</a></li><li><a href="/es/referencia/especificacion/aprendizaje/">Motor de Aprendizaje — fuentes, candidatos, router y dinámica</a></li><li><a href="/es/referencia/especificacion/artefactos/">Censo de artefactos .cortex del framework ArqUX</a></li><li><a href="/es/referencia/especificacion/cerebro-canon/">Canon de Secciones — brain.cortex (Nivel 3 / BRAIN)</a></li><li><a href="/es/referencia/especificacion/conformidad/">Conformidad código ↔ canon — matriz de revisión</a></li><li><a href="/es/referencia/especificacion/coordinacion-canon/">Canon — COORDINATION-CORTEX 1.0</a></li><li><a href="/es/referencia/especificacion/eventos-timelog/">Ciclo de vida de los eventos — timelog $5 EVENTS</a></li><li><a href="/es/referencia/especificacion/formato/">Formato .cortex — reglas físicas transversales</a></li><li><a href="/es/referencia/especificacion/gobernanza-canon/">Canon — artefactos de ciclo de vida (cycles/, issues/)</a></li><li><a href="/es/referencia/especificacion/habilidad-canon/">Canon — SKILL-CORTEX 1.1 (skills/.skill.md)</a></li><li><a href="/es/referencia/especificacion/identidad-canon/">Canon — IDENTITY-CORTEX 1.0 (identities/.cortex)</a></li><li><a href="/es/referencia/especificacion/meta-cerebro-canon/">Canon — meta-brain.cortex (Nivel 3 / META-BRAIN del workspace)</a></li><li><a href="/es/referencia/especificacion/migracion/">Deuda de reconciliación y migración — GRADIENT-12</a></li><li><a href="/es/referencia/especificacion/niveles-cortex-arqux/">Niveles de Documento CORTEX — ArqUX Framework</a></li><li><a href="/es/referencia/especificacion/operaciones-canon/">Canon — artefactos operativos (audits, reports, archive, backups, contexts, templates, scripts, sidecars)</a></li><li><a href="/es/referencia/especificacion/registro-canon/">Canon — learn-policies.cortex (config del motor de aprendizaje)</a></li><li><a href="/es/referencia/especificacion/secciones-cerebro-canon/">Canon de Secciones — brain.cortex (Nivel 3 / BRAIN)</a></li><li><a href="/es/referencia/especificacion/timelog-canon/">Canon — timelog/SESNNN.cortex (sesión / episódico)</a></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Conceptos</p><ul><li><a href="/es/referencia/explicacion/">docs/es/explicacion/ — el por qué del sistema</a></li><li><a href="/es/referencia/explicacion/alias-y-solapamientos/">Aliases y solapamientos de handlers (ADR)</a></li><li><a href="/es/referencia/explicacion/casos-limite/">Casos límite del sistema</a></li><li><a href="/es/referencia/explicacion/coordinacion-esencial/">Coordinación esencial: sesión simple, timelog y evidencia</a></li><li><a href="/es/referencia/explicacion/coordinacion-ui/">Coordinación en el portal y retención de sesiones</a></li><li><a href="/es/referencia/explicacion/frontera-codec/">Frontera del codec — codec-cortex 1.0.x</a></li><li><a href="/es/referencia/explicacion/journal-y-orden/">Por qué existe el journal y cómo ordena</a></li><li><a href="/es/referencia/explicacion/piloto-coordinacion/">Piloto de coordinación — ROOM, adaptador y RUN</a></li><li><a href="/es/referencia/explicacion/room-worker/">Worker de ROOM harness-agnóstico</a></li><li><a href="/es/referencia/explicacion/sync/">Documentación del Módulo arqux.sync</a></li><li><a href="/es/referencia/explicacion/test-suite-framework/">TEST-SUITE-FRAMEWORK — Suite de pruebas derivada de la evidencia</a></li><li><a href="/reference/root/architecture/">ArqUX architecture</a><span class="docs-nav-lang">EN</span></li><li><a href="/reference/root/evidence/">ArqUX evidence model</a><span class="docs-nav-lang">EN</span></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Operación y seguridad</p><ul><li><a href="/reference/root/permissions/">ArqUX permissions model</a><span class="docs-nav-lang">EN</span></li><li><a href="/reference/root/security/">Security policy</a><span class="docs-nav-lang">EN</span></li><li><a href="/reference/root/threat_model/">ArqUX threat model</a><span class="docs-nav-lang">EN</span></li></ul></li><li class="docs-nav-cat"><p class="docs-nav-cat-title">Contribuir</p><ul><li><a href="/reference/root/code_of_conduct/">Contributor Covenant Code of Conduct</a><span class="docs-nav-lang">EN</span></li><li><a href="/reference/root/contributing/">Contributing to ArqUX</a><span class="docs-nav-lang">EN</span></li><li><a href="/reference/root/">⬡ ArqUX</a><span class="docs-nav-lang">EN</span></li></ul></li></ul></nav></details></aside><article class="docs-content" data-pagefind-body><span hidden data-pagefind-meta="title">Catálogo del contrato de fallos</span><span hidden data-pagefind-meta="category">Referencia</span><span hidden data-pagefind-meta="lang">es</span><p class="kicker" data-pagefind-ignore>Documentación · Referencia</p><header class="docs-head" data-pagefind-ignore><p class="docs-meta">Fuente: <code>docs/es/referencia/errores.md</code> @ <a href="https://github.com/FidelErnesto03/arqux/tree/18abadec0f0546b91b5c1208ac6b517607900628" target="_blank" rel="noopener">18abadec0f</a></p><div class="docs-badges"><span class="docs-badge docs-badge-type">Referencia</span><span class="docs-badge">Versión 1.1.0</span><span class="docs-badge">normative</span><span class="docs-meta-text">Verificado 2026-11-15</span></div><h1>Catálogo del contrato de fallos</h1><p class="docs-lead">Todo código de resultado que ArqUX 1.0.1 puede emitir — significado, causa típica, recuperación accionable y test que lo cubre. Extraído del código fuente (src/arqux/); ningún c...</p><div class="docs-source-links"><a href="https://github.com/FidelErnesto03/arqux/blob/18abadec0f0546b91b5c1208ac6b517607900628/docs/es/referencia/errores.md" target="_blank" rel="noopener">Ver en GitHub</a> · <a href="/es/referencia/referencia/errores/index.md">Markdown</a> · <a href="/reference/referencia/errores/" hreflang="en" lang="en">Ver en inglés</a></div></header><div class="docs-body"><p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="/assets/docs/source/brand/arqux-logo-primary-dark.svg">
+    <img alt="ArqUX" src="/assets/docs/source/brand/arqux-logo-primary-light.svg" width="240">
+  </picture>
+</p>
+<p align="center"><sub>Referencia · Normativo · ArqUX 1.1.0</sub></p>
+
+
+<p>Todo código de resultado que ArqUX 1.0.1 puede emitir — significado, causa típica, recuperación accionable y test que lo cubre. Extraído del código fuente (<code>src/arqux/</code>); ningún código fue inventado. Si el código emite un resultado que aquí no aparece, este documento está desactualizado — repórtelo.</p>
+<h2 id="convenciones-de-salida">Convenciones de salida</h2>
+<table>
+<thead>
+<tr>
+<th>Canal</th>
+<th>Forma</th>
+<th>Cuándo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OUT-ERROR code=&lt;CÓDIGO&gt; reason=&lt;texto&gt;</code></td>
+<td>CORTEX-OUT</td>
+<td>Handler rechaza la invocación — exit 1 vía CLI</td>
+</tr>
+<tr>
+<td><code>OUT-WORK</code></td>
+<td>CORTEX-OUT</td>
+<td>Operación aplicada — exit 0</td>
+</tr>
+<tr>
+<td><code>Exit codes</code></td>
+<td>entero</td>
+<td><code>0</code> éxito · <code>1</code> fallo funcional · <code>2</code> error de uso (parser click)</td>
+</tr>
+<tr>
+<td>Excepción Python</td>
+<td><code>TamperError</code>, <code>PermissionDenied</code>, …</td>
+<td>Superficie de librería — el CLI la traduce a <code>OUT-ERROR</code>/exit≠0</td>
+</tr>
+</tbody>
+</table>
+<p>Regla práctica: un <code>exit 1</code> con <code>ERR_*</code>/<code>OUT-ERROR</code> es rechazo del producto (leer causa); un <code>exit 2</code> es error de invocación (revisar flags con <code>--help</code>).</p>
+<h2 id="acceso-e-identidad">Acceso e identidad</h2>
+<table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Capa</th>
+<th>Significado</th>
+<th>Causa típica</th>
+<th>Recuperación</th>
+<th>Evidencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PERMISSION_DENIED</code></td>
+<td>MCP/CLI</td>
+<td>El rol activo no puede invocar ese handler</td>
+<td>Auditor invoca handler mutante; rol sin privilegio</td>
+<td>Exportar <code>ARQUX_AGENT_ROLE</code> correcto o pedir al governor la operación. En modo legacy (sin <code>ARQUX_STRICT_ROLES=1</code>) el chequeo es laxo — no usar laxo para esquivar una denegación</td>
+<td><code>tests/test_auditor_readonly.py</code></td>
+</tr>
+<tr>
+<td><code>PermissionDenied</code></td>
+<td>librería</td>
+<td>Excepción base — el servidor la traduce a <code>PERMISSION_DENIED</code></td>
+<td>Misma situación en uso programático</td>
+<td>Capturarla y tratar como 403</td>
+<td><code>src/arqux/permissions.py</code></td>
+</tr>
+<tr>
+<td><code>IdentityVerificationError</code></td>
+<td>librería</td>
+<td>Firma HMAC inválida o replay fuera de ventana</td>
+<td>Secreto incorrecto, <code>agent_id</code> no coincide, skew &gt; 300 s</td>
+<td>Verificar <code>ARQUX_AGENT_ID</code>, que <code>.arqux/secrets/&lt;agent&gt;.key</code> existe (0600) y que el reloj está sincronizado</td>
+<td><code>src/arqux/security.py</code>, <code>tests/test_security_hmac.py</code></td>
+</tr>
+<tr>
+<td><code>SESSION_UNBOUND</code></td>
+<td>handler</td>
+<td>Operación exige sesión ligada y no la hay</td>
+<td><code>context_set</code> sin sesión abierta o sesión cerrada</td>
+<td>Abrir sesión con <code>session.context.set</code> antes de operar</td>
+<td>handlers de sesión</td>
+</tr>
+</tbody>
+</table>
+<h2 id="formato-e-integridad">Formato e integridad</h2>
+<table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Capa</th>
+<th>Significado</th>
+<th>Causa típica</th>
+<th>Recuperación</th>
+<th>Evidencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TamperError</code></td>
+<td>librería/CLI</td>
+<td>El sello SHA-256 del <code>.cortex</code> no coincide con su contenido</td>
+<td>Edición manual fuera de handlers, corrupción de disco</td>
+<td><strong>No recomputar el sello a mano.</strong> Restaurar desde <code>.bak</code>/<code>backup</code> o re-escribir vía handler; investigar quién tocó el archivo</td>
+<td><code>tests/test_security_cortex.py</code></td>
+</tr>
+<tr>
+<td><code>ERR_HASH_MISMATCH</code></td>
+<td>CLI</td>
+<td><code>seal.cortex</code>: artefacto difiere del hash registrado al cierre</td>
+<td>Artefacto de ciclo modificado post-cierre</td>
+<td>Comparar <code>recorded</code> vs <code>actual</code>; restaurar el artefacto del backup</td>
+<td><code>tests/test_req_m1.py</code></td>
+</tr>
+<tr>
+<td><code>NOT_FOUND</code></td>
+<td>handler</td>
+<td>Recurso inexistente (proyecto, ciclo, blueprint, entrada)</td>
+<td>ID mal escrito, path equivocado, recurso no creado</td>
+<td>Listar primero (<code>*.list</code>) y verificar <code>path</code> apunta al proyecto correcto</td>
+<td><code>src/arqux/server.py</code> (wrapper genérico)</td>
+</tr>
+<tr>
+<td><code>ERR_MISSING_ENFORCE</code> / <code>ERR_MISSING_ENFORCE_LEVEL</code> / <code>ERR_INVALID_ENFORCE</code> / <code>ERR_INVALID_ENFORCE_LEVEL</code></td>
+<td>policy engine</td>
+<td>Regla de política malformada o nivel enforce ausente</td>
+<td>Regla <code>RUL:</code> sin campo obligatorio o valor fuera del set</td>
+<td>Corregir la regla en el delta; <code>validate_policy_file</code> la diagnostica antes de aplicar</td>
+<td><code>src/arqux/core/policy_engine.py</code></td>
+</tr>
+<tr>
+<td><code>G010_FORMAT_REQUIRED</code></td>
+<td>codec</td>
+<td>El parser estricto rechaza un <code>.cortex</code> sin línea de dialecto <code>$0:format</code></td>
+<td>Archivo escrito por 0.9.x o por un writer antiguo</td>
+<td><code>arqux cortex-migrate &lt;ruta&gt;</code> (vista previa) → <code>--apply</code>; no editar a mano</td>
+<td><code>tests/test_c22_migration.py</code></td>
+</tr>
+<tr>
+<td><code>PARSE_ERROR</code></td>
+<td>handler/CLI</td>
+<td>Un <code>.cortex</code> no pudo parsearse en la frontera de lectura</td>
+<td>Formato legado (G010), artefacto ilegible o corrupto</td>
+<td>Leer los campos <code>kind=</code> + <code>remediation=</code> — nombran el archivo y el comando <code>cortex-migrate</code></td>
+<td><code>src/arqux/cortex_out.py</code>, <code>tests/test_c22_migration.py</code></td>
+</tr>
+<tr>
+<td><code>MIGRATION_REQUIRED</code></td>
+<td>frontera CLI</td>
+<td>Lectura bloqueada: el archivo precede al dialecto estricto; la migración es el remedio sancionado</td>
+<td>Primera lectura tras <code>pip install -U arqux</code> en un workspace 0.9.0</td>
+<td><code>arqux cortex-migrate &lt;ruta&gt;</code> vista previa → <code>--apply</code>; releer después</td>
+<td><code>src/arqux/cortex/diagnostics.py</code>, <code>tests/test_c22_migration.py</code></td>
+</tr>
+<tr>
+<td><code>TASK_PARSE_ERROR</code></td>
+<td>handler</td>
+<td>Un archivo de tarea falló el parseo estricto; la fila se conserva con <code>status: null</code> + <code>kind</code> + <code>remediation</code></td>
+<td>Un <code>.cortex</code> de tareas precede al dialecto o está corrupto</td>
+<td><code>cortex-migrate</code> sobre el workspace; las filas sanas siguen listándose</td>
+<td><code>src/arqux/handlers/task.py</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="sincronia">Sincronía</h2>
+<table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Capa</th>
+<th>Significado</th>
+<th>Causa típica</th>
+<th>Recuperación</th>
+<th>Evidencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ERR_CONFLICT_VERSION</code></td>
+<td>CLI/journal</td>
+<td><code>push-delta</code> con <code>base_version</code> obsoleta</td>
+<td>Otro clone aplicó un delta primero</td>
+<td><code>arqux pull-policy</code> → reconstruir el delta sobre la versión vigente → reintentar con <code>--base</code> nuevo. Es triaje humano por diseño: nunca se sobrescribe</td>
+<td><code>tests/test_req_m3.py</code></td>
+</tr>
+<tr>
+<td><code>ERR_EMPTY_DELTA</code></td>
+<td>journal</td>
+<td>El delta no contiene reglas aplicables</td>
+<td>Archivo delta vacío o sin entradas <code>RUL:</code>/<code>POL:</code></td>
+<td>Revisar el <code>.cortex</code> del delta — debe declarar reglas en su sección</td>
+<td><code>tests/test_req_m3.py</code></td>
+</tr>
+<tr>
+<td><code>DRIFT_DETECTED</code></td>
+<td>CLI</td>
+<td>Proyección editada a mano (AGENTS/CLAUDE/GEMINI/.opencode)</td>
+<td>Edición directa de un archivo generado</td>
+<td>Revisar el diff; copiar el cambio a la fuente; si se descarta, <code>arqux sync-harnesses --force</code> (crea respaldo)</td>
+<td><code>tests/test_req_m2.py</code></td>
+</tr>
+<tr>
+<td><code>TimeoutError</code></td>
+<td>librería</td>
+<td><code>file_lock</code> no adquirido en 10 s</td>
+<td>Proceso hermano retiene el lock, o lock huérfano</td>
+<td>Reintentar; si persiste, revisar procesos con el <code>.lock</code> sidecar abierto</td>
+<td><code>src/arqux/concurrency.py</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="evidencia-y-firma">Evidencia y firma</h2>
+<table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Capa</th>
+<th>Significado</th>
+<th>Causa típica</th>
+<th>Recuperación</th>
+<th>Evidencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EXPORT_BLOCKED</code></td>
+<td>CLI</td>
+<td>Export con campos <code>visibility:"private"</code> sin flag explícito</td>
+<td>Timelogs contienen entradas privadas</td>
+<td>Decisión humana: <code>--redact-private</code> (excluir, conteo registrado) o <code>--allow-raw</code> (incluir, <code>raw:true</code>). Sin flag no hay export — <em>fail-closed</em></td>
+<td><code>tests/test_req_m3.py::test_export_blocked_without_flags</code></td>
+</tr>
+<tr>
+<td><code>SIGNATURE_VALID</code></td>
+<td>CLI</td>
+<td>Firma Ed25519 verificada — <strong>éxito, no error</strong></td>
+<td><code>policy verify</code> exitoso</td>
+<td>—</td>
+<td><code>tests/test_req_m3.py</code></td>
+</tr>
+<tr>
+<td><code>ERR_INVALID_SIGNATURE</code></td>
+<td>CLI</td>
+<td>El documento fue alterado o firmado por otra clave</td>
+<td>Tamper post-firma, clave equivocada</td>
+<td>Comparar <code>key_id</code> del SIG con la clave usada; obtener el documento íntegro de nuevo</td>
+<td><code>tests/test_req_m3.py</code></td>
+</tr>
+<tr>
+<td><code>ERR_NO_SIGNATURE</code></td>
+<td>librería</td>
+<td>El documento no contiene <code>SIG:signature</code></td>
+<td><code>verify</code> sobre doc no firmado</td>
+<td>Firmar primero (<code>policy sign</code>) o verificar el archivo correcto</td>
+<td><code>src/arqux/signing.py</code></td>
+</tr>
+<tr>
+<td><code>ERR_KEY_MISMATCH</code></td>
+<td>librería</td>
+<td>La pública ofrecida no corresponde al <code>key_id</code> firmante</td>
+<td><code>--key</code> apunta a otro keypair</td>
+<td>Usar el keypair cuyo <code>public:</code> coincide con el <code>key_id:</code> del <code>SIG:signature</code></td>
+<td><code>src/arqux/signing.py</code></td>
+</tr>
+<tr>
+<td><code>ERR_KEY_NOT_FOUND</code></td>
+<td>librería</td>
+<td>Sin <code>--key</code> y sin <code>public:</code> resoluble en <code>.arqux/keys/</code></td>
+<td>Auditor sin clave pública</td>
+<td>Colocar el archivo <code>public:</code> del emisor bajo <code>.arqux/keys/</code> junto al documento</td>
+<td><code>src/arqux/signing.py</code></td>
+</tr>
+<tr>
+<td><code>POLICY_BLOCK</code></td>
+<td>policy engine</td>
+<td>Regla enforce denegó la mutación</td>
+<td>Hook evaluate con <code>action:"deny"</code> (p.ej. <code>secret_pattern</code>)</td>
+<td>Leer la regla que bloqueó (<code>pull-policy</code>); corregir el contenido, no la regla</td>
+<td><code>src/arqux/core/policy_engine.py</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="plataforma">Plataforma</h2>
+<table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Capa</th>
+<th>Significado</th>
+<th>Causa típica</th>
+<th>Recuperación</th>
+<th>Evidencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MISSING_DEPENDENCY</code></td>
+<td>handler cortex</td>
+<td>Dependencia requerida ausente</td>
+<td>codec o módulo no instalado en el entorno</td>
+<td><code>uv sync</code> / reinstalar el extra correspondiente</td>
+<td><code>src/arqux/handlers/cortex/read_write.py</code></td>
+</tr>
+<tr>
+<td><code>ENGINE_UNAVAILABLE</code></td>
+<td>handler learning</td>
+<td>Motor de aprendizaje no disponible</td>
+<td>Dependencia del motor ausente</td>
+<td>Reinstalar <code>codec-cortex</code>/entorno del proyecto</td>
+<td><code>src/arqux/handlers/cortex/learning.py</code></td>
+</tr>
+<tr>
+<td><code>exit 2</code></td>
+<td>parser click</td>
+<td>Error de uso: flag inexistente, arg faltante</td>
+<td><code>--key</code> omitido, comando mal escrito</td>
+<td><code>&lt;cmd&gt; --help</code> — la referencia <code>cli.md</code> lista cada flag</td>
+<td>convención click</td>
+</tr>
+</tbody>
+</table>
+<h2 id="rechazos-genericos-del-servidor-mcp">Rechazos genéricos del servidor MCP</h2>
+<p>Todo handler rechaza con <code>OUT-ERROR code=&lt;CÓDIGO&gt;</code>; además de los códigos de dominio anteriores, el wrapper emite:</p>
+<table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Significado</th>
+<th>Causa típica</th>
+<th>Recuperación</th>
+<th>Evidencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INVALID_ARGS</code></td>
+<td>Argumentos de la invocación no satisfacen el esquema del handler</td>
+<td>Campo requerido omitido (<code>task_id</code>), tipo erróneo</td>
+<td>Consultar <code>handler.list</code>/<code>describe</code> del handler — los campos requeridos figuran en su esquema</td>
+<td><code>src/arqux/server.py</code></td>
+</tr>
+<tr>
+<td><code>INTERNAL</code> / <code>INTERNAL_ERROR</code></td>
+<td>Excepción no controlada dentro del handler</td>
+<td>Defecto del handler o estado inesperado</td>
+<td>Reportar como bug con el payload invocante — no reintentar ciegamente</td>
+<td><code>src/arqux/constants.py</code></td>
+</tr>
+<tr>
+<td><code>VALIDATION</code></td>
+<td>El estado leído no supera validación estructural</td>
+<td><code>.cortex</code> con diagnósticos E0xx pendientes</td>
+<td>Correr <code>arqux validate</code> sobre el artifacto y resolver cada diagnóstico</td>
+<td><code>src/arqux/server.py</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="diagnosticos-de-validacion-arqux-validate-cortexverify">Diagnósticos de validación (<code>arqux validate</code> / <code>cortex.verify</code>)</h2>
+<p><code>validate</code> emite diagnósticos por gravedad — modelo explícito en <code>src/arqux/constants.py</code>: solo <code>severity:"error"</code> invalida el documento (<code>E0xx</code>); <code>W0xx</code> son advertencias deduplicadas que nunca invalidan; <code>I0xx</code> es informativo.</p>
+<table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Severidad</th>
+<th>Significado</th>
+<th>Recuperación</th>
+<th>Evidencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>E024_LEVEL3_MISSING_FOCUS</code></td>
+<td>error</td>
+<td>Brain nivel 3 sin <code>FCS:</code> activo</td>
+<td>Añadir entrada <code>FCS:</code> con status vigente</td>
+<td><code>constants.py</code>, <code>validators/brain_semantics.py</code></td>
+</tr>
+<tr>
+<td><code>E026_MISSING_SECTION</code></td>
+<td>error</td>
+<td>Sección canónica del brain ausente</td>
+<td>Restaurar la sección faltante (<code>$0</code>–<code>$10</code> canon GRADIENT-12)</td>
+<td><code>validators/brain_structure.py</code></td>
+</tr>
+<tr>
+<td><code>E027_MALFORMED_SECTION</code></td>
+<td>error</td>
+<td>Título de sección no coincide con el canon (p.ej. <code>REGISTRY</code> donde se espera <code>SESSIONS</code>)</td>
+<td>Renombrar la sección al título canónico de <code>BRAIN_SECTION_TITLES</code></td>
+<td><code>validators/brain_structure.py</code> — observado en <code>arqux validate</code> real</td>
+</tr>
+<tr>
+<td><code>E028_NO_ACTIVE_OBJECTIVES</code></td>
+<td>error</td>
+<td>Brain sin <code>OBJ:</code> en estado vigente</td>
+<td>Declarar objetivo activo o archivar el brain</td>
+<td><code>constants.py</code></td>
+</tr>
+<tr>
+<td><code>W001_NO_METADATA</code></td>
+<td>advertencia</td>
+<td><code>.cortex</code> sin <code>ARQX:artifact</code> → degrada a NIVEL 0</td>
+<td>Añadir entrada <code>ARQX:artifact{...}</code></td>
+<td><code>constants.py</code></td>
+</tr>
+<tr>
+<td><code>W002_INCOMPLETE_BRAIN</code></td>
+<td>advertencia</td>
+<td>Brain con menos de 8 secciones activas</td>
+<td>Completar secciones canónicas o aceptar brain reducido</td>
+<td><code>validators/brain_structure.py</code></td>
+</tr>
+<tr>
+<td><code>W003_LEARNING_DEBT_BEHAVIORAL</code></td>
+<td>advertencia</td>
+<td>Lección conductual expirada</td>
+<td>Revalidar o retirar la lección</td>
+<td><code>constants.py</code></td>
+</tr>
+<tr>
+<td><code>W004_STALE_INHERITED_SKILL</code></td>
+<td>advertencia</td>
+<td>Skill heredada desactualizada vs upstream</td>
+<td>Re-sincronizar la skill</td>
+<td><code>constants.py</code></td>
+</tr>
+<tr>
+<td><code>W005_MISSING_ORIGINAL_REF</code></td>
+<td>advertencia</td>
+<td>Entrada adaptada sin <code>original_ref</code></td>
+<td>Añadir la referencia de origen</td>
+<td><code>constants.py</code></td>
+</tr>
+<tr>
+<td><code>I001_CODEC_BACKEND_INFO</code></td>
+<td>informativo</td>
+<td>Qué backend codec produjo la validación</td>
+<td>—</td>
+<td><code>constants.py</code></td>
+</tr>
+<tr>
+<td><code>I002_PLACEHOLDER_VALUE</code></td>
+<td>informativo</td>
+<td>Valores estructurales o marcadores <code>&lt;placeholder&gt;</code> conocidos pendientes</td>
+<td>Rellenar los valores pendientes; no aplica a prosa libre con <code>&lt;token&gt;</code> arbitrario</td>
+<td><code>constants.py</code>, <code>core/state/_crud.py</code></td>
+</tr>
+<tr>
+<td><code>I003_EMPTY_SECTION</code></td>
+<td>informativo</td>
+<td>Sección declarada con cero entradas</td>
+<td>Poblar o retirar la sección</td>
+<td><code>constants.py</code></td>
+</tr>
+</tbody>
+</table>
+<p>El writer de sesiones rechaza tokens <code>&lt;...&gt;</code> sin escapar en <code>summary</code>, <code>decisions</code>, <code>gaps</code> y campos estructurales con <code>SES_PLACEHOLDER_UNRESOLVED</code>; los literales escapados <code>&amp;lt;...&amp;gt;</code> se aceptan. La limpieza de una entrada histórica se hace mediante <code>cortex.entry.update</code> por MCP, nunca editando <code>.arqux</code> con shell.</p>
+<h3 id="diagnosticos-del-codec-y-politica-prefijo-e0xxw0xx">Diagnósticos del codec y política (prefijo <code>E0xx</code>/<code>W0xx</code>)</h3>
+<p>El codec CORTEX (<code>codec-cortex</code>, dependencia requerida) y los validadores de <code>core/state</code> emiten diagnósticos adicionales de formato y gobierno; los más frecuentes en superficie:</p>
+<table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Origen</th>
+<th>Significado</th>
+<th>Recuperación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>E002_GLOSSARY_NOT_FIRST</code></td>
+<td>codec</td>
+<td>El glosario <code>$0</code> no es la primera sección</td>
+<td>Reordenar secciones — el glosario es <code>$0</code> canónico</td>
+</tr>
+<tr>
+<td><code>E003_UNKNOWN_SIGIL</code></td>
+<td>codec</td>
+<td>Sigil usado no declarado en glosario</td>
+<td>Declarar el sigil o corregir el typo</td>
+</tr>
+<tr>
+<td><code>E007_ATTRS_POS_CONTRACT_MISSING</code> / <code>E027_ATTRS_POS_ARITY</code></td>
+<td>codec</td>
+<td>Contrato de posición de attrs ausente/aridad inválida</td>
+<td>Declarar <code>fields:</code> del contrato correctamente</td>
+</tr>
+<tr>
+<td><code>E008_DUPLICATE_ENTRY</code></td>
+<td>codec</td>
+<td>Entrada repetida en sección</td>
+<td>Eliminar el duplicado — verificar handlers de escritura</td>
+</tr>
+<tr>
+<td><code>E023_LEVEL1_LIVE_STATE</code></td>
+<td>ArqUX <code>core/state</code></td>
+<td>Estado vivo (WRK/FCS/LNG-runtime) en artefacto de nivel 1 (identidad) — salvo exención curada</td>
+<td>Mover el estado vivo a un brain nivel 3</td>
+</tr>
+<tr>
+<td><code>E025_INVALID_SURVIVE</code></td>
+<td>ArqUX <code>core/state</code></td>
+<td>Campo <code>survive:</code> fuera del set permitido</td>
+<td>Corregir el valor survive</td>
+</tr>
+<tr>
+<td><code>E031_SECRET_NOT_BYPASSABLE</code></td>
+<td>política</td>
+<td>Intento de bypass de regla de secretos</td>
+<td>No es recuperable por diseño — el contenido no puede contener secretos</td>
+</tr>
+<tr>
+<td><code>E032_CRITICAL_SIGIL_INCOMPLETE</code> / <code>E033_ZERO_SECTION_MEMORY_ENTRY</code> / <code>E034_CRITICAL_REQUIRED_FIELD_EMPTY</code></td>
+<td>ArqUX <code>core/state</code></td>
+<td>Sigil crítico incompleto, memoria con cero secciones, campo requerido vacío</td>
+<td>Completar los campos/secciones marcados</td>
+</tr>
+</tbody>
+</table>
+<p>La enumeración canónica vive en el código fuente: <code>src/arqux/constants.py</code> (E024–E028, W0xx, I0xx), <code>src/arqux/validators/</code> (emisión) y el paquete <code>codec-cortex</code> (diagnósticos de formato). <code>arqux validate</code> es la superficie donde todos emergen juntos.</p>
+<h2 id="errores-no-codificados-honestidad">Errores no codificados — honestidad</h2>
+<p>No todo fallo tiene código simbólico. Excepciones nativas (<code>FileNotFoundError</code>, <code>PermissionError</code> de OS, <code>ValueError</code>) pueden emerger de paths no envueltos — salen como traceback en CLI o <code>OUT-ERROR</code> genérico en MCP. Trátelos como bug de superficie: si un error recurrente carece de código, es candidato a formalización, no a silencio.</p>
+<h2 id="referencias">Referencias</h2>
+<ul>
+<li><code>docs/es/referencia/cli.md</code> — exit codes por comando</li>
+<li><code>docs/es/referencia/formatos.md</code> — artefactos cuya verificación emite estos códigos</li>
+<li><code>THREAT_MODEL.md</code> — modelo de amenazas detrás de los <code>ERR_*</code> de seguridad</li>
+</ul>
+<!-- DOC-FOOT -->
+<hr>
+<p align="center"><sub>ArqUX 1.1.0 · verificado 2026-11-15 · <a href="/es/referencia/">índice de documentación</a></sub></p>
+<!-- /DOC-FOOT --></div><nav class="docs-prevnext" data-pagefind-ignore aria-label="Documentos"><a class="docs-prev" href="/es/referencia/referencia/configuracion/"><small>Anterior</small><span>Configuración de ArqUX</span></a><a class="docs-next" href="/es/referencia/referencia/formatos/"><small>Siguiente</small><span>Formatos de artefactos de producto</span></a></nav></article><aside class="docs-toc" data-pagefind-ignore><details class="docs-toc-details" open><summary>En esta página</summary><nav aria-label="En esta página"><ol class="docs-toc-list"><li class="toc-l2"><a href="#convenciones-de-salida">Convenciones de salida</a></li><li class="toc-l2"><a href="#acceso-e-identidad">Acceso e identidad</a></li><li class="toc-l2"><a href="#formato-e-integridad">Formato e integridad</a></li><li class="toc-l2"><a href="#sincronia">Sincronía</a></li><li class="toc-l2"><a href="#evidencia-y-firma">Evidencia y firma</a></li><li class="toc-l2"><a href="#plataforma">Plataforma</a></li><li class="toc-l2"><a href="#rechazos-genericos-del-servidor-mcp">Rechazos genéricos del servidor MCP</a></li><li class="toc-l2"><a href="#diagnosticos-de-validacion-arqux-validate-cortexverify">Diagnósticos de validación (arqux validate / cortex.verify)</a></li><li class="toc-l3"><a href="#diagnosticos-del-codec-y-politica-prefijo-e0xxw0xx">Diagnósticos del codec y política (prefijo E0xx/W0xx)</a></li><li class="toc-l2"><a href="#errores-no-codificados-honestidad">Errores no codificados — honestidad</a></li><li class="toc-l2"><a href="#referencias">Referencias</a></li></ol></nav></details></aside></div></div><dialog id="docs-search-dialog" class="docs-search-dialog" aria-labelledby="docs-search-title"><div class="docs-search-head"><h2 id="docs-search-title">Buscar en la documentación</h2><button type="button" class="docs-search-close" data-docs-search-close>Cerrar</button></div><div class="docs-search-body"><label class="docs-sr" for="docs-search-input">Buscar en la documentación</label><input type="search" id="docs-search-input" class="docs-search-input" autocomplete="off" spellcheck="false" placeholder="Buscar en la documentación…" aria-controls="docs-search-results" aria-describedby="docs-search-status"><p id="docs-search-status" class="docs-search-status" role="status" aria-live="polite"></p><ul id="docs-search-results" class="docs-search-results" aria-label="Resultados de búsqueda"></ul></div><noscript><p class="docs-search-note">La búsqueda necesita JavaScript; usa el índice de categorías.</p></noscript><p class="docs-search-note">Búsqueda local con Pagefind. Las consultas no salen de tu navegador.</p></dialog><script type="application/json" id="docs-glossary-data">[{"key": "workspace", "term": "workspace", "definition": "Espacio de trabajo gobernado por ArqUX (por defecto ~/arqux-workspace): contiene .arqux/, AGENTS.md y la guía EMPIEZA-AQUI.md."}, {"key": "proyecto", "term": "proyecto", "definition": "Unidad de trabajo del usuario registrada dentro de un workspace; sus datos son privados."}, {"key": "ciclo", "term": "ciclo", "definition": "Periodo de trabajo con propósito, alcance, objetivos y puntos de control."}, {"key": "blueprint", "term": "blueprint", "definition": "Plan detallado de una iniciativa: contexto, diseño, tareas, criterios de aceptación y riesgos."}, {"key": "brain", "term": "brain", "definition": "Archivo CORTEX del proyecto (brain.cortex) con foco, objetivos, decisiones, lecciones y sesiones; se lee y escribe por handlers."}, {"key": "evidencia", "term": "evidencia", "definition": "Registro verificable de decisiones, tareas y auditorías que demuestra qué ocurrió."}, {"key": "sesion", "term": "sesión", "definition": "Unidad de trabajo de un agente con contexto, timelog y cierre registrado."}, {"key": "timelog", "term": "timelog", "definition": "Registro nativo de bloques de actividad de una sesión."}, {"key": "skill", "term": "skill", "definition": "Módulo reutilizable de conocimiento y procedimiento (.arqux/skills)."}, {"key": "handler", "term": "handler", "definition": "Operación MCP/CLI que lee o modifica estado gobernado."}, {"key": "mcp", "term": "MCP", "definition": "Model Context Protocol: canal estándar para que un agente use los handlers de ArqUX; es opcional (Nivel 1 = archivos y terminal)."}, {"key": "identidad", "term": "identidad", "definition": "Actor con nombre del catálogo (alfred, jarvis, heimdall, seshat) que firma las operaciones."}, {"key": "rol", "term": "rol", "definition": "governor, executor o auditor; limita las operaciones que puede solicitar un actor."}, {"key": "gobernador", "term": "gobernador", "definition": "Rol que puede registrar proyectos y aprobar cambios de gobierno."}, {"key": "ficha", "term": "ficha", "definition": "Documento reutilizable que resume fuentes, decisión, motivo y pendiente de una tarea."}]</script></main><footer class="wrap"><a href="/es/personal/">ArqUX · Edición personal</a><a href="https://github.com/FidelErnesto03/arqux/blob/18abadec0f0546b91b5c1208ac6b517607900628/LICENSE" target="_blank" rel="noopener">Código abierto · Apache 2.0</a><a href="/es/ediciones/">Ediciones</a><a href="/es/versiones/">Versiones</a><p class="brandsig">Audit. Replay. Query. · Tus archivos de proyecto se guardan localmente. Revisa qué datos compartes con tu herramienta de IA.</p></footer><div role="status" id="notice"></div></body></html>
