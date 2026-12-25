@@ -511,9 +511,6 @@ footer.wrap .brandsig{flex:0 0 100%;margin:10px 0 0;color:var(--mid);font-size:.
 .heroexample-more{margin:10px 0 0}
 .heroexample-note{margin:8px 0 0;color:var(--mid);font-size:.84rem}
 .heroexample-more .wt{min-height:44px}
-.artenote{margin:10px 0 0;font-size:.84rem;color:var(--mid)}
-.artenote summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;color:var(--mid)}
-.artenote p{margin:6px 0 0;line-height:1.5}
 .illustration-dialog{width:min(96vw,1380px);max-width:96vw;max-height:92vh;border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff;color:var(--ink);box-shadow:0 18px 50px rgba(11,29,49,.25)}
 .illustration-dialog::backdrop{background:rgba(11,29,49,.55)}
 .illustration-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}

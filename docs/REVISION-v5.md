@@ -28,7 +28,7 @@ Implementa el dictamen `docs/ArqUX-Landing-147ca45-Alfred.md` (todos los OBJ P0 
 | `jerarquia` | Portada reordenada: promesa+ejemplo → casos → resultado Personal → asesoría (`#asesoria`) → «Cómo funciona por dentro» (`#por-dentro`: cómo funciona + mapa + prueba) → firma → banda de marca; enlace `Ver todos los casos` al cierre de la sección; Empezar con apoyo a «Todavía no»/«No estoy seguro» y acceso a asesoría/ficha; firma «Tus agentes cambian. Tus proyectos evolucionan. *Tu criterio permanece.*» | `verificar.py` v5; captura `v5/home.png` |
 | `prueba` | `og:title` y descripción nuevos ES/EN; `og:image` unificado a `https://arqux.ai/assets/brand/og-image.png` (1200×630); canonical/hreflang recíproco verificados en las 58 rutas; captura oficial conservada con rótulo UI 0.8.0 | `verificar.py` (29 pares/58 rutas) y `kit_verifier.py` |
 | `medicion` | Eventos de comprensión en `arqux:work` (ahora con `lang`): `example_start`, `example_finish`, `case_open`, `brief_copy`, `channel_open`; sin analítica activada ni PII | Analítica sigue `enabled:false`, `websiteId:''`; `verificar.py` |
-| `paridad` | Nota plegable discreta en la portada EN: «Illustration labels are in Spanish» con traducción de etiquetas; pendiente variante EN del MP4 | Captura `v5/home-en.png` |
+| `paridad` | Variante inglesa completa del arte del hero generada desde el mismo original: `assets/work/oficina-compartida-en.webp` (póster 1536×801) y `assets/work/oficina-animada-en.mp4` (250 fr, 20 fps, 12,5 s, rótulos y flujo en inglés, resaltado animado por paso); la portada EN usa los activos `-en` (video, póster, fallback y modal) y se eliminó la nota de rótulos en español | `verificar.py` valida arte EN/ES por separado; Playwright EN: `oficina-animada-en.mp4`, «Pause animation», «Shared office illustration»; captura `v5/home-en.png` |
 
 ## 3. INVESTIGACION:HYPATIA aplicada
 
@@ -57,7 +57,7 @@ Capturas: `scratchpad/hypatia-shots/v5/{home,home-m,home-en,acomp,casos,edicione
 
 ## 5. Limitaciones y pendientes
 
-1. **Paridad EN del arte animado**: el MP4 lleva rótulos en español; se añadió nota plegable EN. Requiere variante inglesa o aceptación explícita del Arquitecto.
+1. **Paridad EN del arte animado**: resuelta — variante inglesa del póster y del video (`oficina-compartida-en.webp`, `oficina-animada-en.mp4`) con rótulos y flujo en inglés; la portada EN referencia los activos `-en` y se eliminó la nota de rótulos en español.
 2. **Buzón institucional**: `contacto@arqux.ai` operativo vía Email Forwarding gratuito de Namecheap → buzón de cuenta (alta 2026-12-25; MX `eforward*` + SPF `include:spf.efwd.registrar-servers.com`; solo recepción, no envía como `contacto@`; para responder como `contacto@` haría falta Private Email).
 3. **Analítica**: sigue desactivada (noindex, robots Disallow, `enabled:false`); los hooks quedan listos sin activar.
 4. **Validación humana**: test de 10 segundos con 5 personas ajenas a IA y mediciones de laboratorio/campo (LCP/CLS/INP) no ejecutados aquí.

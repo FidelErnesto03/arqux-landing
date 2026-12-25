@@ -49,7 +49,7 @@ for u,(es,en) in items.items():
         # La portada conserva la oficina interactiva y las escenas de introduccion;
         # el mapa funcional se separo a su propia pagina (T-001).
         assert len([a for t,a in p.tags if 'data-scene' in a])==6
-        assert {'paso1','paso2','paso3','actividades'} <= p.ids and '/assets/work/oficina-compartida.webp' in p.assets
+        assert {'paso1','paso2','paso3','actividades'} <= p.ids and ('/assets/work/oficina-compartida.webp' if u=='/es/' else '/assets/work/oficina-compartida-en.webp') in p.assets
         assert 'map' not in p.ids
         assert len([a for t,a in p.tags if a.get('class','').startswith(('step t-','tower t-','support t-'))])==0
     if u in ['/map/','/es/mapa/']:
@@ -138,7 +138,8 @@ for u in ('/','/es/'):
     assert 'data-video-toggle' in sh and 'id="illustration-dialog"' in sh,(u,'controles video e ilustracion')
     assert 'Retoma tu trabajo' in sh or 'Pick up your work' in sh,(u,'H1 v5')
     assert 'Solicitar asesoría' in sh or 'Request guidance' in sh,(u,'CTA asesoria')
-    assert 'brand/og-image.png' in sh and '/assets/work/oficina-compartida.webp' in sh,(u,'social/poster v5')
+    assert 'brand/og-image.png' in sh and (('oficina-compartida-en.webp' if u=='/' else 'oficina-compartida.webp') in sh),(u,'social/poster v5')
+    assert ('oficina-animada-en.mp4' in sh and 'oficina-animada.mp4' not in sh) if u=='/' else ('oficina-animada-en.mp4' not in sh and 'oficina-animada.mp4' in sh),(u,'arte EN/ES')
 for u in ('/es/acompanamiento/','/guidance/'):
     sh=pages[u].read_text(encoding='utf-8')
     assert 'id="consulta"' in sh and 'id="prepare"' in sh and 'contacto@arqux.ai' in sh and 'mailto:contacto@arqux.ai' in sh,(u,'oferta/contacto')
