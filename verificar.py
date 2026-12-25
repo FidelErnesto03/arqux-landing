@@ -186,17 +186,18 @@ for u in ('/es/empezar/','/start/'):
         assert 'guide in English' in sh and 'run the entire process in English' in sh,(u,'idioma ejecucion EN')
 print('bootstrap: unica guia CORTEX en bootstrap.md, ultima version PyPI resuelta y guia 1.1.0 OK.')
 
-# ---- T-011: guia para principiantes + busquedas neutras gratis/pago ----
+# ---- T-011/T-012: guia para principiantes, criterios y prueba de compatibilidad ----
 for u in ('/es/empezar/','/start/','/es/agentes/','/agents/'):
     sh=pages[u].read_text(encoding='utf-8')
     assert 'class="agenthelp"' in sh and 'id="elegir-agente"' in sh,(u,'agenthelp')
-    assert sh.count('https://www.google.com/search?q=')==2,(u,'dos busquedas')
-    assert 'rel="noopener noreferrer"' in sh,(u,'rel externo')
+    assert 'google.com/search' not in sh and 'Buscar opciones' not in sh and 'Search options' not in sh,(u,'sin busquedas Google')
+    assert 'agenthelp-strong' in sh and '<ol>' in sh,(u,'prueba 3 pasos')
+    assert sh.count('<ol><li>')>=1,(u,'lista numerada')
     for bad in ('Codex','Claude Code','Gemini CLI','OpenCode'):
         assert bad not in sh,(u,'marca '+bad)
-assert '¿No usas todavía un agente de IA?' in pages['/es/empezar/'].read_text(encoding='utf-8') and 'no patrocina' in pages['/es/empezar/'].read_text(encoding='utf-8')
-assert 'Not using an AI agent yet?' in pages['/start/'].read_text(encoding='utf-8') and 'does not sponsor' in pages['/start/'].read_text(encoding='utf-8')
-assert 'plan+gratuito+o+de+prueba' in pages['/es/empezar/'].read_text(encoding='utf-8') and 'plan+de+pago' in pages['/es/empezar/'].read_text(encoding='utf-8')
-assert 'free+plan+or+trial' in pages['/start/'].read_text(encoding='utf-8') and 'paid+plan' in pages['/start/'].read_text(encoding='utf-8')
-assert 'agenthelp' in css and '.agenthelp' in css
-print('v5.1 agentes: guia para principiantes, criterios y busquedas neutras gratis/pago OK.')
+assert '¿No usas todavía un agente de IA?' in pages['/es/empezar/'].read_text(encoding='utf-8') and 'Compruébalo en 3 pasos' in pages['/es/empezar/'].read_text(encoding='utf-8')
+assert 'No necesitas un agente de IA para usar ArqUX' in pages['/es/empezar/'].read_text(encoding='utf-8') and 'no recomienda ni patrocina' in pages['/es/empezar/'].read_text(encoding='utf-8')
+assert 'Not using an AI agent yet?' in pages['/start/'].read_text(encoding='utf-8') and 'Check compatibility in 3 steps' in pages['/start/'].read_text(encoding='utf-8')
+assert 'You do not need an AI agent to use ArqUX' in pages['/start/'].read_text(encoding='utf-8') and 'does not recommend or sponsor' in pages['/start/'].read_text(encoding='utf-8')
+assert 'agenthelp' in css and '.agenthelp ol' in css and '.agenthelp-strong' in css
+print('v5.1 agentes: guia para principiantes, criterios y prueba de compatibilidad en 3 pasos OK (sin busquedas Google).')
