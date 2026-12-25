@@ -171,12 +171,17 @@ print('v5.1 control final: ejemplo coherente, cierre/navegacion, tareas validada
 # ---- bootstrap: guia de agentes CORTEX en bootstrap.md + ultima version PyPI (T-009) ----
 assert (root/'bootstrap.md').is_file() and not (root/'bootstrap.cortex').exists(),'bootstrap single CORTEX .md'
 bm=get('bootstrap.md')
-for token in ('$0:format{cortex:1.0','pypi.org/pypi/arqux/json','info.version','digests.sha256','ARQUX_TARGET_SHA256','uv tool install arqux==<version-objetivo>','preflight --json','connect --verify','tour next|status|reset','176 en arqux 1.1.0','https://arqux.ai/bootstrap.md'):
+for token in ('$0:format{cortex:1.0','language:"en"','language of the initial user request','This guide is written in English','pypi.org/pypi/arqux/json','info.version','digests.sha256','ARQUX_TARGET_SHA256','uv tool install arqux==<target-version>','preflight --json','connect --verify','tour next|status|reset','176 in arqux 1.1.0','https://arqux.ai/bootstrap.md'):
     assert token in bm,('bootstrap.md',token)
 assert 'BLP-004' not in bm and 'hoy 143' not in bm and 'arqux==1.0.1' not in bm and 'bootstrap.cortex' not in bm and 'doctor --json' not in bm
+assert 'versión objetivo' not in bm and 'preflight --json (admite' not in bm
 for u in ('/es/empezar/','/start/'):
     sh=pages[u].read_text(encoding='utf-8')
     assert 'https://arqux.ai/bootstrap.md' in sh and 'bootstrap.cortex' not in sh and 'uv tool install --upgrade arqux' in sh and '1.0.1' not in sh,(u,'guia agente')
     assert 'La guía completa para agentes (CORTEX)' in sh or 'The full agent guide (CORTEX)' in sh,(u,'enlace guia')
     assert sh.count('href="/bootstrap.md"')==1,(u,'unico enlace bootstrap.md')
+    if u=='/es/empezar/':
+        assert 'guía en inglés' in sh and 'ejecuta todo el proceso en español' in sh,(u,'idioma ejecucion ES')
+    else:
+        assert 'guide in English' in sh and 'run the entire process in English' in sh,(u,'idioma ejecucion EN')
 print('bootstrap: unica guia CORTEX en bootstrap.md, ultima version PyPI resuelta y guia 1.1.0 OK.')
