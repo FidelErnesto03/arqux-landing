@@ -1,0 +1,76 @@
+# REVISION — Transición de arqux-landing a producción pública
+
+Transición ejecutada sobre `main` el 2026-12-25. Commit de producción desplegado: `b54a1e7` (`feat(seo): transición de arqux-landing a producción pública indexable`) y commit posterior de evidencia. `noindex` de preproducción queda disponible mediante `ARQUX_ENV=preprod` sin afectar al estado publicado.
+
+## 1. Cambios aplicados
+
+- **Meta robots:** eliminada la etiqueta `<meta name="robots" content="noindex,nofollow">` de las **157 rutas públicas indexables** declaradas en `sitemap.xml`.
+  - El **404** y los **18 redirects heredados** (páginas `meta refresh` no incluidas en el sitemap: `/brand/`, `/codec-cortex/`, `/community/`, `/explore/`, `/framework.html`, `/how-it-works/`, `/platform.html`, `/evidence.html`, `/trust/`, y sus equivalentes ES) conservan `noindex` por diseño para evitar contenido duplicado; no son páginas indexables del sitemap.
+- **`robots.txt`:**
+  ```
+  User-agent: *
+  Allow: /
+  Sitemap: https://arqux.ai/sitemap.xml
+  ```
+- **`verificar.py` modo dual preproducción/producción:**
+  - Selección por `ARQUX_ENV=production|preprod` (por defecto `production`) o `--env production|preprod` / `--production` / `--preprod`.
+  - **Producción:** exige ausencia de `noindex`/`nofollow` en las 157 rutas, `robots.txt` con `Allow: /` y `Sitemap: https://arqux.ai/sitemap.xml`, sin `Disallow: /`, y 404 con `noindex`.
+  - **Preproducción:** exige `noindex` en las rutas y `robots.txt` con `Disallow: /`; mantiene el comportamiento anterior de builds no publicados.
+  - Nuevo modo live `--live` (solo producción) + `--report <ruta>`: obtiene `robots.txt` y `sitemap.xml` remotos, valida las **157 URLs** del sitemap (HTTP 200, canonical, hreflang, meta/OG, meta robots, `X-Robots-Tag`, tamaño y HTML), comprueba discovery (`llms.txt`, `llms-full.txt`, `bootstrap.md`, `robots.txt`, `sitemap.xml`, Markdown crudo) y accesibilidad real de buscadores y rastreadores de IA.
+  - `tests/kit_verifier.py`: el check de marco de los documentos de un solo idioma deja de exigir `noindex` (lo valida `verificar.py` según el modo).
+- **`build.py`:** modo `ARQUX_ENV` (`production` por defecto; `preprod` conserva `noindex` + `Disallow`). En producción elimina exactamente las 157 metas y escribe el `robots.txt` público; falla si el conteo no es 157.
+- **Diseño, contenido, assets y Pagefind:** sin cambios. La comparación con `main` anterior da 157 HTML modificados únicamente por la eliminación de la meta robots; `assets/**` (54/54) y `pagefind/**` (129/129) son byte-idénticos; solo cambian además `robots.txt`, `verificar.py` y `tests/kit_verifier.py`. Build determinista doble en producción: `diff -rq` = 0.
+
+## 2. Validación local
+
+| Prueba | Resultado |
+|---|---|
+| Build producción | `entorno: production build v5 ok`; 157 metas retiradas; `exact_noindex=1` (solo 404); `noindex` total 19 (404 + 18 redirects); `sitemap_urls=157` |
+| Build preproducción (`ARQUX_ENV=preprod`) | `entorno: preprod build v5 ok`; `exact_noindex=158`; `robots.txt` con `Disallow: /` |
+| `verificar.py .` (producción) | Verde; `Indexación habilitada: 0 noindex en las 157 rutas; robots Allow + Sitemap; 404 noindex`; `v6 docs … OK` |
+| `verificar.py . --env preprod` sobre salida de producción | Falla esperada: `('/', 'noindex expected in preprod')` |
+| `verificar.py . --env production` sobre salida de preproducción | Falla esperada: `('/', 'robots meta in production')` |
+| `verificar.py . --env preprod` sobre salida de preproducción | Verde |
+| `kit_verifier.py` | `OK | 157 páginas | 90 reglas de anclas` |
+| `node --check assets/docs/docs.js` | OK |
+| E2E Playwright (`tests/docs_e2e.py`) | `E2E TOTAL 234 FAILURES 0` en producción (375/1440 ES/EN, modo oscuro, búsqueda bilingüe, sin peticiones externas/cookies) |
+| Suite `tests/run.sh kit` | `t30 1246/0`, `t32 941/0`, `t33 197/0`, `t34 22/0`, `t35 82/0`, `kit_verifier OK`; baselines: `t31 26/4`, `t36 timeout`, `validar_discurso 16/18`; `tests/aceptacion.csv` intacto y sin temporales |
+
+## 3. Evidencia en producción (`https://arqux.ai`)
+
+Pages construyó `b54a1e7` (`status: built`, `2026-12-25T21:56:50Z`). Validación live ejecutada:
+
+```
+python3 verificar.py . --env production --live --report docs/evidencia-produccion/live-verification.json
+producción live: 157 URLs (157 OK), canonical 157/157, hreflang 157/157, meta/OG 157/157,
+robots meta ok 157/157, X-Robots-Tag presente=0 bloqueo=0, robots ok=True,
+sitemap remoto=157/157, agentes IA 11/11, discovery 6/6, fallos=0
+```
+
+- **157/157 URLs del sitemap:** HTTP 200, canonical propio, hreflang correcto (149 pares equivalentes / 9 docs de un solo idioma sin alternates), title/description/OG/h1 correctos, metadatos robots sin `noindex` ni `nofollow`.
+- **`X-Robots-Tag`:** ausente en las 157 respuestas (`present=0`, `blocking=0`). GitHub Pages legacy no emite cabeceras personalizadas; al no existir cabecera restrictiva y haberse eliminado la meta robots, no hay bloqueo de indexación. Si en el futuro se requiere una cabecera explícita `X-Robots-Tag`, habría que introducir un proxy/CDN.
+- **`robots.txt` live:** 200, `Allow: /`, sin `Disallow: /`, con `Sitemap: https://arqux.ai/sitemap.xml` declarado.
+- **Sitemap remoto:** 200, 157 `<loc>`, conjunto idéntico al sitemap local.
+- **Buscadores y rastreadores IA (11/11):** `Googlebot`, `Bingbot`, `GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `ClaudeBot`, `Claude-User`, `PerplexityBot`, `CCBot`, `Applebot`, `Applebot-Extended`; todos permitidos por robots y con respuesta 200 indexable en `/es/referencia/` y `/llms-full.txt`.
+- **Discovery/IA (6/6):** `/llms.txt`, `/llms-full.txt`, `/bootstrap.md`, `/robots.txt`, `/sitemap.xml` y `/es/referencia/guias/primeros-pasos/index.md` responden 200 con contenido.
+- **Evidencia:** `docs/evidencia-produccion/live-verification.json` (detalle por URL, robots, sitemap, cabeceras, crawlers IA y discovery) y `docs/evidencia-produccion/e2e-report.json`.
+
+## 4. Modos de uso
+
+```bash
+# Producción (por defecto)
+python3 fuente/build.py ../base-31-clean ../out
+python3 verificar.py .
+python3 verificar.py . --env production --live --report docs/evidencia-produccion/live-verification.json
+
+# Preproducción
+ARQUX_ENV=preprod python3 fuente/build.py ../base-31-clean ../out-preprod
+python3 verificar.py ../out-preprod --env preprod
+```
+
+## 5. Límites y notas
+
+- No se ha modificado el diseño, el contenido aprobado, el sitemap ni los assets; solo metadatos robots de las 157 rutas indexables, `robots.txt` y los verificadores.
+- El 404 y los 18 redirects heredados conservan `noindex` (no están en el sitemap).
+- Analítica sigue desactivada (`enabled:false`, `websiteId` vacío) y no se han introducido cookies ni peticiones externas.
+- `X-Robots-Tag` no puede configurarse en GitHub Pages legacy; comprobado ausente y no bloqueante.

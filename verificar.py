@@ -428,7 +428,8 @@ if _live:
     for _dp in ('/llms.txt','/llms-full.txt','/bootstrap.md','/robots.txt','/sitemap.xml','/es/referencia/guias/primeros-pasos/index.md'):
         try:
             _dst,_dhd,_dbody=_http_get(_dp,timeout=25)
-            _discovery[_dp]={'status':_dst,'bytes':len(_dbody),'ok':_dst==200 and len(_dbody)>100}
+            _min_bytes={'/robots.txt':20,'/sitemap.xml':500}.get(_dp,100)
+            _discovery[_dp]={'status':_dst,'bytes':len(_dbody),'ok':_dst==200 and len(_dbody)>=_min_bytes}
         except Exception as _e:
             _discovery[_dp]={'status':0,'bytes':0,'ok':False,'error':str(_e)}
         if not _discovery[_dp]['ok']:_fails.append({'check':'discovery','path':_dp,**_discovery[_dp]})
