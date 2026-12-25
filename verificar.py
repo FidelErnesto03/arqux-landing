@@ -167,3 +167,16 @@ for u,tid in TID.items():
     assert ('?tarea='+tid+'#consulta') in pages[u].read_text(encoding='utf-8'),(u,'tarea')
 assert "'caso-planificar':'Reorganizar la producción'" in get('assets/work/work.js') and "'case-report':'Review a report'" in get('assets/work/work.js')
 print('v5.1 control final: ejemplo coherente, cierre/navegacion, tareas validadas y sin-JS OK.')
+
+# ---- bootstrap: guia de agentes CORTEX en bootstrap.md + ultima version PyPI (T-009) ----
+assert (root/'bootstrap.md').is_file() and not (root/'bootstrap.cortex').exists(),'bootstrap single CORTEX .md'
+bm=get('bootstrap.md')
+for token in ('$0:format{cortex:1.0','pypi.org/pypi/arqux/json','info.version','digests.sha256','ARQUX_TARGET_SHA256','uv tool install arqux==<version-objetivo>','preflight --json','connect --verify','tour next|status|reset','176 en arqux 1.1.0','https://arqux.ai/bootstrap.md'):
+    assert token in bm,('bootstrap.md',token)
+assert 'BLP-004' not in bm and 'hoy 143' not in bm and 'arqux==1.0.1' not in bm and 'bootstrap.cortex' not in bm and 'doctor --json' not in bm
+for u in ('/es/empezar/','/start/'):
+    sh=pages[u].read_text(encoding='utf-8')
+    assert 'https://arqux.ai/bootstrap.md' in sh and 'bootstrap.cortex' not in sh and 'uv tool install --upgrade arqux' in sh and '1.0.1' not in sh,(u,'guia agente')
+    assert 'La guía completa para agentes (CORTEX)' in sh or 'The full agent guide (CORTEX)' in sh,(u,'enlace guia')
+    assert sh.count('href="/bootstrap.md"')==1,(u,'unico enlace bootstrap.md')
+print('bootstrap: unica guia CORTEX en bootstrap.md, ultima version PyPI resuelta y guia 1.1.0 OK.')

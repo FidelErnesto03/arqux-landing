@@ -1,269 +1,199 @@
-# ArqUX — bootstrap agéntico v2
+$0
 
-Contrato que sigue un agente para instalar y arrancar ArqUX en un equipo nuevo en nombre del usuario. El agente ejecuta el proceso de principio a fin: comprueba el equipo, prepara un plan, pide una sola autorización, instala, configura la conexión con su harness y entrega un resultado utilizable. El usuario solo ve mensajes en lenguaje llano y confirma una vez.
+$0:format{cortex:1.0, encoding:UTF-8}
 
-Este contrato es **agnóstico al harness**: no prescribe archivos, claves, rutas ni esquemas de configuración de ningún harness concreto y no mantiene adaptadores ni catálogos de harnesses. El agente conoce el harness donde se ejecuta y lo autoconfigura con el protocolo H1–H5 (sección 5).
+# -- $0: BOOTSTRAP AGENTICO — GLOSARIO --
+# Sigil | Name | Type | Risk | Cognitive Layer | Description
+# ARQX  | artifact   | attrs  | B | Semantic   | ArqUX artifact metadata
+# AXM   | axiom      | attrs  | H | Prefrontal | Non-negotiable rule
+# LIM   | limit      | attrs  | M | Prefrontal | Hard prohibition
+# OBJ   | objective  | attrs  | H | Working    | Phase objective with success criterion
+# STP   | step       | attrs  | M | Working    | Ordered procedure step
+# KNW   | knowledge  | attrs  | B | Semantic   | Stable operational knowledge
+# ERR   | error      | attrs  | M | Prefrontal | Signal and actionable next step
+# DESC  | description| cuerpo | B | Semantic   | Structured textual description
+# Micro-glossary:
+# ok=success fail=failure part=partial cur=current pln=planned blk=blocked
+# min=minimum rec=recovery wrk=work full=full
 
-Rutas resolubles por el shell: `~`, `$HOME` y `$HOME/.local` en POSIX; `%USERPROFILE%` y `$env:USERPROFILE` en Windows. Nunca se escriben rutas absolutas de una máquina concreta.
+ARQX:artifact{type:"attrs", weight:"B", fields:"value:any?", focus:"value", desc:"ArqUX artifact metadata", open:true}
 
-## 1. Mapa de la instalación (fases y qué verá el usuario)
+AXM:axiom{type:"attrs", weight:"H", fields:"value:any?", focus:"value", desc:"Non-negotiable rule", open:true}
 
-La instalación son cinco fases encadenadas, iguales en Linux, macOS y Windows (incluido WSL), con el mismo lenguaje y el mismo resultado. Las diferencias de sintaxis (bash/sh frente a PowerShell o CMD) se resuelven dentro del script y de las notas para el agente, nunca se presentan al usuario como pasos distintos.
+LIM:limit{type:"attrs", weight:"M", fields:"value:any?", focus:"value", desc:"Hard prohibition", open:true}
 
-| Fase | Qué hace el agente | Qué ve el usuario |
-|---|---|---|
-| F0 — Preflight, plan y script único | Inventario de prerequisitos (incluido el paso H1 de la sección 5), plan de remediación, script único en directorio temporal privado y una sola autorización | «Estamos preparando la instalación…» y después un resumen llano con una pregunta de sí/no |
-| F1 — Escalera de instalación | Instala `arqux` con versión fijada y sha256 verificado, sin `sudo` y sin instaladores por tubería; deja `arqux` en el PATH de usuario | Un mensaje breve al cerrar la fase |
-| F2 — Identidad, workspace y AGENTS.md | Adopta la identidad `alfred`, crea `~/arqux-workspace`, ejecuta `arqux init`, verifica la procedencia de `AGENTS.md` y obtiene el contrato neutral de conexión | Un mensaje breve al cerrar la fase |
-| F3 — Autoconfiguración del harness | Aplica el contrato neutral con los mecanismos de su propio harness (H1–H5), con copia de seguridad reversible y solo en destinos enumerados | Un mensaje breve al cerrar la fase; solo pide reinicio si la comprobación lo demuestra |
-| F4 — Verificación y cierre | Verifica versión, proyecto y conexión; entrega portal, guía y tour; reporte final y borrado del directorio temporal privado | Resultado, ruta del workspace, enlace del portal y siguiente acción |
+OBJ:objective{type:"attrs", weight:"H", fields:"value:any?", focus:"value", desc:"Phase objective with success criterion", open:true}
 
-Reglas que atraviesan todas las fases:
+STP:step{type:"attrs", weight:"M", fields:"value:any?", focus:"value", desc:"Ordered procedure step", open:true}
 
-- **Una autorización única** cubre todo el plan, incluida la instalación de `uv` en espacio de usuario. No hay un segundo punto de confirmación para `uv`. El proceso nunca supera 1–2 confirmaciones totales: la segunda solo existe si el usuario elige ejecutar él mismo el comando copiable del último peldaño.
-- **Lenguaje llano** al usuario en todos los mensajes (sección 9).
-- **Idempotencia**: repetir el bootstrap sobre un equipo ya instalado no reinstala, no reescribe configuración válida y no duplica entradas (sección 10).
-- **Integridad verificada**: ninguna descarga se ejecuta sin versión objetivo, URL exacta y sha256 registrado antes de ejecutar (secciones 2 y 3).
-- **Neutralidad de harness**: el agente configura su harness con su propio conocimiento y verifica con los mecanismos de ese harness (sección 5).
-- **Proyectos del usuario y privados**: la instalación de ArqUX no trae proyectos ni ejemplos; los proyectos son del usuario y privados.
+KNW:knowledge{type:"attrs", weight:"B", fields:"value:any?", focus:"value", desc:"Stable operational knowledge", open:true}
 
-## 2. Fase 0 — Preflight, plan y script único
+ERR:error{type:"attrs", weight:"M", fields:"value:any?", focus:"value", desc:"Signal and actionable next step", open:true}
 
-Durante la Fase 0 el agente no instala nada. Los únicos mensajes visibles al usuario mientras se prepara el plan son «Estamos preparando la instalación…» y, al final, la autorización única. La fase tiene seis pasos encadenados.
+DESC:description{type:"cuerpo", weight:"B", fields:"value:any?", focus:"value", desc:"Structured textual description", open:true}
 
-**(a) Inventario.** El agente recoge el estado del equipo y de los prerequisitos. La lectura canónica es `arqux preflight --json` (admite `--path` y `--lang`): 12 comprobaciones neutrales de máquina y producto (`python`, `pip`, `ensurepip`, `venv`, `uv`, `git`, `arqux_in_path`, `workspace_governed`, `workspace_guide`, `identity_resolution`, `launcher_resolved`, `serve_ready`), sin detección de harness. `arqux doctor --json` conserva su salida y añade `preflight_summary` de forma aditiva, como resumen complementario. `arqux preflight` es una capacidad planificada en el BLP-004 del producto: si todavía no está disponible, el agente aplica el mismo inventario con el sondeo del shell que figura en la tabla y no improvisa una comprobación nueva.
 
-El inventario incluye además el **paso H1** del protocolo de la sección 5: qué archivo o ajuste de configuración del harness se tocaría, dónde quedaría la copia de seguridad y cómo se revierte. Ese listado se integra en el plan y en el resumen llano **antes** de pedir la autorización.
+$1: CONTRATO
 
-| Prerequisito | Detección (POSIX) | Detección (Windows/WSL) | Acción del script si falta |
-|---|---|---|---|
-| Home escribible | `[ -w "$HOME" ]` | `Test-Path $env:USERPROFILE` más escritura de prueba | detener y reportar (sección 11) |
-| Python 3.10+ | `python3 --version` | `py -3 --version` / `python --version` | el agente **no** instala Python: lo pide una sola vez, dentro de la autorización única, con un único comando copiable |
-| pip / ensurepip | `python3 -m pip --version`, `python3 -c "import ensurepip"` | `py -m pip --version` | no se remedia pip: se toma la vía `uv`, que gestiona su propio Python |
-| módulo venv | `python3 -c "import venv"` | `py -c "import venv"` | se salta el peldaño de entorno de usuario más pip de la escalera |
-| `uv` | `command -v uv` | `where.exe uv` | instalar `uv` en espacio de usuario, dentro del mismo script y de la autorización única (sin confirmación adicional para `uv`), con descarga a archivo y sha256 verificado |
-| directorio de binarios de usuario | `[ -d "$HOME/.local/bin" ]` | `Test-Path "$env:USERPROFILE\.local\bin"` | crear el directorio y añadirlo al PATH de usuario de forma idempotente |
-| PATH de usuario contiene ese directorio | `case ":$PATH:" in *":$HOME/.local/bin:"*)` | `[Environment]::GetEnvironmentVariable('Path','User')` | añadirlo al perfil del shell o a la variable de usuario, con marca y copia de seguridad del archivo de perfil |
-| conectividad con el índice de paquetes | `command -v curl` más sondeo HTTP | `Invoke-WebRequest -UseBasicParsing` | informar en el plan; si no hay red, detener y reportar. La herramienta de descarga se usa para bajar a archivo, nunca para ejecutar por tubería |
-| versión objetivo y sha256 de cada artefacto | consulta de la ficha del artefacto y de la página del índice (`arqux`, instalador de `uv`) | ídem | si no se puede fijar versión y sha256, no se descarga ni se ejecuta: DETENER_E_INFORMAR (sección 11) |
-| gestor de paquetes del sistema | informativo (`apt`, `dnf`, `pacman`, `brew`, `winget`) | informativo | nunca se usa `sudo` ni se invoca el gestor del sistema |
-| capacidades del harness del agente (H1) | el agente identifica su harness y determina si soporta MCP, canal de instrucciones, workspace por defecto y recarga en caliente o reinicio, y enumera los archivos o ajustes concretos que tocaría, la copia de seguridad y cómo revertir | ídem | se registra lo que el agente verifica; si no hay MCP se aplica el Nivel 1; si el agente no reconoce su harness, pide el dato mínimo al usuario y aplica Nivel 1 con lanzador o instrucción |
-| espacio libre y permisos del workspace | `[ -w "$HOME" ]` | equivalente en PowerShell | detener y reportar |
+ARQX:artifact{level:2, name:"bootstrap", version:"2.1", usage:"agent-guide", kind:"public", language:"es", canonical:"https://arqux.ai/bootstrap.md", updated:"2026-12-25"}
 
-**(b) Plan de remediación.** Lista prerequisito → acción → resultado esperado. Para cada descarga prevista incluye la **versión objetivo** estable, la **URL exacta** del artefacto y su **sha256**; incluye también los **destinos enumerados** del harness que tocará el agente (los del paso H1). El plan es el único alcance autorizado.
+AXM:single_auth{value:"Una sola autorizacion cubre todo el plan, incluida la instalacion de uv en espacio de usuario. Maximo 1-2 confirmaciones; la segunda solo existe si el usuario decide ejecutar el comando copiable del ultimo peldaño."}
 
-**(c) Script único OS-aware.** Un solo archivo generado por el agente, con nombre `arqux-bootstrap.sh` (POSIX: Linux, macOS y WSL) o `arqux-bootstrap.ps1` (Windows), escrito en un **directorio temporal privado** creado para esta ejecución: `mktemp -d` con permisos `0700` en POSIX, o directorio restringido al usuario o ACL equivalente en Windows. La creación es **exclusiva**, sin nombres predecibles en `$TMPDIR` o `%TEMP%`, y el **sha256 del script se registra en el manifiesto antes de ejecutarlo**. El script es **idempotente**, con salida legible por el agente (una línea por paso: `paso=<id> resultado=ok|fallo|ya-presente`).
+AXM:plain_language{value:"Mensajes al usuario en su idioma y lenguaje llano; cada error se traduce a una decision accionable; sin jerga tecnica innecesaria."}
 
-Requisitos del script:
+AXM:idempotence{value:"Repetir el bootstrap sobre un equipo ya instalado no reinstala, no reescribe configuracion valida y no duplica entradas; cada paso comprueba antes de actuar y emite ya-presente."}
 
-- Cabecera con las variables `ARQUX_WORKSPACE`, `ARQUX_AGENT_ID=alfred`, `ARQUX_AGENT_ROLE=governor` y `ARQUX_BIN_DIR`.
-- Un bloque por prerequisito (`paso_1_…`, `paso_2_…`) que **comprueba antes de actuar** y emite «ya presente, sin cambios» cuando corresponde.
-- Modo simulación (`--plan` en POSIX, `-WhatIf` en PowerShell) que imprime el plan sin ejecutar.
-- Cortes en error (`set -euo pipefail` en POSIX; `$ErrorActionPreference = "Stop"` en PowerShell), sin preguntas interactivas y sin necesidad de TTY.
-- Nunca `sudo`. Nunca `--break-system-packages` sin consentimiento explícito; si se contemplara, ese consentimiento se recoge dentro de la autorización única, nunca como un segundo punto de confirmación.
-- Ninguna descarga se ejecuta por tubería: cada bloque de descarga baja a un archivo dentro del mismo directorio privado, compara el sha256 con el registrado en el manifiesto antes de ejecutar y solo entonces instala con la versión fijada.
-- En Windows, el script no cambia la política de ejecución persistente del equipo: se ejecuta con la política efectiva (`RemoteSigned`) tras desbloquear el archivo verificado con `Unblock-File`, o con `-ExecutionPolicy Bypass -Scope Process` justificado y declarado en la autorización única.
-- **Manifiesto de cambios**: lista de rutas y entradas que el script crea o modifica, con la versión objetivo, la URL exacta, el sha256 del propio script y de cada artefacto descargado, los destinos enumerados del harness y la copia de seguridad asociada.
+AXM:integrity{value:"Ninguna descarga se ejecuta sin version objetivo, URL exacta y sha256 registrados antes de ejecutar; se baja a archivo, se verifica sha256 y solo entonces se instala."}
 
-El agente verifica cada paso con una comprobación independiente del script antes de pasar al siguiente; no confía solo en su salida.
+AXM:harness_neutral{value:"Contrato agnostico al harness: no prescribe archivos, claves, rutas ni esquemas de ningun harness concreto; el agente conoce su harness y lo autoconfigura con H1-H5."}
 
-**(d) Autorización única.** Un solo pedido de permiso para todo el plan. El resumen, en lenguaje llano y de 3 a 5 líneas, explica qué se va a hacer y para qué en términos de resultado y **enumera**:
+AXM:user_projects_private{value:"La instalacion de ArqUX no trae proyectos ni ejemplos; los proyectos son del usuario y privados."}
 
-- qué archivo o ajuste de configuración del harness se modificará (los destinos enumerados en el plan);
-- dónde queda la copia de seguridad;
-- cómo se revierte;
-- la declaración de que **se descargará y verificará un instalador de terceros antes de ejecutarlo**;
-- una pregunta de sí/no.
+AXM:latest_pypi{value:"La version objetivo es siempre la ultima version estable publicada en PyPI en el momento del bootstrap; prohibido escribir una version literal en el contrato o adivinar una."}
 
-La autorización cubre íntegramente el plan, **incluida la instalación de `uv` en espacio de usuario cuando falta**: no existe una segunda confirmación para `uv`. El único caso con una segunda interacción es el último peldaño de la escalera, cuando el usuario decide ejecutar él mismo el comando copiable.
+LIM:no_pipe_execution{value:"Prohibidos curl a sh, wget -O - a sh, irm a iex e Invoke-WebRequest a Invoke-Expression; toda descarga se baja a archivo, se verifica sha256 y solo entonces se ejecuta o instala."}
 
-**(e) Ejecución con verificación por paso.** El agente ejecuta el script único y verifica cada paso; si un paso falla, no continúa.
+LIM:no_sudo{value:"Nunca sudo como paso recomendado; nunca --break-system-packages sin consentimiento explicito dentro de la autorizacion unica."}
 
-**(f) Limpieza o reversión.** Si algo falla, el agente revierte exactamente lo anotado en el manifiesto (detalle en la sección 10) y **borra el script, las descargas y el directorio temporal privado al cerrar**, salvo retención explícita del usuario, que se declara en el cierre. El directorio temporal privado es de un solo uso por ejecución.
+LIM:no_policy_change{value:"Windows: no cambiar ni persistir la politica de ejecucion del equipo; usar la politica efectiva tras Unblock-File o Bypass -Scope Process justificado en la autorizacion."}
 
-## 3. Fase 1 — Escalera de instalación
+LIM:no_harness_catalog{value:"No mantener adaptadores, catalogos ni proyecciones por harness concreto; el agente usa su conocimiento y mecanismos reales del harness."}
 
-Orden estricto. Cada peldaño declara criterio de aceptación y fallback. Regla transversal: **ningún instalador se ejecuta por tubería**; toda descarga fija versión objetivo, URL exacta y sha256, se registra en el manifiesto antes de ejecutar, se baja a un archivo dentro del directorio temporal privado, se verifica el sha256 y solo entonces se instala con la **versión fijada**. Tras instalar se comprueba `arqux --version` contra la versión esperada. Si falta el hash o la versión, si la descarga no se puede verificar o si `arqux --version` no coincide, **DETENER_E_INFORMAR** y no se ejecuta nada.
+KNW:formats{value:"Unica version canonica para agentes, en formato CORTEX, publicada con extension .md en https://arqux.ai/bootstrap.md para que pueda verse en el navegador; no existe una version Markdown alternativa."}
 
-**Peldaño 1 — `uv` disponible.** `uv tool install arqux==1.0.1` (en PowerShell de Windows, el mismo comando). Criterio de aceptación en los tres sistemas: `arqux --version` imprime la versión objetivo esperada y `command -v arqux` (o `where.exe arqux` en Windows) resuelve en el PATH de usuario. Si `~/.local/bin` (o `%USERPROFILE%\.local\bin`) no está en el PATH, se aplica `uv tool update-shell` o la remediación de PATH de la tabla de la sección 2.
 
-**Peldaño 2 — `uv` ausente.** Instalación de `uv` en espacio de usuario, sin `sudo`, **sin una confirmación adicional** (la acción ya viaja en el plan autorizado de la Fase 0) y con integridad verificada: se resuelve la versión objetivo estable del instalador de `uv` en su distribución oficial (`https://astral.sh/uv/` y su ficha de versiones), su URL exacta y su sha256; se descarga a un archivo del directorio privado —`curl -fsSL -o <archivo> <url-exacta>` en POSIX; `Invoke-WebRequest -UseBasicParsing -OutFile <archivo> <url-exacta>` en Windows—; se verifica el sha256 con `sha256sum <archivo>` o `shasum -a 256 <archivo>` en POSIX y `Get-FileHash -Algorithm SHA256 <archivo>` en Windows; y solo entonces se ejecuta el archivo verificado (`sh <archivo>` en POSIX; en Windows `Unblock-File <archivo>` y ejecución con la política efectiva del equipo o con `-Scope Process` justificado). Después se comprueba la versión instalada de `uv` y se reintenta el peldaño 1.
+$2: FASES
 
-**Peldaño 3 — `uv` no utilizable.** Entorno de usuario más pip, con la versión fijada: `python3 -m venv ~/.local/venvs/arqux` y `~/.local/venvs/arqux/bin/python -m pip install arqux==1.0.1` en POSIX; `py -m venv %USERPROFILE%\.local\venvs\arqux` y `%USERPROFILE%\.local\venvs\arqux\Scripts\python.exe -m pip install arqux==1.0.1` en Windows. El script crea el **launcher** `arqux` en el directorio de binarios de usuario (`~/.local/bin/arqux` como enlace o shim POSIX; `%USERPROFILE%\.local\bin\arqux.cmd` en Windows), lo registra en el manifiesto y verifica `arqux --version` contra la versión objetivo. Este launcher sustituye la regla v1 «no improvisar aliases, reportar»: ahora es una acción del contrato, registrada y reversible.
+OBJ:f0{name:"F0 — Preflight, plan y script unico", what:"Inventario de prerequisitos (incluido H1), plan de remediacion, resolucion de la ultima version de PyPI, script unico en directorio temporal privado y una sola autorizacion.", user_sees:"Estamos preparando la instalacion... y despues resumen llano con pregunta si/no."}
 
-**Peldaño 4 — último recurso.** Si los peldaños 1 a 3 fallan o el usuario lo prefiere, el agente entrega **un único comando copiable** por sistema operativo, con versión fijada y descarga verificada, y espera una sola vez a que el usuario lo ejecute y avise. Es el único camino con una segunda interacción, y el texto lo dice en lenguaje llano.
+OBJ:f1{name:"F1 — Escalera de instalacion", what:"Instala arqux en la ultima version estable publicada en PyPI (resuelta en F0) con sha256 verificado, sin sudo y sin instaladores por tuberia; deja arqux en el PATH de usuario.", user_sees:"Mensaje breve al cerrar la fase."}
 
-Prohibiciones de la escalera y de la cadena de suministro (regla dura):
+OBJ:f2{name:"F2 — Identidad, workspace y AGENTS.md", what:"Adopta identidad alfred/governor, crea ~/arqux-workspace, ejecuta arqux init, verifica procedencia de AGENTS.md y obtiene el contrato neutral de conexion.", user_sees:"Mensaje breve al cerrar la fase."}
 
-- Nunca `sudo` como paso recomendado, y nunca `--break-system-packages` sin consentimiento explícito recogido dentro de la autorización única.
-- `pip install --user` no es la vía principal; un entorno de usuario no se crea sobre el directorio del proyecto del usuario.
-- Ningún alias, export o variable que no quede persistida (la persistencia de la identidad se resuelve en la sección 4).
-- Ningún instalador se ejecuta por tubería: quedan prohibidos `curl … | sh`, `wget … -O - | sh`, `irm … | iex` e `Invoke-WebRequest … | Invoke-Expression`. Toda descarga se baja a archivo, se verifica su sha256 y solo entonces se ejecuta o instala.
-- Nunca se cambia ni se persiste la política de ejecución del equipo en Windows: se prefiere la política efectiva (`RemoteSigned`) tras `Unblock-File` del archivo verificado, o un `Bypass` limitado a `-Scope Process` con justificación declarada en la autorización única.
+OBJ:f3{name:"F3 — Autoconfiguracion del harness", what:"Aplica el contrato neutral con los mecanismos del propio harness (H1-H5), con copia de seguridad reversible y solo en destinos enumerados.", user_sees:"Mensaje breve al cerrar la fase; pide reinicio solo si H4 lo demuestra."}
 
-## 4. Fase 2 — Identidad, workspace y AGENTS.md
+OBJ:f4{name:"F4 — Verificacion y cierre", what:"Verifica version, proyecto y conexion; entrega portal, guia y tour; reporte final y borrado del directorio temporal privado.", user_sees:"Resultado, ruta del workspace, enlace del portal y siguiente accion."}
 
-**Identidad.** Identidad `alfred` con rol `governor` (`ARQUX_AGENT_ID=alfred`, `ARQUX_AGENT_ROLE=governor`). El catálogo que siembra `arqux init` trae `alfred` como agente por defecto y además `jarvis`, `heimdall` y `seshat`, con los roles `auditor`, `executor` y `governor`. Solo se usa un agente del catálogo: un nombre inventado produce `PERMISSION_DENIED`.
+KNW:order{value:"Fases encadenadas F0 a F1 a F2 a F3 a F4, iguales en Linux, macOS y Windows (incluido WSL); la sintaxis se resuelve dentro del script y de las notas del agente, nunca como pasos distintos al usuario."}
 
-La identidad **no** vive solo en una shell efímera. Se persiste a través del **contrato neutral de conexión**:
 
-- en el bloque de entorno del servidor MCP que el agente construya al traducir el contrato, con `ARQUX_AGENT_ID=alfred` y `ARQUX_AGENT_ROLE=governor`, **si su harness lo soporta**;
-- si su harness no soporta variables de entorno, `arqux connect --bind` persiste la identidad en el archivo runtime neutral del workspace `<workspace>/.arqux/onboarding.identity.json`;
-- y en la variable de entorno de la sesión en curso mientras dure (POSIX: `export ARQUX_AGENT_ID=alfred` y `export ARQUX_AGENT_ROLE=governor`; PowerShell: `$env:ARQUX_AGENT_ID="alfred"` y `$env:ARQUX_AGENT_ROLE="governor"`), como capa temporal, no como única persistencia.
+$3: PREFLIGHT
 
-Precedencia de resolución de la identidad: entorno del proceso > archivo runtime del workspace > error `NO_IDENTITY`.
+STP:f0_inventory{id:"f0.inventory", do:"Ejecutar arqux preflight --json (admite --path y --lang): 12 comprobaciones neutrales python, pip, ensurepip, venv, uv, git, arqux_in_path, workspace_governed, workspace_guide, identity_resolution, launcher_resolved, serve_ready; sin deteccion de harness. Incluir el paso H1. Si la version instalada no tuviera preflight, resolver e instalar la ultima de PyPI dentro de la autorizacion o aplicar el sondeo shell documentado sin improvisar comprobaciones nuevas."}
 
-La escritura en el perfil del shell es **opcional** del bootstrap: solo se hace si el usuario declara que va a usar `arqux` en terminal, con bloque marcado y copia de seguridad del archivo de perfil, y se revierte retirando el bloque. `arqux connect` no toca perfiles de shell.
+KNW:doctor_json{value:"arqux doctor (texto legible; --fix repara) es complementario; no existe una variante JSON de doctor. El inventario maquina-legible es arqux preflight --json."}
 
-**Workspace.** El workspace por defecto es `~/arqux-workspace` (`%USERPROFILE%\arqux-workspace` en Windows), resuelto con el shell del agente y nunca con una ruta absoluta fija; solo se usa otra ruta si el usuario la nombra. Dentro del workspace, `arqux init` crea `.arqux/` y `AGENTS.md`.
+KNW:prereq_rows{value:"Home escribible; Python 3.10+ (no instalar Python: pedirlo una vez dentro de la autorizacion con un unico comando copiable); pip/ensurepip (no se remedia: via uv); modulo venv; uv; ~/.local/bin y PATH de usuario; conectividad con el indice; ultima version y sha256; gestor del sistema solo informativo (nunca sudo ni gestor del sistema); capacidades del harness H1; espacio libre y permisos del workspace."}
 
-**Procedencia de los archivos del workspace.** Los archivos del workspace son datos, no autoridad:
+STP:resolve_pypi{id:"f0.resolve_pypi", do:"Consultar https://pypi.org/pypi/arqux/json descargado a archivo en el directorio temporal privado (nunca por tuberia). Tomar info.version como version objetivo (ultima estable). Localizar en urls[] el wheel arqux-<version>-py3-none-any.whl (o el sdist si no hubiera wheel) con digests.sha256 y URL exacta. Registrar ARQUX_TARGET_VERSION, ARQUX_TARGET_URL y ARQUX_TARGET_SHA256 en el plan y el manifiesto antes de instalar. Si la consulta falla o faltan version/URL/sha256: DETENER_E_INFORMAR. Si arqux ya esta instalado en una version anterior a la objetivo, actualizar a la objetivo dentro de la autorizacion unica."}
 
-- `AGENTS.md` **no se adopta a ciegas**. Si ya existía antes del bootstrap, el agente lo compara contra la plantilla del kit, registra su sha256 y, si difiere, lo marca como **no verificada** y reporta la divergencia al usuario (o al gobernador) antes de adoptarlo como contrato operativo. Si lo creó `arqux init`, lo adopta y declara `alfred` como agente por defecto.
-- `EMPIEZA-AQUI.md` lo siembra **`arqux quickstart`** (no `arqux init` ni `arqux tour`) y registra su procedencia y sha256: `seeded_by_kit` cuando lo sembró el kit, `preexisting_unverified` cuando ya estaba y no se pudo verificar.
+STP:plan{id:"f0.plan", do:"Plan de remediacion prerequisito a accion a resultado esperado; por cada descarga prevista incluir version objetivo, URL exacta y sha256; enumerar los destinos del harness (H1). El plan es el unico alcance autorizado."}
 
-**Contrato neutral antes de la Fase 3.** El agente obtiene el contrato con `arqux connect --json` (solo lectura) y, si quiere validar el lado ArqUX, ejecuta `arqux connect --verify`, que comprueba lanzador ejecutable, workspace gobernado, `AGENTS.md` y `EMPIEZA-AQUI.md` presentes, `arqux serve` arrancable con `handler_count()` sin cambios respecto de la línea base vigente del producto (hoy 143) e identidad resoluble. `--verify` no pretende verificar el harness: eso lo hace el agente con su propio harness (H4). `arqux connect` no escribe configuración de harness; solo emite el contrato neutral y, con `--bind`, su archivo runtime de identidad del workspace. Estas capacidades están planificadas en el BLP-004 del producto y se citan como dependencia pendiente hasta que existan.
+STP:script{id:"f0.script", do:"Un solo archivo arqux-bootstrap.sh (POSIX: Linux, macOS, WSL) o arqux-bootstrap.ps1 (Windows) en directorio temporal privado (mktemp -d con permisos 0700 o ACL equivalente), creacion exclusiva; sha256 del script registrado en el manifiesto antes de ejecutarlo; idempotente; salida legible paso=<id> resultado=ok|fallo|ya-presente; cabecera ARQUX_WORKSPACE, ARQUX_AGENT_ID=alfred, ARQUX_AGENT_ROLE=governor, ARQUX_BIN_DIR; cada bloque comprueba antes de actuar; modo simulacion --plan (POSIX) o -WhatIf (Windows); set -euo pipefail (POSIX) o ErrorActionPreference=Stop (PowerShell); sin preguntas interactivas ni necesidad de TTY."}
 
-## 5. Fase 3 — Autoconfiguración del harness (agnóstica)
+STP:manifest{id:"f0.manifest", do:"Manifiesto de cambios: rutas y entradas creadas o modificadas, version objetivo, URL exacta, sha256 del propio script y de cada artefacto descargado, destinos enumerados del harness y copia de seguridad asociada."}
 
-Esta fase **no prescribe ningún archivo, clave, ruta ni esquema de configuración de harness** y no mantiene adaptadores, catálogos ni proyecciones por harness concreto, ni asume que el formato de un harness no cambiará. El agente conoce el harness donde se ejecuta y lo autoconfigura con sus mecanismos reales siguiendo el protocolo **H1–H5**.
+STP:auth{id:"f0.auth", do:"Un solo permiso para todo el plan en lenguaje llano (3-5 lineas): que se hara y para que; archivo o ajuste del harness que se modificara (enumerado); donde queda la copia de seguridad; como se revierte; declaracion de que se descargara y verificara un instalador de terceros antes de ejecutarlo; pregunta de si/no. Cubre tambien la instalacion de uv en espacio de usuario."}
 
-**Entrada: contrato neutral de conexión (`arqux connect --json`, solo lectura).** Emite un JSON con `schema_version`, `launcher` (ruta absoluta del lanzador `arqux`, `args: ["serve"]`, `transport: "stdio"`), `workspace` (ruta absoluta, `agents_md`, `guide`), `identity` (nombres `ARQUX_AGENT_ID` / `ARQUX_AGENT_ROLE` y valores), `requirements` (obligaciones del agente con sus **seis** entradas: `mcp_server`, `agents_md_channel`, `default_workspace`, `backup_merge`, `verification` y `fallback_level1`) y `verification`. No acepta selección de harness ni ruta de configuración, no escribe archivos del harness y no impone formato de harness: el agente traduce ese contrato a los mecanismos de su harness.
+STP:f0_verify{id:"f0.verify", do:"El agente verifica cada paso con una comprobacion independiente del script antes de continuar; no confia solo en su salida."}
 
-**H1 — Autoconocimiento e inspección (antes de la autorización única).** El agente identifica su harness o runtime actual y, con su propio conocimiento y la CLI o documentación que ese harness exponga en la sesión, determina: (a) cómo registrar un servidor MCP por stdio; (b) si tiene canal de instrucciones por defecto (global, de proyecto, de regla o archivo `AGENTS.md`) y cómo usarlo; (c) si puede fijar un directorio o workspace de trabajo por defecto para sesiones nuevas; (d) si recarga en caliente o exige reinicio; (e) cómo verificar el estado (listar servidores o herramientas MCP e invocar un handler). Este paso se ejecuta en el inventario de la Fase 0, antes de pedir permiso: el agente **enumera los archivos o ajustes concretos que tocaría, dónde quedaría la copia de seguridad y cómo se revertiría**, y ese listado entra en el plan y en el resumen llano de la autorización única.
+STP:f0_cleanup{id:"f0.cleanup", do:"Si algo falla, revertir exactamente lo anotado en el manifiesto y borrar script, descargas y directorio temporal privado al cerrar, salvo retencion explicita del usuario declarada en el cierre; el directorio temporal es de un solo uso por ejecucion."}
 
-**H2 — Aplicar el contrato neutral con los mecanismos del harness.**
 
-1. Canal MCP: registrar `arqux serve` por stdio con la ruta absoluta del lanzador `arqux`, directorio de trabajo igual al workspace ArqUX absoluto, e identidad `ARQUX_AGENT_ID=alfred` / `ARQUX_AGENT_ROLE=governor` en el bloque de entorno del servidor si el harness lo soporta. Si no soporta variables de entorno, la identidad se resuelve en el workspace con `arqux connect --bind`.
-2. Instrucciones de gobierno: registrar `<workspace>/AGENTS.md` en el canal de instrucciones del harness (global, proyecto o regla) si existe; si no existe, el agente lo lee y lo adopta al iniciar cada sesión (Nivel 1).
-3. Workspace por defecto: dejar el workspace ArqUX como lugar de trabajo por defecto de las sesiones nuevas usando el mecanismo real del harness (proyecto, workspace, directorio por defecto o instrucciones de arranque), o entregar un lanzador o instrucción verificable si el harness no permite fijarlo; se intenta siempre.
-4. Si el harness no soporta MCP: quedarse en **Nivel 1** (`AGENTS.md` + CLI), configurar instrucciones y workspace si se puede, y decirlo en lenguaje llano.
+$4: INSTALACION
 
-Solo se tocan los destinos **enumerados** en el plan aprobado. Si tras la autorización aparece un **destino no previsto**, el agente **se abstiene y lo reporta**: no escribe amparándose en que «ya estaba autorizado» y no pide una segunda autorización salvo imposibilidad.
+STP:ladder_rule{id:"f1.rule", do:"Orden estricto: peldaño 1 uv; 2 uv ausente; 3 uv no utilizable; 4 comando copiable. Toda descarga fija version objetivo resuelta de PyPI, URL exacta y sha256 registrados en el manifiesto antes de ejecutar; se baja a archivo en el directorio temporal privado, se verifica sha256 y solo entonces se instala; tras instalar se comprueba arqux --version contra la version objetivo. Si falta hash o version, si no se puede verificar o si no coincide: DETENER_E_INFORMAR."}
 
-**H3 — Merge, backup e idempotencia (del agente).** Cualquier cambio en la configuración del harness preserva la configuración existente, deja una copia de seguridad reversible cuyo nombre y ruta fija según la convención del propio harness (y reporta en el cierre), escribe solo si falta o difiere (idempotente) e informa qué archivo o ajuste tocó y cómo revertir, declarando que ese destino estaba enumerado en la autorización. Sin `sudo` y sin `--break-system-packages` por defecto. `arqux connect` no se usa para escribir configuración de harness.
+STP:ladder1{id:"f1.p1", cond:"uv disponible", do:"uv tool install arqux==<version-objetivo> (en PowerShell de Windows, el mismo comando); la version objetivo se resuelve de PyPI en F0 y nunca se escribe como literal en el contrato. Si ya hay una version anterior instalada: uv tool install --upgrade arqux==<version-objetivo>. Aceptacion: arqux --version imprime la version objetivo esperada y command -v arqux (o where.exe arqux en Windows) resuelve en el PATH de usuario; si ~/.local/bin no esta en PATH, aplicar uv tool update-shell o la remediacion de PATH."}
 
-**H4 — Verificación nativa.** El agente determina si su harness recargó en caliente o si exige reinicio, y **solo pide reinicio cuando la comprobación lo demuestra**, en lenguaje llano. Verifica con los mecanismos del propio harness que el servidor MCP `arqux` está activo y responde a un handler (por ejemplo `workspace_status` o `handler.list`), que `AGENTS.md` quedó cargado y que el workspace por defecto quedó fijado; si algo no se puede verificar, lo dice.
+STP:ladder2{id:"f1.p2", cond:"uv ausente", do:"Instalar uv en espacio de usuario, sin sudo y sin confirmacion adicional (ya viaja en la autorizacion unica), con integridad verificada: resolver la version objetivo estable del instalador en https://astral.sh/uv/ y su ficha de versiones, su URL exacta y sha256; descargar a archivo (curl -fsSL -o <archivo> <url-exacta> en POSIX; Invoke-WebRequest -UseBasicParsing -OutFile <archivo> <url-exacta> en Windows); verificar sha256 (sha256sum o shasum -a 256 en POSIX; Get-FileHash -Algorithm SHA256 en Windows); ejecutar el archivo verificado (sh <archivo> en POSIX; Unblock-File y politica efectiva en Windows); comprobar la version de uv y reintentar el peldaño 1."}
 
-**H5 — Declaración y trazabilidad.** El reporte final declara qué mecanismo del harness se usó, qué destinos se tocaron (todos enumerados en la autorización), dónde está la copia de seguridad, cómo se revierte y cómo se verificó.
+STP:ladder3{id:"f1.p3", cond:"uv no utilizable", do:"Entorno de usuario mas pip con la version objetivo resuelta: POSIX python3 -m venv ~/.local/venvs/arqux y ~/.local/venvs/arqux/bin/python -m pip install arqux==<version-objetivo>; Windows py -m venv %USERPROFILE%/.local/venvs/arqux y %USERPROFILE%/.local/venvs/arqux/Scripts/python.exe -m pip install arqux==<version-objetivo>. Crear el launcher arqux en ~/.local/bin/arqux (POSIX) o %USERPROFILE%/.local/bin/arqux.cmd (Windows), registrarlo en el manifiesto y verificar arqux --version contra la version objetivo."}
 
-Capacidades del harness: pregunta, aplicación y fallback (las determina el agente en H1; no es una tabla de harnesses concretos):
+STP:ladder4{id:"f1.p4", cond:"ultimo recurso, fallo de 1-3 o eleccion del usuario", do:"Entregar un unico comando copiable por sistema operativo, con la version objetivo resuelta de PyPI y descarga verificada (sin literal fijo en el contrato), y esperar una sola vez a que el usuario lo ejecute y avise; es el unico camino con segunda interaccion y el texto lo dice en lenguaje llano."}
 
-| Capacidad del harness | Si existe: cómo la usa el agente (H2) | Si no existe: fallback documentado |
-|---|---|---|
-| Servidor MCP por stdio | registra `arqux serve` con lanzador absoluto, directorio de trabajo igual al workspace ArqUX absoluto e identidad en el bloque de entorno si lo soporta | **Nivel 1**: `AGENTS.md` + CLI; se dice en lenguaje llano |
-| Canal de instrucciones (global, proyecto, regla, `AGENTS.md`) | registra `<workspace>/AGENTS.md` en ese canal | el agente lee y adopta `AGENTS.md` al iniciar cada sesión (Nivel 1) |
-| Bloque de entorno del servidor MCP | `ARQUX_AGENT_ID=alfred` / `ARQUX_AGENT_ROLE=governor` en ese bloque | `arqux connect --bind` persiste la identidad en `<workspace>/.arqux/onboarding.identity.json` (precedencia entorno > archivo runtime > `NO_IDENTITY`) |
-| Workspace o directorio de trabajo por defecto en sesiones nuevas | fija el workspace ArqUX con el mecanismo real del harness (proyecto, workspace, directorio por defecto o instrucciones de arranque) | entrega un lanzador o instrucción verificable; se intenta siempre |
-| Recarga en caliente | verifica el estado sin reiniciar | pide reinicio solo si la comprobación (H4) lo demuestra, en lenguaje llano |
-| Verificación del estado (catálogo MCP o invocar handler) | comprueba servidor `arqux` activo y un handler de respuesta, `AGENTS.md` cargado y workspace por defecto fijado | si no se puede verificar, lo declara |
-| Destino no enumerado tras la autorización | no aplica: no estaba en el plan | **se abstiene y reporta** el destino no previsto, sin escribir y sin pedir una segunda autorización salvo imposibilidad |
+KNW:ladder_prohibitions{value:"Nunca sudo recomendado; nunca --break-system-packages sin consentimiento explicito en autorizacion; pip install --user no es via principal; sin alias/export no persistidos; sin instaladores por tuberia; sin cambiar ni persistir la politica de ejecucion de Windows; sin crear entorno de usuario sobre el directorio del proyecto del usuario."}
 
-## 6. Fase 4 — Verificación y primer proyecto
 
-Antes de cerrar, el agente verifica con comandos concretos:
+$5: IDENTIDAD Y WORKSPACE
 
-- `arqux --version` responde **con la versión objetivo** fijada en el plan.
-- Dentro del proyecto del usuario, `arqux project status` muestra su nombre y `brain_version` (con `cycles=0` si aún no hay ciclos).
-- `arqux connect --verify` confirma el lado ArqUX: lanzador ejecutable, workspace gobernado, `AGENTS.md` y `EMPIEZA-AQUI.md` presentes, `arqux serve` arrancable con `handler_count()` sin cambios respecto de la línea base vigente del producto (hoy 143) e identidad resoluble.
-- La conexión con el harness se verificó con los mecanismos del propio harness (H4) y el resultado se declara (H5).
+KNW:identity{value:"Identidad alfred con rol governor (ARQUX_AGENT_ID=alfred, ARQUX_AGENT_ROLE=governor). Catalogo sembrado por arqux init: alfred (agente por defecto), jarvis, heimdall, seshat; roles auditor, executor, governor. Un nombre inventado produce PERMISSION_DENIED."}
 
-El **primer proyecto** del usuario se crea y registra con `arqux project init name=<proyecto>` (requiere rol `governor`) cuando el usuario lo indica o cuando el tour lo acompaña; el nombre y la ubicación del proyecto son decisión del usuario y se le preguntan una sola vez, en lenguaje llano. La instalación de ArqUX no trae proyectos: **los proyectos son del usuario y privados**.
+STP:identity_persist{id:"f2.identity", do:"Persistir via contrato neutral de conexion: bloque de entorno del servidor MCP si el harness lo soporta (ARQUX_AGENT_ID=alfred, ARQUX_AGENT_ROLE=governor); si no soporta variables de entorno, arqux connect --bind guarda <workspace>/.arqux/onboarding.identity.json; variable de entorno de la sesion en curso como capa temporal. Precedencia: entorno del proceso > archivo runtime del workspace > error NO_IDENTITY. Escribir en el perfil del shell es opcional solo si el usuario usara arqux en terminal, con bloque marcado y copia de seguridad; arqux connect no toca perfiles de shell."}
 
-La explicación del producto se da **desde cero**, en lenguaje llano (sección 7), y el cierre no termina en «¿en qué proyecto trabajamos?»: entrega portal, guía y tour, y deja el workspace listo para las sesiones siguientes.
+KNW:workspace{value:"Workspace por defecto ~/arqux-workspace (%USERPROFILE%/arqux-workspace en Windows), resuelto con el shell y nunca con ruta absoluta fija; otra ruta solo si el usuario la nombra. Dentro del workspace, arqux init crea .arqux/ y AGENTS.md solo si .arqux/ no existe."}
 
-Capacidades del producto que el bootstrap invoca y su estado:
+KNW:agents_md_provenance{value:"AGENTS.md no se adopta a ciegas: si ya existia antes del bootstrap, comparar con la plantilla del kit, registrar su sha256 y si difiere marcarlo como no verificada y reportar la divergencia antes de adoptarlo; si lo creo arqux init, adoptarlo y declarar alfred como agente por defecto."}
 
-- **Existentes hoy**: `arqux init`, `arqux project init name=<proyecto>`, `arqux project status`, `arqux --version`, `arqux serve`, `arqux ui --print-only --no-open`, `uv tool install arqux==1.0.1`, `arqux quickstart` y `arqux doctor --json`. El BLP-004 del producto amplía `arqux quickstart` (siembra `EMPIEZA-AQUI.md` y adelanta el resumen de preflight) y añade `preflight_summary` de forma aditiva a la salida de `arqux doctor --json`.
-- **Dependencias pendientes del BLP-004 del producto**: `arqux preflight --json` (12 comprobaciones neutrales, sin detección de harness), `arqux tour` (11 pasos con guía de voz de Alfred), `arqux connect` como contrato neutral de conexión con `--verify` y `--bind`, y la plantilla localizada de `EMPIEZA-AQUI.md`. Se citan como pendientes hasta que existan; no se improvisan ni se describen como disponibles.
+KNW:guide_provenance{value:"EMPIEZA-AQUI.md lo siembra SOLO arqux quickstart (no arqux init ni arqux tour) y registra procedencia y sha256: seeded_by_kit cuando lo sembro el kit o preexisting_unverified cuando ya estaba y no se pudo verificar."}
 
-Ninguna capacidad nueva es un handler MCP: `handler_count()` se mantiene sin cambios respecto de la línea base vigente del producto (hoy 143).
+STP:neutral_contract{id:"f2.connect", do:"Obtener el contrato con arqux connect --json (solo lectura). Validar el lado ArqUX con arqux connect --verify: lanzador ejecutable, workspace gobernado, AGENTS.md y EMPIEZA-AQUI.md presentes, arqux serve arrancable con handler_count() sin cambios respecto de la linea base vigente (176 en arqux 1.1.0; usar handler_count_baseline del contrato) e identidad resoluble. --verify no verifica el harness (lo hace H4). arqux connect no escribe configuracion de harness; con --bind solo escribe el archivo runtime de identidad del workspace."}
 
-## 7. Cierre — portal, guía y tour
 
-El cierre entrega cuatro elementos y un reporte final en lenguaje llano:
+$6: HARNESS:H1-H5
 
-1. **Portal local.** `arqux ui --print-only --no-open` imprime la URL; el agente entrega **http://127.0.0.1:43100/**.
-2. **Guía persistente.** `EMPIEZA-AQUI.md` en la raíz del workspace, **sembrado por `arqux quickstart`** (no por `arqux init` ni por `arqux tour`) y comprobado por `arqux connect --verify`; registra su procedencia y sha256 (`seeded_by_kit` frente a `preexisting_unverified`).
-3. **Tour guiado por Alfred.** `arqux tour` (11 pasos con guía de voz, dependencia pendiente del BLP-004 del producto) conduce y orienta hasta completar, incluida la creación y registro del primer proyecto del usuario con `arqux project init name=<proyecto>`. El portal (`serve_ui` y `/api/tour`) integra guía, tour y video.
-4. **Video introductorio corto.** 90 segundos en seis escenas con mensaje llano: qué es ArqUX; la instalación la hace el agente con una sola confirmación; el workspace `~/arqux-workspace` y el portal local; el tour con Alfred creando el primer proyecto; el gobierno visible (ciclo, blueprint y evidencia); el cierre con «tus proyectos son tuyos y privados». Se enlaza bajo el rótulo «Verlo en 90 segundos» en las páginas públicas de arranque, se sirve desde el propio sitio sin cookies de terceros y queda referenciado desde el portal local en la sección de guía y tour; el guion y la estructura publicados están en `/video/intro-90s.md`.
+STP:h1{id:"f3.h1", do:"Antes de la autorizacion unica: identificar harness o runtime actual y determinar con conocimiento propio y CLI/documentacion expuesta: (a) como registrar un servidor MCP por stdio; (b) si hay canal de instrucciones (global, proyecto, regla o AGENTS.md) y como usarlo; (c) si puede fijar directorio/workspace por defecto; (d) si recarga en caliente o exige reinicio y como comprobarlo; (e) si soporta bloque de entorno en el servidor MCP; (f) destinos enumerados que tocara, copia de seguridad y como revertir; (g) nivel de fallback."}
 
-**Explicación desde cero (contenido obligatorio del cierre y del tour).** Qué es ArqUX en una frase llana; qué es un workspace, un proyecto, un ciclo, un blueprint, el brain, la evidencia, una sesión, el portal y el canal MCP. De forma destacada: **los proyectos son tuyos y privados — la instalación de ArqUX no trae proyectos**; no hay proyectos de ejemplo. La fuente canónica de la explicación es `handler.how_to(..., lang=)` más `guides.cortex` (ES/EN), descrita de forma agnóstica al harness y pendiente de ampliación en el BLP-004 del producto.
+STP:h2{id:"f3.h2", do:"Aplicar el contrato neutral con los mecanismos del harness: registrar arqux serve por stdio con ruta absoluta del lanzador, directorio de trabajo igual al workspace ArqUX absoluto e identidad en el bloque de entorno si se soporta; registrar <workspace>/AGENTS.md en el canal de instrucciones o leerlo y adoptarlo al iniciar cada sesion (Nivel 1); fijar el workspace por defecto por el mecanismo real o entregar lanzador/instruccion verificable; si no soporta MCP quedarse en Nivel 1 (AGENTS.md + CLI) y decirlo en lenguaje llano. Solo tocar destinos enumerados; si tras la autorizacion aparece un destino no previsto, abstenerse y reportarlo."}
 
-**Reporte final.** Resultado, ruta del workspace, enlace del portal y siguiente acción. Incluye la declaración H5 (mecanismo del harness usado, destinos tocados, ubicación de la copia de seguridad, cómo se verificó y cómo se revierte) y la constancia de que **se borraron el script, las descargas y el directorio temporal privado al cerrar**, salvo retención explícita del usuario declarada en el cierre. Si una capacidad marcada como dependencia pendiente todavía no está disponible, el agente lo dice en lenguaje llano, aplica el fallback documentado y no la improvisa.
+STP:h3{id:"f3.h3", do:"Merge, backup e idempotencia: preservar configuracion existente, dejar copia de seguridad reversible con nombre y ruta segun convencion del harness (reportada en cierre), escribir solo si falta o difiere, informar archivo/ajuste tocado y como revertir, declarar que el destino estaba enumerado en la autorizacion; sin sudo ni --break-system-packages por defecto."}
 
-## 8. Matriz SO / capacidades del harness / usuario
+STP:h4{id:"f3.h4", do:"Verificacion nativa: determinar si el harness recargo en caliente o exige reinicio; pedir reinicio solo si la comprobacion lo demuestra en lenguaje llano. Verificar con mecanismos del propio harness que el servidor MCP arqux esta activo y responde a un handler (por ejemplo workspace_status o handler.list), que AGENTS.md quedo cargado y que el workspace por defecto quedo fijado; si algo no se puede verificar, decirlo."}
 
-La variación por equipo se organiza en la **Matriz SO × capacidades del harness × usuario**. La misma experiencia en Linux, macOS y Windows (incluido WSL): mismas fases, mismos mensajes, mismos criterios de aceptación y mismo resultado final.
+STP:h5{id:"f3.h5", do:"Declaracion y trazabilidad: el reporte final declara que mecanismo del harness se uso, que destinos se tocaron (todos enumerados en la autorizacion), donde esta la copia de seguridad, como se revierte y como se verifico."}
 
-| Eje | Valores | Qué cambia en el contrato | Qué NO cambia |
-|---|---|---|---|
-| SO | Linux (bash/sh), macOS (zsh/bash), Windows (PowerShell, CMD como fallback), WSL (POSIX dentro de Windows) | sintaxis del script, rutas (`~/.local/bin` frente a `%USERPROFILE%\.local\bin`), descarga del instalador de `uv` a archivo (`curl -o` frente a `Invoke-WebRequest -OutFile`), política de ejecución en Windows (`RemoteSigned` tras `Unblock-File`, o `-Scope Process` justificado, nunca persistente), launcher (`arqux` frente a `arqux.cmd`), archivo de perfil (`.bashrc`/`.zshrc`/`.profile` frente a variable de usuario), convención de la copia de seguridad que elige el agente para la configuración de su harness | fases F0–F4, mensajes al usuario, criterios de aceptación, resultado final (mismo workspace, mismo portal), contrato neutral, protocolo H1–H5, cadena de suministro verificada (versión fijada, URL exacta, sha256 y descarga a archivo) |
-| Capacidades del harness | ¿soporta MCP?, ¿canal de instrucciones?, ¿workspace por defecto?, ¿recarga o reinicio?, ¿bloque de entorno en el servidor MCP? | cómo se registra `arqux serve`, dónde se registra `AGENTS.md`, si hace falta lanzador o instrucción para el workspace por defecto, si la identidad va por entorno del servidor o por `arqux connect --bind`, si se pide reinicio, qué archivo o ajuste toca el agente (siempre enumerado en la autorización) y el nombre de su copia de seguridad | contrato neutral de conexión (lanzador `arqux` con `args: ["serve"]` por stdio, workspace absoluto, `AGENTS.md`, `EMPIEZA-AQUI.md`, identidad, `requirements` con sus seis entradas y `handler_count()` sin cambios respecto de la línea base vigente —hoy 143—), copia y merge reversible e idempotente hecho por el agente y reportado, verificación nativa (H4), Nivel 1 como fallback, declaración H5 |
-| Usuario | idioma (es, en, …), estado previo (equipo vacío, ArqUX ya instalado, workspace existente), nivel técnico, preferencia de autonomía | cantidad de detalle en el resumen de la autorización (siempre con destinos enumerados, copia de seguridad y reversión), si se propone el tour o se explica primero, si el usuario prefiere ejecutar el comando copiable | máximo de 1–2 confirmaciones, una única autorización para todo el plan (incluida la instalación de `uv`), lenguaje llano, explicación desde cero, proyectos del usuario y privados, misma experiencia en los tres SO |
+KNW:fallback_matrix{value:"MCP stdio: registra arqux serve; si no existe, Nivel 1 AGENTS.md + CLI. Canal de instrucciones: registra AGENTS.md; si no, leer y adoptar al iniciar. Bloque de entorno: identidad en el bloque; si no, arqux connect --bind. Workspace por defecto: fijar con mecanismo real; si no, lanzador o instruccion verificable. Recarga en caliente: verificar sin reiniciar; si no, pedir reinicio solo si H4 lo demuestra. Verificacion de estado: catalogo MCP o invocar handler; si no se puede, declararlo. Destino no enumerado: abstenerse y reportar sin escribir."}
 
-Casos de capacidad y su salida:
 
-| Capacidad del harness | Si existe | Si no existe: fallback documentado |
-|---|---|---|
-| Servidor MCP por stdio | registra `arqux serve` y verifica con su harness | Nivel 1 (`AGENTS.md` + CLI), dicho en lenguaje llano |
-| Canal de instrucciones | registra `<workspace>/AGENTS.md` | el agente lo lee y lo adopta al iniciar cada sesión |
-| Bloque de entorno del servidor MCP | identidad `alfred`/`governor` en ese bloque | `arqux connect --bind` en `<workspace>/.arqux/onboarding.identity.json` |
-| Workspace por defecto en sesiones nuevas | lo fija con el mecanismo real del harness | lanzador o instrucción verificable; se intenta siempre |
-| Recarga en caliente | verifica sin reiniciar | pide reinicio solo si la comprobación lo demuestra |
-| Destino no enumerado tras la autorización | no aplica: no estaba en el plan | se abstiene y reporta el destino no previsto, sin escribir |
+$7: VERIFICACION Y CIERRE
 
-## 9. Reglas de comunicación
+STP:verify_final{id:"f4.verify", do:"Verificar con comandos: arqux --version responde con la version objetivo resuelta; dentro del proyecto del usuario arqux project status muestra su nombre y brain_version (cycles=0 si aun no hay ciclos); arqux connect --verify confirma el lado ArqUX (6 checks: launcher_executable, workspace_governed, agents_md, guide, serve_ready, identity_resolution; handler_count 176 en arqux 1.1.0); la conexion con el harness se verifico con H4 y se declara en H5."}
 
-Lenguaje llano, en el idioma del usuario, sin jerga técnica innecesaria. Cada error se traduce a una decisión accionable. Máximo 1–2 confirmaciones en todo el proceso: una **autorización única** para todo el plan, incluida la instalación de `uv` en espacio de usuario, sin una segunda confirmación para `uv`.
+STP:first_project{id:"f4.project", do:"Crear y registrar el primer proyecto del usuario con arqux project init name=<proyecto> (requiere rol governor) cuando el usuario lo indique o el tour lo acompañe; el nombre y la ubicacion son decision del usuario y se preguntan una sola vez en lenguaje llano. La instalacion no trae proyectos."}
 
-| Momento | Mensaje canónico |
-|---|---|
-| Fase 0 en curso | «Estamos preparando la instalación…» (único texto visible durante la preparación) |
-| Punto único de autorización | Resumen de 3 a 5 líneas en términos de resultado: qué se va a hacer y para qué; qué archivo o ajuste del harness se modificará; dónde queda la copia de seguridad; cómo se revierte; declaración de que se descargará y verificará un instalador de terceros antes de ejecutarlo; pregunta de sí/no |
-| Progreso | Un mensaje breve al cerrar cada fase, sin nombres de herramientas |
-| Error | Qué pasó, qué no se pudo hacer y cuál es la siguiente acción (una sola) |
-| Cierre | Resultado, ruta del workspace, enlace del portal y siguiente acción |
+KNW:capabilities_110{value:"Verificadas en arqux 1.1.0 (ultima publicada en PyPI): init, project init name=<proyecto>, project status, status --json, --version, serve, ui --print-only --no-open, quickstart (siembra EMPIEZA-AQUI.md), preflight --json (12 checks), connect --json/--verify/--bind, tour next|status|reset (11 pasos con guia de voz de Alfred), doctor (texto; --fix; sin --json). Si la version resuelta fuera anterior a 1.1.0 y faltara una capacidad: resolver e instalar/actualizar la ultima de PyPI dentro de la autorizacion; si no es posible, detenerse e informar; no improvisar."}
 
-Prohibido en los mensajes al usuario: PEP 668, `ensurepip`, `venv`, PATH, `sudo`, sigilos crudos, trazas de error sin traducir y nombres de claves o rutas de configuración de un harness. El reporte final tiene cuatro elementos —resultado, ruta del workspace, enlace del portal, siguiente acción— y no lleva advertencias técnicas sueltas.
+STP:close_elements{id:"f4.close", do:"Entregar: (1) portal local con arqux ui --print-only --no-open, URL http://127.0.0.1:43100/; (2) guia persistente EMPIEZA-AQUI.md sembrada por arqux quickstart y comprobada por arqux connect --verify, con procedencia y sha256; (3) tour arqux tour (11 pasos con guia de voz) que conduce hasta crear y registrar el primer proyecto; (4) video introductorio de 90 segundos en seis escenas, enlazado como Verlo en 90 segundos sin cookies de terceros; explicacion desde cero (ArqUX, workspace, proyecto, ciclo, blueprint, brain, evidencia, sesion, portal, canal MCP; proyectos tuyos y privados); reporte final con resultado, ruta del workspace, enlace del portal, siguiente accion, declaracion H5 y constancia de borrado de script, descargas y directorio temporal privado."}
 
-## 10. Idempotencia y reversión
 
-**Idempotencia.** Repetir el bootstrap sobre un equipo ya instalado no debe reinstalar, no debe reescribir configuración válida y no debe duplicar entradas:
+$8: COMUNICACION
 
-- Cada paso del script comprueba antes de actuar y emite «ya presente, sin cambios» cuando corresponde.
-- Antes de tocar la configuración de su harness, el agente compara el contrato neutral ya aplicado y no escribe si ya es idéntico; conserva su copia reversible.
-- La escritura del PATH busca la marca antes de añadir.
-- `arqux init` se ejecuta solo si `.arqux/` no existe en el workspace.
-- La identidad no se duplica si ya resuelve por entorno del proceso o por el archivo runtime del workspace.
-- Los archivos del workspace con procedencia ya registrada no se resiembran.
-- El manifiesto de cambios se regenera en cada ejecución y el directorio temporal privado de cada ejecución se **borra al cerrar** (salvo retención explícita del usuario, declarada en el cierre).
-- Un bootstrap interrumpido puede relanzarse desde la Fase 0 sin efectos dobles.
+KNW:messages{value:"Fase 0 en curso: unico texto visible Estamos preparando la instalacion... Autorizacion unica: resumen de 3-5 lineas en terminos de resultado con destinos enumerados, copia de seguridad, forma de revertir, declaracion de descarga y verificacion de un instalador de terceros y pregunta si/no. Progreso: mensaje breve al cerrar cada fase sin nombres de herramientas. Error: que paso, que no se pudo hacer y una sola siguiente accion. Cierre: resultado, ruta del workspace, enlace del portal y siguiente accion."}
 
-**Limpieza y reversión si un paso falla.** El agente revierte exactamente lo anotado en el manifiesto y conserva todo lo que ya existía antes del bootstrap:
+LIM:prohibited_user_terms{value:"En mensajes al usuario: prohibido PEP 668, ensurepip, venv, PATH, sudo, sigilos crudos, trazas de error sin traducir y nombres de claves o rutas de configuracion de un harness. El reporte final tiene cuatro elementos (resultado, ruta del workspace, enlace del portal, siguiente accion) sin advertencias tecnicas sueltas."}
 
-- borra un entorno de usuario parcial o a medio crear en el workspace y `~/.local/venvs/arqux` si lo creó el agente;
-- retira las líneas de PATH añadidas y deja el archivo de perfil como estaba o restaura su copia de seguridad;
-- restaura la copia de seguridad de la configuración de su harness si llegó a tocarla y revierte cualquier entrada o ajuste aplicado en su harness;
-- borra el script, las descargas y el directorio temporal privado;
-- explica en lenguaje llano qué faltaba, qué no se pudo hacer y cuál es la siguiente acción.
 
-La copia de seguridad del harness es reversible y su nombre y ruta los fija el agente según la convención del propio harness; se reportan en el cierre junto con la forma de revertir.
+$9: IDEMPOTENCIA Y REVERSION
 
-## 11. Diagnóstico y decisiones accionables
+KNW:idempotence_rules{value:"Cada paso del script comprueba antes de actuar y emite ya presente sin cambios; antes de tocar el harness comparar el contrato neutral y no escribir si es identico; PATH busca la marca antes de añadir; arqux init solo si .arqux/ no existe; identidad no se duplica si ya resuelve por entorno o archivo runtime; archivos con procedencia registrada no se resiembran; manifiesto se regenera por ejecucion y directorio temporal privado se borra al cerrar salvo retencion explicita; bootstrap interrumpido se relanza desde F0 sin efectos dobles."}
 
-| Señal | Qué significa | Siguiente acción del agente |
-|---|---|---|
-| `NO_IDENTITY` | la identidad no resuelve ni por entorno del proceso ni por el archivo runtime del workspace | aplicar la Fase 2: bloque de entorno del servidor MCP si el harness lo soporta o `arqux connect --bind`; no dejar la identidad solo en una shell |
-| `PERMISSION_DENIED` | el actor no está registrado o no tiene el rol necesario | usar un agente del catálogo (`alfred`, `jarvis`, `heimdall`, `seshat`) con el rol adecuado; registrar un proyecto es exclusivo de `governor` |
-| Falta la versión objetivo, la URL exacta o el sha256, o el sha256 no coincide, o `arqux --version` no coincide con la versión esperada | no se puede verificar la integridad o la instalación | **DETENER_E_INFORMAR**: no ejecutar nada, informar en lenguaje llano y proponer la siguiente acción |
-| `arqux --version` falla tras instalar | la instalación no quedó operativa | reintentar la escalera con versión fijada y sha256 verificado; no continuar al cierre |
-| No hay conexión con el índice de paquetes | no se puede descargar ni verificar | informarlo en el plan y detener; retomar cuando haya conexión o entregar el comando copiable del peldaño 4 |
-| `uv` falla o no está disponible | el peldaño preferente no aplica | instalar `uv` en espacio de usuario con la misma autorización única; si no, peldaño 3 (entorno de usuario, pip y launcher) y peldaño 4 (comando copiable) |
-| El harness no soporta MCP | no hay canal MCP que registrar | quedarse en Nivel 1 (`AGENTS.md` + CLI), configurar instrucciones y workspace si se puede, y decirlo en lenguaje llano |
-| El agente no reconoce su harness | no puede determinar las capacidades (H1) | pedir al usuario el dato mínimo y aplicar Nivel 1 con lanzador o instrucción verificable |
-| Aparece un destino de configuración no previsto tras la autorización | no estaba en los destinos enumerados del plan aprobado | **se abstiene**: no escribir y reportarlo; no pedir una segunda autorización salvo imposibilidad |
-| `AGENTS.md` preexistente difiere de la plantilla del kit | su procedencia no está verificada | marcarlo como **no verificada**, registrar su sha256, reportar la divergencia y no adoptarlo como contrato operativo hasta que el usuario o el gobernador decidan |
-| Una capacidad marcada como dependencia pendiente no está disponible (`arqux preflight`, `arqux tour`, `arqux connect`) | todavía no existe en el producto (BLP-004) | aplicar el fallback documentado, decirlo en lenguaje llano y no improvisarla |
+STP:revert_fail{id:"f4.revert", do:"Si un paso falla, revertir exactamente lo anotado en el manifiesto y conservar lo que ya existia: borrar entorno de usuario parcial y ~/.local/venvs/arqux si lo creo el agente; retirar lineas de PATH añadidas y dejar el archivo de perfil como estaba o restaurar su copia; restaurar copia de seguridad del harness y revertir ajustes aplicados; borrar script, descargas y directorio temporal privado; explicar en lenguaje llano que faltaba, que no se pudo hacer y la siguiente accion."}
 
-**Regla de bloqueo: DETENER_E_INFORMAR.** Si no se puede verificar la integridad de una descarga, si la única vía de instalación fuera una tubería al intérprete o exigiera cambiar la política de ejecución persistente del equipo, o si aparece un destino del harness no enumerado en el plan aprobado, el agente se detiene, no escribe ni instala nada y lo informa con la siguiente acción concreta.
+
+$10: DIAGNOSTICO
+
+ERR:no_identity{signal:"NO_IDENTITY", meaning:"la identidad no resuelve ni por entorno ni por archivo runtime", action:"aplicar Fase 2: bloque de entorno del servidor MCP si se soporta o arqux connect --bind; no dejar la identidad solo en una shell"}
+
+ERR:permission_denied{signal:"PERMISSION_DENIED", meaning:"el actor no esta registrado o no tiene el rol necesario", action:"usar un agente del catalogo (alfred, jarvis, heimdall, seshat) con el rol adecuado; registrar un proyecto es exclusivo de governor"}
+
+ERR:pypi_unresolved{signal:"PYPI_UNRESOLVED", meaning:"no se puede consultar https://pypi.org/pypi/arqux/json, no hay version estable/URL/sha256 o el artefacto no coincide", action:"DETENER_E_INFORMAR: no instalar ni adivinar version; informar en lenguaje llano y proponer reintentar con conexion o comando copiable verificado"}
+
+ERR:integrity{signal:"INTEGRITY_MISMATCH", meaning:"falta version objetivo, URL o sha256, el sha256 no coincide o arqux --version no coincide con la esperada", action:"DETENER_E_INFORMAR: no ejecutar nada; informar en lenguaje llano y proponer la siguiente accion"}
+
+ERR:version_cmd_fails{signal:"VERSION_FAIL", meaning:"arqux --version falla tras instalar", action:"reintentar la escalera con la version objetivo resuelta de PyPI y sha256 verificado; no continuar al cierre"}
+
+ERR:no_index{signal:"INDEX_UNREACHABLE", meaning:"sin conexion con el indice de paquetes", action:"informarlo en el plan y detener; retomar cuando haya conexion o entregar el comando copiable del peldaño 4"}
+
+ERR:uv_fail{signal:"UV_UNAVAILABLE", meaning:"uv falla o no esta disponible", action:"instalar uv en espacio de usuario con la misma autorizacion; si no, peldaño 3 (venv, pip y launcher) y peldaño 4 (comando copiable)"}
+
+ERR:no_mcp{signal:"NO_MCP", meaning:"el harness no soporta MCP", action:"Nivel 1 con AGENTS.md y CLI; configurar instrucciones y workspace si se puede y decirlo en lenguaje llano"}
+
+ERR:unknown_harness{signal:"UNKNOWN_HARNESS", meaning:"el agente no reconoce su harness", action:"pedir al usuario el dato minimo y aplicar Nivel 1 con lanzador o instruccion verificable"}
+
+ERR:unexpected_destination{signal:"UNEXPECTED_DESTINATION", meaning:"aparece un destino de configuracion no previsto tras la autorizacion", action:"abstenerse: no escribir y reportarlo; no pedir una segunda autorizacion salvo imposibilidad"}
+
+ERR:agents_md_diff{signal:"AGENTS_MD_UNVERIFIED", meaning:"AGENTS.md preexistente difiere de la plantilla del kit", action:"marcarlo como no verificada, registrar su sha256, reportar la divergencia y no adoptarlo como contrato operativo hasta que el usuario o el gobernador decidan"}
+
+ERR:capability_missing{signal:"CAPABILITY_MISSING", meaning:"preflight, connect o tour no disponibles (version instalada anterior a 1.1.0)", action:"resolver la ultima version de PyPI e instalar/actualizar dentro de la autorizacion unica; si no es posible, aplicar el fallback documentado, decirlo en lenguaje llano y no improvisar"}
+
+AXM:stop_rule{id:"DETENER_E_INFORMAR", value:"Si no se puede verificar la integridad de una descarga, si la unica via de instalacion fuera una tuberia al interprete o exigiera cambiar la politica de ejecucion persistente del equipo, o si aparece un destino del harness no enumerado en el plan aprobado: el agente se detiene, no escribe ni instala nada y lo informa en lenguaje llano con la siguiente accion concreta."}
