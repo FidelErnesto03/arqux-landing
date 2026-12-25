@@ -119,7 +119,7 @@ for u,f in pages.items():
     if u in MAP_CHILD or u in case_pages: assert 'class="is-section"' in nv.group(1),(u,'is-section')
     assert 'class="brandsig"' in s,u
     assert 'Audit. Replay. Query.' in s,u
-    assert ('Tus datos quedan en tu terreno' in s) if es else ('Your data stays on your ground' in s),u
+    assert ('Tus archivos de proyecto se guardan localmente.' in s) if es else ('Your project files stay on your computer.' in s),u
     assert not (es and 'Personal edition' in s),(u,'mixed footer')
     assert not ((not es) and 'Versiones' in s),(u,'mixed footer')
     assert 'home page-mapa' not in s and 'workpage' not in s,u
@@ -130,3 +130,26 @@ allowed=set('#0b1d31 #12273e #1475ba #163451 #193a58 #1f405e #204567 #224360 #23
 found={h.lower() for h in re.findall(r'#[0-9a-fA-F]{3,6}',css)}
 assert not (found-allowed),('hex fuera de tokens',sorted(found-allowed))
 print('v3.1 frame: '+str(len(pages))+' paginas OK (body, trail, hojas, nav, aria-current, seccion, footer, brandsig); work.css sin hex fuera de tokens.')
+
+# ---- v5 publicacion (T-007) ----
+for u in ('/','/es/'):
+    sh=pages[u].read_text(encoding='utf-8')
+    assert 'autoplay' not in re.search(r'<video[^>]*>',sh).group(0),(u,'video sin autoplay')
+    assert 'data-video-toggle' in sh and 'id="illustration-dialog"' in sh,(u,'controles video e ilustracion')
+    assert 'Retoma tu trabajo' in sh or 'Pick up your work' in sh,(u,'H1 v5')
+    assert 'Solicitar asesoría' in sh or 'Request guidance' in sh,(u,'CTA asesoria')
+    assert 'brand/og-image.png' in sh and '/assets/work/oficina-compartida.webp' in sh,(u,'social/poster v5')
+for u in ('/es/acompanamiento/','/guidance/'):
+    sh=pages[u].read_text(encoding='utf-8')
+    assert 'id="consulta"' in sh and 'id="prepare"' in sh and 'hello@arqux.ai' in sh and 'mailto:hello@arqux.ai' in sh,(u,'oferta/contacto')
+    assert 'Cómo comprobamos' in sh or 'How we check' in sh,(u,'micro-protocolo')
+for u in ('/es/casos/','/cases/'):
+    sh=pages[u].read_text(encoding='utf-8')
+    assert 'Cambió un turno' in sh or 'A shift changed' in sh,(u,'titulos pregunta')
+for u in case_pages:
+    sh=pages[u].read_text(encoding='utf-8')
+    assert 'class="casepub"' in sh and ('caso-' in sh or 'case-' in sh),(u,'consultar tarea')
+for u in ('/es/ediciones/','/editions/'):
+    sh=pages[u].read_text(encoding='utf-8')
+    assert 'Asesoría de procesos' in sh or 'Process advisory' in sh,(u,'separacion ediciones')
+print('v5 publicacion: hero, ejemplo, confianza, video, movil, casos, jerarquia, contacto y prueba OK.')

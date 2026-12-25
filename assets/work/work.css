@@ -500,3 +500,67 @@ footer.wrap .brandsig{flex:0 0 100%;margin:10px 0 0;color:var(--mid);font-size:.
 .casecard h2{font-size:1.25rem;margin:6px 0 8px}
 .casecard p{line-height:1.5;font-size:.95rem}
 @media(max-width:790px){.tasks{gap:8px}.tasks a{padding:8px 10px}.tasks img{max-height:78px}}
+
+/* ===== v5 publicacion (T-007) ===== */
+.office-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:8px}
+.office-btn{min-height:44px;padding:8px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:.86rem;font-weight:600;line-height:1.2;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.office-btn:hover{border-color:var(--flow)}
+.office-btn:focus-visible{outline:2px solid var(--flow);outline-offset:2px}
+.hero-fallback{display:block;width:100%;height:auto;border:0;border-radius:0;background:transparent;box-shadow:none;mix-blend-mode:multiply}
+.hero-fallback[hidden]{display:none}
+.heroexample-more{margin:10px 0 0}
+.heroexample-note{margin:8px 0 0;color:var(--mid);font-size:.84rem}
+.heroexample-more .wt{min-height:44px}
+.artenote{margin:10px 0 0;font-size:.84rem;color:var(--mid)}
+.artenote summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;color:var(--mid)}
+.artenote p{margin:6px 0 0;line-height:1.5}
+.illustration-dialog{width:min(96vw,1380px);max-width:96vw;max-height:92vh;border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff;color:var(--ink);box-shadow:0 18px 50px rgba(11,29,49,.25)}
+.illustration-dialog::backdrop{background:rgba(11,29,49,.55)}
+.illustration-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.illustration-head h2{margin:0;font-size:1.12rem;letter-spacing:-.02em}
+.illustration-tools{display:flex;flex-wrap:wrap;gap:8px}
+.illustration-scroll{overflow:auto;max-height:74vh;border:1px solid var(--line);border-radius:12px;background:#fff}
+.illustration-scroll img{display:block;width:100%;max-width:none;height:auto}
+.illustration-dialog.zoomed .illustration-scroll img{width:170%}
+.offerpaths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:22px 0 6px}
+.offerpath{border:1px solid var(--line);border-radius:12px;padding:18px;background:#fff}
+.offerpath h2{margin:4px 0 10px;font-size:1.32rem;letter-spacing:-.02em}
+.offerpath p{color:var(--mid);line-height:1.55}
+.contactline{margin:14px 0 10px}
+.contactaddr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.95rem}
+.contactaddr code{font-size:.95rem;color:var(--ink);font-weight:700}
+.contactaddr .wt{min-height:44px}
+.contactnote{font-size:.88rem;color:var(--mid);border-left:3px solid var(--flow);padding-left:12px;margin:10px 0 0}
+.howcheck{margin:26px 0 8px;border-top:1px solid var(--line);padding-top:18px}
+.howcheck h2{font-size:1.25rem;margin:6px 0 8px}
+.howcheck ol{margin:0;padding-left:20px;color:var(--mid);line-height:1.6}
+.editionsplit{margin:18px 0 26px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff}
+.editionsplit h2{font-size:1.22rem;margin:0 0 8px}
+.editionsplit ul{margin:0;padding-left:20px;line-height:1.7}
+.casepub{margin:12px 0 0;color:var(--mid);font-size:.9rem}
+.casepub code{color:var(--ink);white-space:nowrap}
+.casesmore{display:flex;justify-content:flex-end;margin-top:12px}
+.caseconsult{margin-top:6px;color:var(--mid)}
+.insidegroup{padding:clamp(30px,4vw,54px) 0}
+.insidegroup .insidehead{padding-top:0;margin-bottom:6px}
+.insidegroup .insidehead h2{font-size:clamp(1.55rem,2.5vw,2.12rem);margin:14px 0 12px;text-wrap:balance}
+.insidegroup .insidehead .wt{min-height:44px}
+.insidegroup .method{padding:22px 0 0}
+.insidegroup .wdeep{padding:34px 0}
+.closingactions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.closingactions .wt{min-height:44px}
+.motto em{font-style:italic}
+.startnote{margin-top:12px;color:var(--mid);font-size:.92rem}
+.startnote .wt{min-height:44px}
+@media(max-width:790px){
+ .office-actions{justify-content:flex-start}
+ .offerpaths{grid-template-columns:1fr;gap:12px}
+ .offerpath{padding:14px}
+ .illustration-dialog{padding:10px}
+ .illustration-head h2{font-size:1rem}
+ .illustration-dialog.zoomed .illustration-scroll img{width:210%}
+}
+@media(prefers-reduced-motion:no-preference){
+ .illustration-scroll img{transition:width .22s ease}
+ .office-btn{transition:border-color .18s ease,background-color .18s ease}
+}

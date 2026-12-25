@@ -51,7 +51,9 @@ for row in routes:
   if route in ('/','/es/'):
    check(len([a for a in p.all('a') if 'data-scene' in a])==6,route+' seis tareas')
    check('workbench.png' in src and 'class="brandband"' in src,route+' portal y marca')
-   check(('sin perder el contexto.' if lang=='ES' else 'without losing context.') in re.search('<h1>(.*?)</h1>',src)[1],route+' lema')
+   check(('Retoma tu trabajo' if lang=='ES' else 'Pick up your work') in re.search('<h1>(.*?)</h1>',src)[1],route+' lema v5')
+   check('autoplay' not in re.search('<video[^>]*>',src)[0],route+' video sin autoplay')
+   check('data-video-toggle' in src and 'id="illustration-dialog"' in src,route+' controles de video e ilustracion')
   if route in ('/map/','/es/mapa/'):
 
    check(len([d for d in p.all('a') if any(c in d.get('class','').split() for c in ('tower','step','support'))])==9,route+' nueve entradas')

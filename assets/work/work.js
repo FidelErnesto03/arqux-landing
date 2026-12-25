@@ -8,7 +8,7 @@
  function signal(name,path){
    if(seen.has(name))return;
    seen.add(name);
-   document.dispatchEvent(new CustomEvent('arqux:work',{detail:{name,path}}));
+   document.dispatchEvent(new CustomEvent('arqux:work',{detail:{name,path,lang:document.documentElement.lang}}));
  }
  const episodes=all('.episode'), pins=all('.pin'), herodetails=one('.heroexample details');
  let opener;
@@ -118,10 +118,47 @@
    });ob.observe(one('#map'));
  }
  document.documentElement.classList.add('work-js');
- document.addEventListener('keydown',e=>{
-   if(e.key==='Escape'&&one('.episode:not([hidden])'))one('.episode:not([hidden]) .endstory').click();
- });
- if(herodetails)herodetails.addEventListener('toggle',()=>{if(herodetails.open&&!/^paso[123]$/.test(location.hash.slice(1)))history.replaceState(null,'','#paso1');sync()});
- const hv=one('video.hero-video');if(hv){if(matchMedia('(prefers-reduced-motion: reduce)').matches){hv.pause();hv.removeAttribute('autoplay');}else{hv.play().catch(()=>{});}}
+
+ if(herodetails)herodetails.addEventListener('toggle',()=>{if(herodetails.open&&!/^paso[123]$/.test(location.hash.slice(1)))history.replaceState(null,'','#paso1');if(herodetails.open)signal('example_start');sync()});
+ all('.tasks a').forEach(a=>a.addEventListener('click',()=>signal('case_open')));
+ window.addEventListener('hashchange',()=>{if(location.hash==='#paso3')signal('example_finish')});
+ if(location.hash==='#paso3')signal('example_finish');
+ all('[data-copy-email]').forEach(b=>b.addEventListener('click',async()=>{
+   const addr=one('#contact-email');const txt=addr?addr.textContent.trim():'hello@arqux.ai';
+   const fb=one('.contactaddr .wfeedback')||one('.wfeedback',b.closest('section')||document);
+   try{await navigator.clipboard.writeText(txt);if(fb)fb.textContent=en?'Address copied.':'Dirección copiada.';}
+   catch{if(fb)fb.textContent=txt;}
+ }));
+ all('[data-channel-open]').forEach(a=>a.addEventListener('click',()=>signal('channel_open')));
+ const dlg=one('#illustration-dialog');
+ if(dlg){
+   const opener=one('[data-illustration-open]');let last=opener;
+   const setZoom=on=>{dlg.classList.toggle('zoomed',on);const zb=one('[data-illustration-zoom]',dlg);if(zb){zb.setAttribute('aria-pressed',String(on));zb.textContent=on?(en?'Zoom out':'Alejar'):(en?'Zoom in':'Acercar');}};
+   if(opener)opener.addEventListener('click',()=>{last=opener;setZoom(false);if(typeof dlg.showModal==='function'){if(!dlg.open)dlg.showModal();}else dlg.setAttribute('open','');});
+   const closeDlg=()=>{if(typeof dlg.close==='function'){if(dlg.open)dlg.close();}else{dlg.removeAttribute('open');if(last&&last.focus)last.focus();}};
+   const closeBtn=one('[data-illustration-close]',dlg);if(closeBtn)closeBtn.addEventListener('click',closeDlg);
+   dlg.addEventListener('click',e=>{if(e.target===dlg)closeDlg();});
+   dlg.addEventListener('close',()=>{if(last&&last.focus)last.focus();});
+   const zb=one('[data-illustration-zoom]',dlg);if(zb)zb.addEventListener('click',()=>setZoom(!dlg.classList.contains('zoomed')));
+ }
+ const hv=one('video.hero-video'),vt=one('[data-video-toggle]'),hf=one('.hero-fallback');
+ if(hv){
+   const mq=matchMedia('(prefers-reduced-motion: reduce)');
+   let userPaused=false,inView=true;
+   const setBtn=()=>{if(vt)vt.textContent=(!hv.paused)?(en?'Pause animation':'Pausar animación'):(en?'Play animation':'Reproducir animación');};
+   const play=()=>{const p=hv.play();if(p&&p.catch)p.catch(()=>{});setBtn();};
+   const pause=()=>{hv.pause();setBtn();};
+   const auto=()=>{if(!mq.matches&&inView&&!userPaused)play();};
+   if('IntersectionObserver' in window){
+     const io=new IntersectionObserver(es=>{inView=es[0].isIntersecting;if(inView)auto();else if(!hv.paused)pause();});
+     io.observe(hv);
+   }else{auto();}
+   if(vt)vt.addEventListener('click',()=>{if(hv.paused){userPaused=false;play();}else{userPaused=true;pause();}});
+   const onmq=()=>{if(mq.matches)pause();else auto();setBtn();};
+   if(mq.addEventListener)mq.addEventListener('change',onmq);
+   hv.addEventListener('error',()=>{hv.hidden=true;if(hf)hf.hidden=false;if(vt)vt.hidden=true;setBtn();});
+   setBtn();
+ }
+
  resetPick();sync();window.addEventListener('hashchange',sync);window.addEventListener('popstate',sync);
 })();
