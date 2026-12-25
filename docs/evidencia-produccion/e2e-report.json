@@ -18,7 +18,7 @@
     },
     {
       "ok": true,
-      "label": "1440-es: hub LCP <= 2500ms (got 108)"
+      "label": "1440-es: hub LCP <= 2500ms (got 100)"
     },
     {
       "ok": true,
@@ -666,7 +666,7 @@
     },
     {
       "ok": true,
-      "label": "375-en: hub LCP <= 2500ms (got 52)"
+      "label": "375-en: hub LCP <= 2500ms (got 56)"
     },
     {
       "ok": true,
@@ -940,7 +940,7 @@
   "requests_external": [],
   "metrics": {
     "hub-1440-es": {
-      "lcp_ms": 108,
+      "lcp_ms": 100,
       "cls": 0.0002
     },
     "hub-1440-en": {
@@ -952,7 +952,7 @@
       "cls": 0.0065
     },
     "hub-375-en": {
-      "lcp_ms": 52,
+      "lcp_ms": 56,
       "cls": 0.0064
     }
   },
@@ -964,5 +964,5 @@
   ],
   "total": 234,
   "failures": 0,
-  "evidence_dir": "/tmp/hub-evid"
+  "evidence_dir": "/tmp/emp-evid"
 }

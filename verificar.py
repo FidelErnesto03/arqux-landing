@@ -326,6 +326,17 @@ assert any('noindex' in c.lower() for c in _p404.robots),('404 must remain noind
 for _sp,_tut in (('/es/empezar/','/es/referencia/tutorial/inicio-rapido/'),('/start/','/reference/tutorial/inicio-rapido/')):
     _ss=get(_sp.strip('/')+'/index.html')
     assert f'href="{_tut}"' in _ss,(_sp,'manual tutorial link')
+for _sp,_bad,_sep,_links in (
+    ('/es/empezar/','Ya tengo ArqUX','Retomar una sesión',['href="/es/sesiones/"','href="/es/referencia/guias/arranque-agente/"','href="/es/referencia/referencia/cli/"','href="/es/referencia/tutorial/inicio-rapido/"','href="#channels"']),
+    ('/start/','I already have ArqUX','Resume a session',['href="/sessions/"','href="/reference/guias/arranque-agente/"','href="/reference/referencia/cli/"','href="/reference/tutorial/inicio-rapido/"','href="#channels"']),
+):
+    _ss=get(_sp.strip('/')+'/index.html')
+    assert _bad not in _ss,(_sp,'incongruent option still present')
+    assert _sep in _ss and 'class="startnote start-existing"' in _ss,(_sp,'existing ArqUX separated')
+    for _l in _links:
+        assert _l in _ss,(_sp,'missing link '+_l)
+    assert 'github.com/FidelErnesto03/arqux/blob/master' not in _ss.split('<footer',1)[0],(_sp,'master link in main')
+    assert _ss.index('id="elegir-agente"') > _ss.index('<div class="snippet">'),(_sp,'agenthelp must follow prompt')
 _llms=get('llms-full.txt')
 assert _dm['commit'] in _llms and _llms.count('<!-- doc: docs/')==99,('llms-full',_llms.count('<!-- doc: docs/'))
 _llms_txt=get('llms.txt')

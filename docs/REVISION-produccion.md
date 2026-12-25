@@ -77,7 +77,16 @@ python3 verificar.py ../out-preprod --env preprod
   - `/es/empezar/` y `/start/` enlazan al tutorial manual desde la pestaña «Paso a paso».
 - `verificar.py` comprueba las tarjetas de agente en ambos hubs, el aviso cruzado en el tutorial y el enlace desde las páginas de inicio.
 
-## 6. Límites y notas
+## 6. Revisión editorial de `/es/empezar/` y `/start/`
+
+- **Observación del Arquitecto:** «Ya tengo ArqUX» aparecía dentro de la pregunta «¿Ya usas una herramienta de IA que puede trabajar con archivos en tu computadora?», mezclando dos ejes distintos (tener una herramienta de IA frente a tener ArqUX instalado).
+- **Decisión inicial separada:** «¿Ya tienes ArqUX instalado? Retomar una sesión» se movió a la cabecera de la página, fuera de la pregunta sobre herramientas de IA. La pregunta conserva su texto (contrato de `kit_verifier`) y añade una aclaración: solo decide la vía recomendada, no si ArqUX está instalado. Se retiró la opción incongruente y se reescribieron «Todavía no» y «No estoy seguro» con sus enlaces útiles (casos, ficha, compatibilidad) y una llamada directa a la instalación.
+- **Vía con tu agente:** ahora empieza por la acción (petición copiable), sigue con el alcance del permiso y el enlace a `bootstrap.md`, y deja el bloque de ayuda «¿No usas todavía un agente de IA?» al final de la vía, sin interrumpir la petición. Se eliminó la nota duplicada de ficha tras los enlaces.
+- **Vía manual:** intro propia que explica cuándo elegirla y enlaza el tutorial manual ampliado; los pasos hablan de la ejecución manual (sin frases que presupongan un agente), aclaran que conectar un agente es opcional y enlazan la documentación in-site (`arranque-agente`, `cli`, `tutorial/inicio-rapido`) en lugar de `blob/master`; «El kit de bienvenida…» se redacta sin sugerir producto inacabado.
+- **Checklist:** «Primera sesión en 6 pasos» se mueve al final de las dos vías dentro de `#channels`, visible y coherente con cualquiera de las dos pestañas.
+- **Contratos preservados:** 8 `h2` en orden exacto, 7 `<section>`, 7 `<pre>`/`button.copy`, meta description con «seis pasos»/«six steps», textos de agenthelp y bootstrap, `arqux ui` una sola vez; `verificar.py` añade aserciones de no regresión (sin «Ya tengo ArqUX», enlace separado, agenthelp tras la petición, enlaces in-site y cero `blob/master` en el contenido principal). El Markdown del snapshot y el diseño visual no se modifican.
+
+## 7. Límites y notas
 
 - No se ha modificado el diseño, el contenido aprobado, el sitemap ni los assets; solo metadatos robots de las 157 rutas indexables, `robots.txt` y los verificadores.
 - El 404 y los 18 redirects heredados conservan `noindex` (no están en el sitemap).
