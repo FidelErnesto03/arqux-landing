@@ -88,7 +88,7 @@ for _sr in _manifest['single']:
   _src=_f.read_text(encoding='utf8');_p=Page(_src);seen.add(_route)
   check([d.get('lang') for d in _p.all('html')]==[_sr['lang']],_route+' idioma')
   for _t in ['title','h1','main']:check(len(_p.all(_t))==1,_route+' '+_t)
-  check('noindex' in _src and 'data-pagefind-body' in _src and 'class="docs-sidebar"' in _src,_route+' marco docs')
+  check('data-pagefind-body' in _src and 'class="docs-sidebar"' in _src,_route+' marco docs')
   _links=_p.all('link')
   check([a.get('href') for a in _links if a.get('rel')=='canonical']==[domain+_route],_route+' canonical')
   check(not [a for a in _links if a.get('rel')=='alternate'],_route+' sin hreflang en doc solo idioma')

@@ -3,7 +3,24 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit,urljoin
 import sys,csv,xml.etree.ElementTree as ET,json,re,hashlib
-root=Path(sys.argv[1] if len(sys.argv)>1 else Path(__file__).resolve().parent/'dist').resolve()
+import os,sys,time,urllib.request,urllib.error,urllib.robotparser,concurrent.futures,datetime as _dt
+_mode=os.environ.get('ARQUX_ENV','production').strip().lower()
+_root_arg=None;_live=False;_report=None
+_argv=sys.argv[1:];_i=0
+while _i<len(_argv):
+    _a=_argv[_i]
+    if _a in ('--production','--prod'):_mode='production'
+    elif _a in ('--preprod','--preproduction'):_mode='preprod'
+    elif _a.startswith('--env='):_mode=_a.split('=',1)[1].lower()
+    elif _a=='--env' and _i+1<len(_argv):_mode=_argv[_i+1].lower();_i+=1
+    elif _a=='--live':_live=True
+    elif _a.startswith('--report='):_report=_a.split('=',1)[1]
+    elif _a=='--report' and _i+1<len(_argv):_report=_argv[_i+1];_i+=1
+    elif not _a.startswith('-') and _root_arg is None:_root_arg=_a
+    _i+=1
+assert _mode in ('production','prod','public','preprod','preproduction'),('ARQUX_ENV inválido',_mode)
+PRODUCTION=_mode in ('production','prod','public')
+root=Path(_root_arg if _root_arg else Path(__file__).resolve().parent/'dist').resolve()
 def get(p):return (root/p).read_text(encoding='utf-8')
 routes=list(csv.reader(get('tests/fixtures/rutas.csv').splitlines()))[1:]
 manifest=json.loads(get('assets/docs/docs-manifest.json'))
@@ -29,7 +46,7 @@ for node in smap:
 class Page(HTMLParser):
     def __init__(self,s):
         super().__init__()
-        self.tags=[];self.ids=set();self.assets=[];self.hrefs=[];self.alt={};self.lang=None;self.can=[];self.no=False
+        self.tags=[];self.ids=set();self.assets=[];self.hrefs=[];self.alt={};self.lang=None;self.can=[];self.no=False;self.robots=[]
         self.feed(s)
     def handle_starttag(self,t,attrs):
         a=dict(attrs)
@@ -37,7 +54,7 @@ class Page(HTMLParser):
             assert a['id'] not in self.ids,(u,a['id'])
             self.ids.add(a['id'])
         if t=='html':self.lang=a.get('lang')
-        if t=='meta' and a.get('name')=='robots':self.no='noindex'in a['content']
+        if t=='meta' and a.get('name')=='robots':self.robots.append(a['content']);self.no='noindex'in a['content']
         if t=='a':self.hrefs.append(a['href'])
         if t=='link':
             if a.get('rel')=='canonical':self.can.append(a['href'])
@@ -48,7 +65,11 @@ class Page(HTMLParser):
 docs={}
 for u,(es,en) in items.items():
     s=get(u[1:]+'index.html');p=Page(s);docs[u]=p
-    assert p.no and p.lang==('es' if u==es else 'en'),u
+    if PRODUCTION:
+        assert not any(('noindex' in c.lower() or 'nofollow' in c.lower()) for c in p.robots),(u,'robots meta in production')
+    else:
+        assert any('noindex' in c.lower() for c in p.robots),(u,'noindex expected in preprod')
+    assert p.lang==('es' if u==es else 'en'),u
     assert p.can==[host+u],(u,p.can)
     assert p.alt==dict(es=host+es,en=host+en,**{'x-default':host+en}),u
     assert sum(t=='h1' for t,a in p.tags)==1,u
@@ -86,7 +107,12 @@ assert not set(items)-inbound
 analytics=get('assets/arqux-map/analytics.js')
 assert all("'"+u+"':" in analytics for u in items)
 assert 'enabled:false' in analytics and "websiteId:''" in analytics
-assert 'Disallow: /' in get('robots.txt')
+_robots_txt=get('robots.txt')
+if PRODUCTION:
+    assert 'Disallow: /' not in _robots_txt,('robots blocks crawling in production',)
+    assert 'Allow: /' in _robots_txt and 'Sitemap: https://arqux.ai/sitemap.xml' in _robots_txt,('robots production contract',)
+else:
+    assert 'Disallow: /' in _robots_txt
 for u in ['caso','empezar']:assert '"'+u+'": "/es/'+u+'/"' in get('assets/arqux-map/mapa.js')
 for f in (root/'assets/work').glob('*.svg'):ET.parse(f)
 assert len(list((root/'assets/work').glob('*.svg')))==6
@@ -95,10 +121,10 @@ assert 48-22+8-2==32 and 420+180+300==900 and 900+180==1080
 assert 14*60+40+40==15*60+20 and 15*60+10+40==15*60+50
 print(f'{len(items)} rutas / {len(routes)} pares + {len(single_routes)} docs solo idioma, canónicas, alternos, títulos H1, sitemap, recursos, JSON-LD y {links} enlaces internos correctos.')
 print('12 simulaciones con documentos, dos respuestas y ficha. 6 SVG válidos. Mapa y alias principales presentes.')
-print(f'Analítica inactiva y sin identificador. Noindex en las {len(all_urls)} rutas. No se comprueban destinos externos.')
+print('Analítica inactiva y sin identificador. ' + (f'Indexación habilitada: 0 noindex en las {len(all_urls)} rutas; robots Allow + Sitemap; 404 noindex.' if PRODUCTION else f'Preproducción: noindex en las {len(all_urls)} rutas; robots Disallow: /.' ) + ' No se comprueban destinos externos.')
 
 # ---- v3.1 frame assertions (T-003) ----
-root=Path(sys.argv[1] if len(sys.argv)>1 else Path(__file__).resolve().parent/'dist').resolve()
+root=root  # parsed at top
 pages={}
 for u in items:
     f=root/'index.html' if u=='/' else root/(u.strip('/')+'/index.html')
@@ -238,7 +264,11 @@ for _f in _dm['files']:
     assert _raw.is_file(),('raw md missing',_route)
     assert hashlib.sha256(_raw.read_bytes()).hexdigest()==_f['sha256'],(_route,'raw md sha256')
     _src=_page.read_text(encoding='utf-8');_pg=Page(_src)
-    assert _pg.no and _pg.lang==_f['lang'],(_route,'noindex/lang')
+    if PRODUCTION:
+        assert not any(('noindex' in c.lower() or 'nofollow' in c.lower()) for c in _pg.robots),(_route,'robots meta in production')
+    else:
+        assert any('noindex' in c.lower() for c in _pg.robots),(_route,'noindex expected in preprod')
+    assert _pg.lang==_f['lang'],(_route,'lang')
     assert _pg.can==[host+_route],(_route,'canonical')
     if _f['paired']:
         _en=_route if _f['lang']=='en' else _f['pair_route']
@@ -268,7 +298,11 @@ assert _exercise_count==8,('exercise blocks expected 8, got',_exercise_count)
 assert _toc_count>=90,('toc pages expected >=90, got',_toc_count)
 for _hub in ('/es/referencia/','/reference/'):
     _hs=(root/_hub.strip('/')/'index.html').read_text(encoding='utf-8');_hp=Page(_hs)
-    assert _hp.no and sum(t=='h1' for t,a in _hp.tags)==1,(_hub,'hub frame')
+    if PRODUCTION:
+        assert not any(('noindex' in c.lower() or 'nofollow' in c.lower()) for c in _hp.robots),(_hub,'robots meta in production')
+    else:
+        assert any('noindex' in c.lower() for c in _hp.robots),(_hub,'noindex expected in preprod')
+    assert sum(t=='h1' for t,a in _hp.tags)==1,(_hub,'hub frame')
     assert _hp.can==[host+_hub],(_hub,'hub canonical')
     for _cat in ('start','guides','reference','concepts','operations','contribute'):
         assert f'id="cat-{_cat}"' in _hs,(_hub,'category '+_cat)
@@ -282,6 +316,8 @@ for _hub in ('/es/referencia/','/reference/'):
     assert f'docs/{_lang}/README.md' in _hs,(_hub,'source index provenance')
     assert f'class="language" href="{"/reference/" if _lang=="es" else "/es/referencia/"}"' in _hs,(_hub,'language link')
     assert _hs.count('data-docs-search')>=2,(_hub,'search openers')
+_p404=Page(get('404.html'))
+assert any('noindex' in c.lower() for c in _p404.robots),('404 must remain noindex',)
 _llms=get('llms-full.txt')
 assert _dm['commit'] in _llms and _llms.count('<!-- doc: docs/')==99,('llms-full',_llms.count('<!-- doc: docs/'))
 _llms_txt=get('llms.txt')
@@ -307,3 +343,108 @@ for _ring in ('es/referencia/','reference/'):
         assert 'github.com/FidelErnesto03/arqux/blob/master' not in _t and 'github.com/FidelErnesto03/arqux/tree/master' not in _t,('master link in',_p)
 assert "'/es/referencia/':'docs'" in analytics and "'/reference/':'docs'" in analytics
 print(f'v6 docs: {len(_dm["files"])} docs + 2 hubs, raw md sha256, llms-full ({_dm["counts"]["documents"]} docs), Pagefind 1.6.0 (en 54 / es 47), búsqueda local, raw/hreflang/single, privacidad y tokens OK.')
+
+
+
+if _live:
+    assert PRODUCTION,('--live requires production mode',)
+    _live_base=os.environ.get('ARQUX_HOST',host).rstrip('/')
+    _UA='Mozilla/5.0 (compatible; ArqUX-ProductionVerifier/1.0; +https://arqux.ai)'
+    def _http_get(path,ua=None,timeout=25):
+        _last=None
+        for _attempt in (0,1):
+            try:
+                _req=urllib.request.Request(_live_base+path,headers={'User-Agent':ua or _UA,'Cache-Control':'no-cache'})
+                with urllib.request.urlopen(_req,timeout=timeout) as _r:
+                    return _r.status,dict(_r.headers.items()),_r.read().decode('utf-8','replace')
+            except Exception as _e:
+                _last=_e;time.sleep(1)
+        raise _last
+    class _LivePage(HTMLParser):
+        def __init__(self,s):
+            super().__init__();self.robots=[];self.can=[];self.alt={};self.h1=0;self.title='';self.desc='';self.og_title='';self.og_url='';self._title=False;self.feed(s);self.close()
+        def handle_starttag(self,t,attrs):
+            a=dict(attrs)
+            if t=='meta':
+                n=(a.get('name') or '').lower();pr=(a.get('property') or '').lower()
+                if n=='robots':self.robots.append(a.get('content',''))
+                elif n=='description':self.desc=a.get('content','')
+                elif pr=='og:title':self.og_title=a.get('content','')
+                elif pr=='og:url':self.og_url=a.get('content','')
+            elif t=='link':
+                if a.get('rel')=='canonical':self.can.append(a.get('href'))
+                elif a.get('rel')=='alternate':self.alt[a.get('hreflang')]=a.get('href')
+            elif t=='h1':self.h1+=1
+            elif t=='title':self._title=True
+        def handle_endtag(self,t):
+            if t=='title':self._title=False
+        def handle_data(self,data):
+            if self._title:self.title+=data
+    _fails=[]
+    _rst,_rhd,_rtxt=_http_get('/robots.txt',timeout=20)
+    _rb_ok=_rst==200 and 'Allow: /' in _rtxt and 'Disallow: /' not in _rtxt and ('Sitemap: '+host+'/sitemap.xml') in _rtxt
+    if not _rb_ok:_fails.append({'check':'robots.txt','status':_rst,'body':_rtxt[:300]})
+    _rp=urllib.robotparser.RobotFileParser();_rp.parse(_rtxt.splitlines())
+    _sst,_shd,_stxt=_http_get('/sitemap.xml',timeout=20)
+    _remote_locs=[]
+    if _sst==200:
+        try:_remote_locs=[x.text for x in ET.fromstring(_stxt).findall('.//{*}loc')]
+        except Exception as _e:_fails.append({'check':'sitemap.xml','error':str(_e)})
+    _sm_ok=set(_remote_locs)=={host+u for u in all_urls} and len(_remote_locs)==157
+    if not _sm_ok:_fails.append({'check':'sitemap.xml','count':len(_remote_locs),'expected':157})
+    _urls=sorted(host+u for u in all_urls)
+    def _check_url(url):
+        _path=urlsplit(url).path or '/'
+        _out={'url':url,'path':_path}
+        try:
+            _st,_hd,_body=_http_get(_path,timeout=30)
+            _hd_lower={k.lower():v for k,v in _hd.items()}
+            _xrt=_hd_lower.get('x-robots-tag')
+            _lp=_LivePage(_body)
+            _canon_ok=_lp.can==[url]
+            if _path in items:
+                _es,_en=items[_path]
+                _alt_expected=dict(es=host+_es,en=host+_en,**{'x-default':host+_en})
+            else:
+                _alt_expected={}
+            _alt_ok=_lp.alt==_alt_expected
+            _robots_ok=not any(('noindex' in c.lower() or 'nofollow' in c.lower()) for c in _lp.robots)
+            _title=_lp.title.strip();_desc=_lp.desc.strip()
+            _og_ok=bool(_lp.og_title.strip()) and _lp.og_url.strip()==url
+            _meta_ok=bool(_title) and bool(_desc) and _lp.h1==1 and _og_ok
+            _xrt_ok=(_xrt is None) or not any(_t in _xrt.lower() for _t in ('noindex','nofollow','none'))
+            _ok=_st==200 and _canon_ok and _alt_ok and _robots_ok and _meta_ok and _xrt_ok and len(_body)>500
+            _out.update({'status':_st,'canonical_ok':_canon_ok,'hreflang_ok':_alt_ok,'robots_meta':_lp.robots,'robots_meta_ok':_robots_ok,'title':_title[:120],'description_ok':bool(_desc),'h1_count':_lp.h1,'og_ok':_og_ok,'x_robots_tag':_xrt,'x_robots_tag_ok':_xrt_ok,'ok':_ok})
+        except Exception as _e:
+            _out.update({'error':str(_e),'ok':False})
+        if not _out.get('ok'):_fails.append(_out)
+        return _out
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as _ex:
+        _results=list(_ex.map(_check_url,_urls))
+    _xrt_values=sorted({str(r.get('x_robots_tag')) for r in _results if r.get('x_robots_tag')})
+    _xrt_present=sum(1 for r in _results if r.get('x_robots_tag'))
+    _xrt_blocking=sum(1 for r in _results if r.get('x_robots_tag') and not r.get('x_robots_tag_ok'))
+    _discovery={}
+    for _dp in ('/llms.txt','/llms-full.txt','/bootstrap.md','/robots.txt','/sitemap.xml','/es/referencia/guias/primeros-pasos/index.md'):
+        try:
+            _dst,_dhd,_dbody=_http_get(_dp,timeout=25)
+            _discovery[_dp]={'status':_dst,'bytes':len(_dbody),'ok':_dst==200 and len(_dbody)>100}
+        except Exception as _e:
+            _discovery[_dp]={'status':0,'bytes':0,'ok':False,'error':str(_e)}
+        if not _discovery[_dp]['ok']:_fails.append({'check':'discovery','path':_dp,**_discovery[_dp]})
+    _agents=['Googlebot','Bingbot','GPTBot','OAI-SearchBot','ChatGPT-User','ClaudeBot','Claude-User','PerplexityBot','CCBot','Applebot','Applebot-Extended']
+    _crawlers={}
+    for _ag in _agents:
+        _urls_allowed={_p:_rp.can_fetch(_ag,host+_p) for _p in ('/','/es/referencia/','/es/referencia/guias/primeros-pasos/','/llms-full.txt','/bootstrap.md')}
+        _hst,_hhd,_hbody=_http_get('/es/referencia/',ua=_ag,timeout=25)
+        _lst,_lhd,_lbody=_http_get('/llms-full.txt',ua=_ag,timeout=25)
+        _h_ok=_hst==200 and not re.search(r'<meta[^>]+name="robots"[^>]+content="[^"]*(noindex|nofollow)',_hbody,re.I)
+        _ok=all(_urls_allowed.values()) and _h_ok and _lst==200 and len(_lbody)>1000
+        _crawlers[_ag]={'robots_allowed':_urls_allowed,'hub_status':_hst,'hub_indexable':_h_ok,'llms_status':_lst,'llms_bytes':len(_lbody),'ok':_ok}
+        if not _ok:_fails.append({'check':'ai-crawler','agent':_ag,**_crawlers[_ag]})
+    _report_data={'mode':'production','host':host,'generated_at':_dt.datetime.now(_dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),'sitemap_urls':len(_urls),'urls_checked':len(_results),'urls_ok':sum(1 for r in _results if r.get('ok')),'canonical_ok':sum(1 for r in _results if r.get('canonical_ok')),'hreflang_ok':sum(1 for r in _results if r.get('hreflang_ok')),'meta_ok':sum(1 for r in _results if r.get('h1_count')==1 and r.get('og_ok') and r.get('description_ok')),'robots_meta_ok':sum(1 for r in _results if r.get('robots_meta_ok')),'x_robots_tag':{'present':_xrt_present,'blocking':_xrt_blocking,'values':_xrt_values},'robots':{'status':_rst,'allow_root':('Allow: /' in _rtxt),'disallow_root':('Disallow: /' in _rtxt),'sitemap_declared':('Sitemap: '+host+'/sitemap.xml') in _rtxt,'ok':_rb_ok},'remote_sitemap':{'status':_sst,'count':len(_remote_locs),'ok':_sm_ok},'discovery':_discovery,'ai_crawlers':_crawlers,'failures':_fails,'urls':_results}
+    if _report:
+        _rp_path=Path(_report);_rp_path.parent.mkdir(parents=True,exist_ok=True)
+        _rp_path.write_text(json.dumps(_report_data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print(f'producción live: {len(_results)} URLs ({_report_data["urls_ok"]} OK), canonical {_report_data["canonical_ok"]}/157, hreflang {_report_data["hreflang_ok"]}/157, meta/OG {_report_data["meta_ok"]}/157, robots meta ok {_report_data["robots_meta_ok"]}/157, X-Robots-Tag presente={_xrt_present} bloqueo={_xrt_blocking}, robots ok={_rb_ok}, sitemap remoto={len(_remote_locs)}/157, agentes IA {sum(1 for v in _crawlers.values() if v["ok"])}/{len(_crawlers)}, discovery {sum(1 for v in _discovery.values() if v["ok"])}/{len(_discovery)}, fallos={len(_fails)}')
+    assert not _fails,('producción live con fallos',_fails[:3])
