@@ -257,6 +257,8 @@ for _f in _dm['files']:
     assert _src_path in _src and _dm['commit'][:10] in _src,(_route,'pinned source')
     assert 'github.com/FidelErnesto03/arqux/blob/master' not in _src and 'github.com/FidelErnesto03/arqux/tree/master' not in _src,(_route,'master link')
     assert not re.search(r'<(?:img|script|source)\b[^>]+(?:src|srcset)="https?://',_src),(_route,'external media')
+    assert not re.search(r'<source\b[^>]*media="[^"]*prefers-color-scheme',_src,re.I),(_route,'dark logo source')
+    assert not re.search(r'<img\b[^>]*src="[^"]*arqux-logo-primary-dark\.svg',_src),(_route,'dark logo img')
     assert not re.search(r'<link\b[^>]+rel="(?:stylesheet|preload|icon)"[^>]+href="https?://',_src),(_route,'external asset')
     assert _src.count('id="docs-search-dialog"')==1 and 'id="docs-search-input"' in _src and 'id="docs-search-results"' in _src,(_route,'search ui')
     if 'class="docs-exercise"' in _src:_exercise_count+=1

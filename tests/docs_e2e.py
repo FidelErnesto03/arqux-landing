@@ -364,6 +364,17 @@ def main():
         check(rm_page.locator(".docs-card").count() >= 45, "reduced-motion: navigation usable")
         rm_ctx.close()
 
+        dark_ctx = browser.new_context(viewport={"width": 1440, "height": 900}, color_scheme="dark")
+        dark_page = dark_ctx.new_page()
+        dark_reqs = []
+        attach_monitors(dark_page, dark_reqs)
+        dark_page.goto(BASE + "/es/referencia/guias/primeros-pasos/", wait_until="load")
+        dark_src = dark_page.evaluate("() => { const i = document.querySelector('.docs-body picture img'); return i ? i.currentSrc : ''; }")
+        check(dark_page.evaluate("matchMedia('(prefers-color-scheme: dark)').matches") and dark_src.endswith("/assets/docs/source/brand/arqux-logo-primary-light.svg"), "dark color scheme uses light-background logo")
+        dark_ext = [u for u in dark_reqs if not u.startswith(BASE) and not u.startswith("data:")]
+        check(not dark_ext, f"dark color scheme zero external requests ({dark_ext[:3]})")
+        dark_ctx.close()
+
         for lang, hub in (("es", "/es/referencia/"), ("en", "/reference/")):
             nojs = browser.new_context(java_script_enabled=False, viewport={"width": 375, "height": 812})
             npage = nojs.new_page()

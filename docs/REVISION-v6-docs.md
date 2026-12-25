@@ -47,7 +47,7 @@ Implementación de las Fases 0–2 de la opción B de Hypatia en la rama aislada
 | `python3 out/verificar.py out` | Verde: 148 rutas / 74 pares + 9 docs solo idioma; sitemap 157; v3.1 frame 158 páginas; v5/v5.1/bootstrap/agentes OK; `v6 docs: 99 docs + 2 hubs, raw md sha256, llms-full (101 docs), Pagefind 1.6.0 (en 54 / es 47), búsqueda local, raw/hreflang/single, privacidad y tokens OK.` |
 | `python3 out/tests/kit_verifier.py out` | `OK | 157 páginas | 90 reglas de anclas | rutas locales, idiomas, metadatos y recursos básicos` (incluye checks extra para los 9 docs de un solo idioma) |
 | `node --check out/assets/docs/docs.js` | exit 0 |
-| `out/tests/docs_e2e.py` (Playwright, 375/1440 ES/EN) | `E2E TOTAL 228 FAILURES 0`; ver `docs/evidencia-v6/e2e-report.json` y las 16 capturas de `docs/evidencia-v6/` |
+| `out/tests/docs_e2e.py` (Playwright, 375/1440 ES/EN + modo oscuro) | `E2E TOTAL 230 FAILURES 0`; ver `docs/evidencia-v6/e2e-report.json` y las 16 capturas de `docs/evidencia-v6/` |
 | Suite repo (servidor 8137) | `t30` 1246/0; `t31` 26/4 *(baseline obsoleto mapa embebido: 4 fallos idénticos en `7738c9b`)*; `t32` 941/0; `t33` 197/0; `validar_discurso` 1 error *(baseline 16/18, idéntico en `7738c9b`)*; `t34` 22/0; `t35` 82/0; `t36` timeout *(baseline obsoleto `nav.diagram`, documentado en REVISION-v5)* |
 | Privacidad | 0 peticiones externas y 0 cookies en E2E; 0 enlaces `blob/master`/`tree/master` en docs/hubs; `analytics.js` `enabled:false`; `noindex` 157 rutas; `sessionStorage` solo checklist; `docs.js` sin `document.cookie`/`localStorage`/URLs externas |
 | Bootstrap | `bootstrap.md` sha256 igual a baseline v5.1; sin `bootstrap.cortex` |
@@ -69,3 +69,8 @@ Métricas E2E (hub, LCP/CLS): `1440-es` 100 ms / 0.0002; `1440-en` 60 ms / 0.009
 - El snapshot queda congelado en `18abadec0f05…`; actualizarlo exige re-ejecutar `sync_docs_source.py --ref <nuevo-sha> --repo-dir <clone>` y reconstruir (revisión de `especificacion/secciones-cerebro-canon.md` solo ES es la única diferencia de cobertura ES/EN).
 - `base-31-clean` sigue siendo la plantilla base externa que espera `build.py`; el paquete fuente incluye `fuente/` completo.
 - No se decide aquí la indexación pública (`noindex` sigue activo) ni el merge/publicación a `arqux.ai`.
+
+## 8. Corrección posterior a auditoría: contraste del logo en modo oscuro
+
+- Detectado en revisión del Arquitecto: el bloque `<picture>` del Markdown fuente incluye `<source media="(prefers-color-scheme: dark)">` con la variante `arqux-logo-primary-dark.svg`; como las páginas de documentación tienen fondo claro permanente, un sistema/navegador en modo oscuro seleccionaba el logo crema de fondo oscuro y perdía contraste.
+- Corrección: `docs_build.py` descarta las etiquetas `<source>` con `prefers-color-scheme` al renderizar y conserva la variante de fondo claro `arqux-logo-primary-light.svg` en todas las páginas de documentos. `verificar.py` comprueba por página que no hay fuentes modo oscuro ni `<img>` con la variante dark; `docs_e2e.py` verifica con `color_scheme="dark"` que `currentSrc` es la variante clara y sigue sin peticiones externas. Evidencia actualizada en `docs/evidencia-v6/e2e-report.json` (230 checks, 0 fallos) y commit de corrección en `release/v6`.

@@ -18,7 +18,7 @@
     },
     {
       "ok": true,
-      "label": "1440-es: hub LCP <= 2500ms (got 100)"
+      "label": "1440-es: hub LCP <= 2500ms (got 116)"
     },
     {
       "ok": true,
@@ -230,7 +230,7 @@
     },
     {
       "ok": true,
-      "label": "1440-en: hub LCP <= 2500ms (got 60)"
+      "label": "1440-en: hub LCP <= 2500ms (got 84)"
     },
     {
       "ok": true,
@@ -442,7 +442,7 @@
     },
     {
       "ok": true,
-      "label": "375-es: hub LCP <= 2500ms (got 56)"
+      "label": "375-es: hub LCP <= 2500ms (got 52)"
     },
     {
       "ok": true,
@@ -858,6 +858,14 @@
     },
     {
       "ok": true,
+      "label": "dark color scheme uses light-background logo"
+    },
+    {
+      "ok": true,
+      "label": "dark color scheme zero external requests ([])"
+    },
+    {
+      "ok": true,
       "label": "nojs-es: hub readable"
     },
     {
@@ -916,15 +924,15 @@
   "requests_external": [],
   "metrics": {
     "hub-1440-es": {
-      "lcp_ms": 100,
+      "lcp_ms": 116,
       "cls": 0.0002
     },
     "hub-1440-en": {
-      "lcp_ms": 60,
+      "lcp_ms": 84,
       "cls": 0.0093
     },
     "hub-375-es": {
-      "lcp_ms": 56,
+      "lcp_ms": 52,
       "cls": 0.0065
     },
     "hub-375-en": {
@@ -938,7 +946,7 @@
     "Unexpected duplicate view-transition-name: bar",
     "Unexpected duplicate view-transition-name: bar"
   ],
-  "total": 228,
+  "total": 230,
   "failures": 0,
   "evidence_dir": "/tmp/commandcode-1000/-home-vatrox-workspace/e3b16a63-a3b8-4ae0-8e8f-45a504d8a739/scratchpad/v6/evidencia-v6"
 }
