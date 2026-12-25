@@ -47,7 +47,7 @@ Implementación de las Fases 0–2 de la opción B de Hypatia en la rama aislada
 | `python3 out/verificar.py out` | Verde: 148 rutas / 74 pares + 9 docs solo idioma; sitemap 157; v3.1 frame 158 páginas; v5/v5.1/bootstrap/agentes OK; `v6 docs: 99 docs + 2 hubs, raw md sha256, llms-full (101 docs), Pagefind 1.6.0 (en 54 / es 47), búsqueda local, raw/hreflang/single, privacidad y tokens OK.` |
 | `python3 out/tests/kit_verifier.py out` | `OK | 157 páginas | 90 reglas de anclas | rutas locales, idiomas, metadatos y recursos básicos` (incluye checks extra para los 9 docs de un solo idioma) |
 | `node --check out/assets/docs/docs.js` | exit 0 |
-| `out/tests/docs_e2e.py` (Playwright, 375/1440 ES/EN) | `E2E TOTAL 228 FAILURES 0`; ver archivo adjunto `docs/evidencia-v6/e2e-report.json` y capturas |
+| `out/tests/docs_e2e.py` (Playwright, 375/1440 ES/EN) | `E2E TOTAL 228 FAILURES 0`; ver `docs/evidencia-v6/e2e-report.json` y las 16 capturas de `docs/evidencia-v6/` |
 | Suite repo (servidor 8137) | `t30` 1246/0; `t31` 26/4 *(baseline obsoleto mapa embebido: 4 fallos idénticos en `7738c9b`)*; `t32` 941/0; `t33` 197/0; `validar_discurso` 1 error *(baseline 16/18, idéntico en `7738c9b`)*; `t34` 22/0; `t35` 82/0; `t36` timeout *(baseline obsoleto `nav.diagram`, documentado en REVISION-v5)* |
 | Privacidad | 0 peticiones externas y 0 cookies en E2E; 0 enlaces `blob/master`/`tree/master` en docs/hubs; `analytics.js` `enabled:false`; `noindex` 157 rutas; `sessionStorage` solo checklist; `docs.js` sin `document.cookie`/`localStorage`/URLs externas |
 | Bootstrap | `bootstrap.md` sha256 igual a baseline v5.1; sin `bootstrap.cortex` |
@@ -56,7 +56,7 @@ Métricas E2E (hub, LCP/CLS): `1440-es` 100 ms / 0.0002; `1440-en` 60 ms / 0.009
 
 ## 6. Evidencia y archivos entregados
 
-- `docs/evidencia-v6/`: 15 capturas (`hub`, `doc`, `search`, `glossary`, `tools`, `nojs` a 375/1440 ES/EN) + `e2e-report.json`.
+- `docs/evidencia-v6/`: 16 capturas (`hub`, `doc`, `search`, `glossary`, `tools`, `nojs` a 375/1440 ES/EN) + `e2e-report.json`.
 - `fuente/sync_docs_source.py`, `fuente/docs-source.lock.json`, `fuente/docs-source/**`, `fuente/docs_tooling/**`, `fuente/docs_build.py`, `fuente/docs_verify_patch.py`, `fuente/build.py` actualizado.
 - Salidas nuevas/actualizadas en el sitio: `es/referencia/**`, `reference/**`, `assets/docs/**`, `pagefind/**`, `llms-full.txt`, `llms.txt`, `sitemap.xml`, `assets/arqux-map/analytics.js`, `tests/fixtures/rutas.csv`, `verificar.py`, `tests/kit_verifier.py`, `tests/t30_portal_kit.py`, `tests/t32_alignment.py`, `tests/t35_ediciones.py`, `tests/docs_e2e.py`, `es/empezar/index.html`, `start/index.html`.
 - Paquete fuente: `patch/ArqUX-Landing-v6-src.tar.gz` (fuente, snapshot, tooling, assets y esta revisión).
