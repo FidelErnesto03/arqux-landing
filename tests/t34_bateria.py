@@ -9,6 +9,7 @@ Requiere `python3 -m http.server 8137` en la raíz del portal.
 """
 import csv
 import datetime
+import os
 import pathlib
 import sys
 
@@ -16,7 +17,7 @@ from playwright.sync_api import sync_playwright
 
 BASE = "http://127.0.0.1:8137"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-MATRIX = ROOT / "tests" / "aceptacion.csv"
+MATRIX = pathlib.Path(os.environ.get("ARQUX_ACEPTACION_CSV", str(ROOT / "tests" / "aceptacion.csv")))
 TODAY = datetime.date.today().isoformat()
 PAGES = ("/you/", "/walkthrough/", "/verify/")
 

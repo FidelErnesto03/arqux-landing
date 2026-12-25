@@ -298,6 +298,7 @@ for _r in _dm['routes']:
 _docs_js=get('assets/docs/docs.js');_docs_css=get('assets/docs/docs.css')
 assert 'sessionStorage' in _docs_js and 'document.cookie' not in _docs_js and 'localStorage' not in _docs_js,('docs.js privacy')
 assert 'http://' not in _docs_js and 'https://' not in _docs_js,('docs.js external url')
+assert "mergeIndex('/pagefind/./'" in _docs_js and "language:lang==='es'?'en':'es'" in _docs_js,('docs.js bilingual search')
 _found_css={h.lower() for h in re.findall(r'#[0-9a-fA-F]{3,6}',_docs_css)}
 assert not (_found_css-allowed),('docs.css hex fuera de tokens',sorted(_found_css-allowed))
 for _ring in ('es/referencia/','reference/'):

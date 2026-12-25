@@ -8,6 +8,11 @@
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit 1
 
+accept_tmp=$(mktemp "${TMPDIR:-/tmp}/arqux-aceptacion.XXXXXX.csv")
+if [ -f tests/aceptacion.csv ]; then cp -p tests/aceptacion.csv "$accept_tmp"; fi
+trap 'rm -f "$accept_tmp"' EXIT INT TERM
+export ARQUX_ACEPTACION_CSV="$accept_tmp"
+
 fail=0
 run() { for t in "$@"; do printf '%-18s ' "$t"; python3 "tests/$t.py" || fail=1; done; }
 

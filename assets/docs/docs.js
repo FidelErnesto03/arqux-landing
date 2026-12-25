@@ -59,7 +59,11 @@ function initSearch(){
   let lastOpener=null,pfPromise=null,timer=null,active=-1,currentItems=[],seq=0;
   function getPf(){
     if(!pfPromise){
-      pfPromise=import('/pagefind/pagefind.js').then(async mod=>{await mod.init();return mod;});
+      pfPromise=import('/pagefind/pagefind.js').then(async mod=>{
+        await mod.init();
+        try{await mod.mergeIndex('/pagefind/./',{language:lang==='es'?'en':'es'});}catch(e){}
+        return mod;
+      });
     }
     return pfPromise;
   }

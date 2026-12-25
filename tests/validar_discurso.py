@@ -12,6 +12,7 @@ Escribe tests/aceptacion.csv con el resultado observado de cada caso.
 """
 import csv
 import datetime
+import os
 import pathlib
 import re
 import sys
@@ -159,7 +160,7 @@ def main():
         print("FAIL", e)
 
     if "--csv" in sys.argv:
-        target = ROOT / "tests" / "aceptacion.csv"
+        target = pathlib.Path(os.environ.get("ARQUX_ACEPTACION_CSV", str(ROOT / "tests" / "aceptacion.csv")))
         with open(target, "w", newline="", encoding="utf-8") as fh:
             w = csv.writer(fh)
             w.writerow(["caso", "esperado", "observado", "comando", "fecha"])

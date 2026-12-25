@@ -232,6 +232,9 @@ def main():
                 check(len(text) > 10, f"{tag}: search result has title/excerpt")
                 check(len(badges) >= 2, f"{tag}: search result shows category and language ({badges})")
                 check(page.locator(".docs-search-excerpt").first.inner_text().strip() != "", f"{tag}: search result excerpt non-empty")
+                all_hrefs = page.locator(".docs-search-result a").evaluate_all("els => els.map(e => e.getAttribute('href'))")
+                other_prefix = "/reference/" if lang == "es" else "/es/referencia/"
+                check(any(h.startswith(other_prefix) for h in all_hrefs), f"{tag}: bilingual search includes other language")
                 page.screenshot(path=str(EVIDENCE / f"search-{tag}.png"), full_page=False)
                 page.keyboard.press("ArrowDown")
                 active = page.locator(".docs-search-result.is-active").count()

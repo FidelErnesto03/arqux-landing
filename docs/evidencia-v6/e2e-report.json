@@ -18,7 +18,7 @@
     },
     {
       "ok": true,
-      "label": "1440-es: hub LCP <= 2500ms (got 116)"
+      "label": "1440-es: hub LCP <= 2500ms (got 108)"
     },
     {
       "ok": true,
@@ -66,6 +66,10 @@
     },
     {
       "ok": true,
+      "label": "1440-es: bilingual search includes other language"
+    },
+    {
+      "ok": true,
       "label": "1440-es: ArrowDown selects a search result"
     },
     {
@@ -78,7 +82,7 @@
     },
     {
       "ok": true,
-      "label": "1440-es: result links are local (['/es/referencia/tutorial/inicio-rapido/', '/es/referencia/guias/arranque-agente/', '/es/referencia/especificacion/artefactos/'])"
+      "label": "1440-es: result links are local (['/es/referencia/tutorial/inicio-rapido/', '/es/referencia/guias/arranque-agente/', '/reference/especificacion/'])"
     },
     {
       "ok": true,
@@ -230,7 +234,7 @@
     },
     {
       "ok": true,
-      "label": "1440-en: hub LCP <= 2500ms (got 84)"
+      "label": "1440-en: hub LCP <= 2500ms (got 60)"
     },
     {
       "ok": true,
@@ -270,11 +274,15 @@
     },
     {
       "ok": true,
-      "label": "1440-en: search result shows category and language (['Get started', 'English'])"
+      "label": "1440-en: search result shows category and language (['Referencia', 'Español'])"
     },
     {
       "ok": true,
       "label": "1440-en: search result excerpt non-empty"
+    },
+    {
+      "ok": true,
+      "label": "1440-en: bilingual search includes other language"
     },
     {
       "ok": true,
@@ -290,7 +298,7 @@
     },
     {
       "ok": true,
-      "label": "1440-en: result links are local (['/reference/tutorial/inicio-rapido/', '/reference/guias/arranque-agente/', '/reference/guias/proyectar-agentes/'])"
+      "label": "1440-en: result links are local (['/es/referencia/referencia/tiers/', '/reference/tutorial/inicio-rapido/', '/reference/guias/arranque-agente/'])"
     },
     {
       "ok": true,
@@ -490,6 +498,10 @@
     },
     {
       "ok": true,
+      "label": "375-es: bilingual search includes other language"
+    },
+    {
+      "ok": true,
       "label": "375-es: ArrowDown selects a search result"
     },
     {
@@ -502,7 +514,7 @@
     },
     {
       "ok": true,
-      "label": "375-es: result links are local (['/es/referencia/tutorial/inicio-rapido/', '/es/referencia/guias/arranque-agente/', '/es/referencia/especificacion/artefactos/'])"
+      "label": "375-es: result links are local (['/es/referencia/tutorial/inicio-rapido/', '/es/referencia/guias/arranque-agente/', '/reference/especificacion/'])"
     },
     {
       "ok": true,
@@ -694,11 +706,15 @@
     },
     {
       "ok": true,
-      "label": "375-en: search result shows category and language (['Get started', 'English'])"
+      "label": "375-en: search result shows category and language (['Referencia', 'Español'])"
     },
     {
       "ok": true,
       "label": "375-en: search result excerpt non-empty"
+    },
+    {
+      "ok": true,
+      "label": "375-en: bilingual search includes other language"
     },
     {
       "ok": true,
@@ -714,7 +730,7 @@
     },
     {
       "ok": true,
-      "label": "375-en: result links are local (['/reference/tutorial/inicio-rapido/', '/reference/guias/arranque-agente/', '/reference/guias/proyectar-agentes/'])"
+      "label": "375-en: result links are local (['/es/referencia/referencia/tiers/', '/reference/tutorial/inicio-rapido/', '/reference/guias/arranque-agente/'])"
     },
     {
       "ok": true,
@@ -924,11 +940,11 @@
   "requests_external": [],
   "metrics": {
     "hub-1440-es": {
-      "lcp_ms": 116,
+      "lcp_ms": 108,
       "cls": 0.0002
     },
     "hub-1440-en": {
-      "lcp_ms": 84,
+      "lcp_ms": 60,
       "cls": 0.0093
     },
     "hub-375-es": {
@@ -946,7 +962,7 @@
     "Unexpected duplicate view-transition-name: bar",
     "Unexpected duplicate view-transition-name: bar"
   ],
-  "total": 230,
+  "total": 234,
   "failures": 0,
   "evidence_dir": "/tmp/commandcode-1000/-home-vatrox-workspace/e3b16a63-a3b8-4ae0-8e8f-45a504d8a739/scratchpad/v6/evidencia-v6"
 }
