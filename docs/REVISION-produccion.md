@@ -47,7 +47,7 @@ robots meta ok 157/157, X-Robots-Tag presente=0 bloqueo=0, robots ok=True,
 sitemap remoto=157/157, agentes IA 11/11, discovery 6/6, fallos=0
 ```
 
-- **157/157 URLs del sitemap:** HTTP 200, canonical propio, hreflang correcto (149 pares equivalentes / 9 docs de un solo idioma sin alternates), title/description/OG/h1 correctos, metadatos robots sin `noindex` ni `nofollow`.
+- **157/157 URLs del sitemap:** HTTP 200, canonical propio, hreflang correcto (74 pares = 148 rutas emparejadas y 9 docs de un solo idioma sin alternates), title/description/OG/h1 correctos, metadatos robots sin `noindex` ni `nofollow`.
 - **`X-Robots-Tag`:** ausente en las 157 respuestas (`present=0`, `blocking=0`). GitHub Pages legacy no emite cabeceras personalizadas; al no existir cabecera restrictiva y haberse eliminado la meta robots, no hay bloqueo de indexación. Si en el futuro se requiere una cabecera explícita `X-Robots-Tag`, habría que introducir un proxy/CDN.
 - **`robots.txt` live:** 200, `Allow: /`, sin `Disallow: /`, con `Sitemap: https://arqux.ai/sitemap.xml` declarado.
 - **Sitemap remoto:** 200, 157 `<loc>`, conjunto idéntico al sitemap local.
