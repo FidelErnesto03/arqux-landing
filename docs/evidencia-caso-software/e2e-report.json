@@ -1,0 +1,1186 @@
+{
+  "results": [
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "redirect raw ES: /es/casos/informe/ status 200 (got 200)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "redirect raw ES: robots noindex"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "redirect raw ES: meta refresh 0 to /es/casos/software/ (got (0.0, '/es/casos/software/'))"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "redirect raw ES: canonical /es/casos/software/"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "redirect raw ES: 0 old case strings (found [])"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "redirect raw EN: /cases/report/ status 200 (got 200)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "redirect raw EN: robots noindex"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "redirect raw EN: meta refresh 0 to /cases/software/ (got (0.0, '/cases/software/'))"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "redirect raw EN: canonical /cases/software/"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "redirect raw EN: 0 old case strings (found [])"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: home status 200"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: home a[data-scene=software] exists"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: home link href /es/casos/software/ (got /es/casos/software/)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: home link image /assets/work/software.svg (got /assets/work/software.svg)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: home link text ¿Qué falta antes de publicar?"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: home no horizontal overflow (1425 <= 1440+1)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: index status 200"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: index card for /es/casos/software/"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: card image /assets/work/software.svg (got /assets/work/software.svg)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: card sector Desarrollo de software (got Desarrollo de software)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: card question ¿Qué falta antes de publicar? (got ¿Qué falta antes de publicar?)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: casos no horizontal overflow (1425 <= 1440+1)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: case status 200"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: case final URL /es/casos/software/ (got http://127.0.0.1:38437/es/casos/software/)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: case title Revisar una entrega de software · ArqUX (got Revisar una entrega de software · ArqUX)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: case H1 (got La nota dice que todo pasó. ¿Puedo publicar la versión 2.4.0?)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: case .wl Desarrollo de software / Equipo de producto"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: case 3 details.source (got 3)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: case source summaries (got ['Nota de versión', 'Criterio de publicación', 'Evidencia de CI y revisión'])"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: case 18 wchecks chips (got 18)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: case chip sequence (got ['18 ?'])"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: case 2 data-pick buttons"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: case responses #response1/#response2"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: case data-copy-brief"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: case data-print"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: case data-reset"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: casepub href ?tarea=caso-software"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: memory link /es/memoria/"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: case diorama /assets/work/software.svg (got /assets/work/software.svg)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: #brief .wpre contains Revisar una entrega de software"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: caso no horizontal overflow (1425 <= 1440+1)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: pick 1 exists"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: pick 2 exists"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: pick 1 clickable (ok)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: pick 1 aria-pressed true (got true)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: pick 1 reaction #response1 visible"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: pick 2 clickable (ok)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: pick 2 aria-pressed true (got true)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: pick 2 reaction #response2 visible"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: copy brief button exists"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: copy brief click without errors (ok)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: print button exists"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: print click without errors (ok)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: browser meta refresh /es/casos/informe/ -> /es/casos/software/ (got http://127.0.0.1:38437/es/casos/software/)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: no console or page errors ([])"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: no external requests ([])"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: home status 200"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: home a[data-scene=software] exists"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: home link href /cases/software/ (got /cases/software/)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: home link image /assets/work/software.svg (got /assets/work/software.svg)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: home link text What is missing before shipping?"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: home no horizontal overflow (1425 <= 1440+1)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: index status 200"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: index card for /cases/software/"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: card image /assets/work/software.svg (got /assets/work/software.svg)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: card sector Software development (got Software development)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: card question What is missing before shipping? (got What is missing before shipping?)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: casos no horizontal overflow (1425 <= 1440+1)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: case status 200"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: case final URL /cases/software/ (got http://127.0.0.1:38437/cases/software/)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: case title Review a software release · ArqUX (got Review a software release · ArqUX)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: case H1 (got The release note says everything passed. Can I ship version 2.4.0?)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: case .wl Software development / Product team"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: case 3 details.source (got 3)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: case source summaries (got ['Release note', 'Release rule', 'CI and review evidence'])"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: case 18 wchecks chips (got 18)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: case chip sequence (got ['18 ?'])"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: case 2 data-pick buttons"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: case responses #response1/#response2"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: case data-copy-brief"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: case data-print"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: case data-reset"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: casepub href ?tarea=case-software"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: memory link /memory/"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: case diorama /assets/work/software.svg (got /assets/work/software.svg)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: #brief .wpre contains Review a software release"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: caso no horizontal overflow (1425 <= 1440+1)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: pick 1 exists"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: pick 2 exists"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: pick 1 clickable (ok)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: pick 1 aria-pressed true (got true)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: pick 1 reaction #response1 visible"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: pick 2 clickable (ok)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: pick 2 aria-pressed true (got true)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: pick 2 reaction #response2 visible"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: copy brief button exists"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: copy brief click without errors (ok)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: print button exists"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: print click without errors (ok)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: browser meta refresh /cases/report/ -> /cases/software/ (got http://127.0.0.1:38437/cases/software/)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: no console or page errors ([])"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: no external requests ([])"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: home status 200"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: home a[data-scene=software] exists"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: home link href /es/casos/software/ (got /es/casos/software/)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: home link image /assets/work/software.svg (got /assets/work/software.svg)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: home link text ¿Qué falta antes de publicar?"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: home no horizontal overflow (360 <= 375+1)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: index status 200"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: index card for /es/casos/software/"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: card image /assets/work/software.svg (got /assets/work/software.svg)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: card sector Desarrollo de software (got Desarrollo de software)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: card question ¿Qué falta antes de publicar? (got ¿Qué falta antes de publicar?)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: casos no horizontal overflow (360 <= 375+1)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: case status 200"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: case final URL /es/casos/software/ (got http://127.0.0.1:38437/es/casos/software/)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: case title Revisar una entrega de software · ArqUX (got Revisar una entrega de software · ArqUX)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: case H1 (got La nota dice que todo pasó. ¿Puedo publicar la versión 2.4.0?)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: case .wl Desarrollo de software / Equipo de producto"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: case 3 details.source (got 3)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: case source summaries (got ['Nota de versión', 'Criterio de publicación', 'Evidencia de CI y revisión'])"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: case 18 wchecks chips (got 18)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: case chip sequence (got ['18 ?'])"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: case 2 data-pick buttons"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: case responses #response1/#response2"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: case data-copy-brief"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: case data-print"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: case data-reset"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: casepub href ?tarea=caso-software"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: memory link /es/memoria/"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: case diorama /assets/work/software.svg (got /assets/work/software.svg)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: #brief .wpre contains Revisar una entrega de software"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: caso no horizontal overflow (360 <= 375+1)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: pick 1 exists"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: pick 2 exists"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: pick 1 clickable (ok)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: pick 1 aria-pressed true (got true)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: pick 1 reaction #response1 visible"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: pick 2 clickable (ok)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: pick 2 aria-pressed true (got true)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: pick 2 reaction #response2 visible"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: copy brief button exists"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: copy brief click without errors (ok)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: print button exists"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: print click without errors (ok)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: browser meta refresh /es/casos/informe/ -> /es/casos/software/ (got http://127.0.0.1:38437/es/casos/software/)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: no console or page errors ([])"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: no external requests ([])"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: home status 200"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: home a[data-scene=software] exists"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: home link href /cases/software/ (got /cases/software/)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: home link image /assets/work/software.svg (got /assets/work/software.svg)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: home link text What is missing before shipping?"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: home no horizontal overflow (360 <= 375+1)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: index status 200"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: index card for /cases/software/"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: card image /assets/work/software.svg (got /assets/work/software.svg)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: card sector Software development (got Software development)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: card question What is missing before shipping? (got What is missing before shipping?)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: casos no horizontal overflow (360 <= 375+1)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: case status 200"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: case final URL /cases/software/ (got http://127.0.0.1:38437/cases/software/)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: case title Review a software release · ArqUX (got Review a software release · ArqUX)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: case H1 (got The release note says everything passed. Can I ship version 2.4.0?)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: case .wl Software development / Product team"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: case 3 details.source (got 3)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: case source summaries (got ['Release note', 'Release rule', 'CI and review evidence'])"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: case 18 wchecks chips (got 18)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: case chip sequence (got ['18 ?'])"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: case 2 data-pick buttons"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: case responses #response1/#response2"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: case data-copy-brief"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: case data-print"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: case data-reset"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: casepub href ?tarea=case-software"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: memory link /memory/"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: case diorama /assets/work/software.svg (got /assets/work/software.svg)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: #brief .wpre contains Review a software release"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: caso no horizontal overflow (360 <= 375+1)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: pick 1 exists"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: pick 2 exists"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: pick 1 clickable (ok)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: pick 1 aria-pressed true (got true)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: pick 1 reaction #response1 visible"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: pick 2 clickable (ok)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: pick 2 aria-pressed true (got true)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: pick 2 reaction #response2 visible"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: copy brief button exists"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: copy brief click without errors (ok)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: print button exists"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: print click without errors (ok)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: browser meta refresh /cases/report/ -> /cases/software/ (got http://127.0.0.1:38437/cases/software/)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: no console or page errors ([])"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: no external requests ([])"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "nojs-ES-1440: case status 200 without JS"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "nojs-ES-1440: H1 without JS (got La nota dice que todo pasó. ¿Puedo publicar la versión 2.4.0?)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "nojs-ES-1440: 3 sources without JS (got 3)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "nojs-ES-1440: source summaries without JS"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "nojs-ES-1440: brief text without JS"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "nojs-ES-1440: no console or page errors ([])"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "nojs-ES-1440: no external requests ([])"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "nojs-EN-1440: case status 200 without JS"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "nojs-EN-1440: H1 without JS (got The release note says everything passed. Can I ship version 2.4.0?)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "nojs-EN-1440: 3 sources without JS (got 3)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "nojs-EN-1440: source summaries without JS"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "nojs-EN-1440: brief text without JS"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "nojs-EN-1440: no console or page errors ([])"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "nojs-EN-1440: no external requests ([])"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "nojs-ES-375: case status 200 without JS"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "nojs-ES-375: H1 without JS (got La nota dice que todo pasó. ¿Puedo publicar la versión 2.4.0?)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "nojs-ES-375: 3 sources without JS (got 3)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "nojs-ES-375: source summaries without JS"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "nojs-ES-375: brief text without JS"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "nojs-ES-375: no console or page errors ([])"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "nojs-ES-375: no external requests ([])"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "nojs-EN-375: case status 200 without JS"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "nojs-EN-375: H1 without JS (got The release note says everything passed. Can I ship version 2.4.0?)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "nojs-EN-375: 3 sources without JS (got 3)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "nojs-EN-375: source summaries without JS"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "nojs-EN-375: brief text without JS"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "nojs-EN-375: no console or page errors ([])"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "nojs-EN-375: no external requests ([])"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "guidance-ES: new task URL status 200"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "guidance-ES: new task Revisar una entrega de software reflected in #contact-task"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "guidance-ES: old task URL status 200"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "guidance-ES: old task label Comprobar un informe not shown"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "guidance-ES: no console or page errors ([])"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "guidance-ES: no external requests ([])"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "guidance-EN: new task URL status 200"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "guidance-EN: new task Review a software release reflected in #contact-task"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "guidance-EN: old task URL status 200"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "guidance-EN: old task label Review a report not shown"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "guidance-EN: no console or page errors ([])"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "guidance-EN: no external requests ([])"
+    }
+  ],
+  "errors": [],
+  "external_requests": [],
+  "pass": 234,
+  "fail": 0,
+  "PASS": 234,
+  "FAIL": 0,
+  "total": 234,
+  "summary": "PASS 234 / FAIL 0",
+  "root": "/home/vatrox/workspace/ARQUX/subproyectos/LANDING-PAGE/landing-v7",
+  "base": "http://127.0.0.1:38437",
+  "evidence_dir": "/home/vatrox/workspace/ARQUX/subproyectos/LANDING-PAGE/landing-v7/docs/evidencia-caso-software",
+  "requests_total": 342
+}

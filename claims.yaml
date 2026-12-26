@@ -352,4 +352,4 @@ claims:
     evidence_url: null
     scope: "Sin inferencia, multiusuario, formularios ni operaciones externas. La evidencia de relevo de Personal 1.0.1 se conserva por separado."
     status: draft
-    surface: ["/es/casos/", "/cases/", "/es/acompanamiento/", "/guidance/", "/es/mapa/", "/map/", "/es/casos/planificar/", "/cases/planning/", "/es/casos/retomar/", "/cases/resume/", "/es/casos/conciliar/", "/cases/accounts/", "/es/casos/inventario/", "/cases/stock/", "/es/casos/logistica/", "/cases/freight/", "/es/casos/informe/", "/cases/report/"]
+    surface: ["/es/casos/", "/cases/", "/es/acompanamiento/", "/guidance/", "/es/mapa/", "/map/", "/es/casos/planificar/", "/cases/planning/", "/es/casos/retomar/", "/cases/resume/", "/es/casos/conciliar/", "/cases/accounts/", "/es/casos/inventario/", "/cases/stock/", "/es/casos/logistica/", "/cases/freight/", "/es/casos/software/", "/cases/software/"]

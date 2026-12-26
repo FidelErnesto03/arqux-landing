@@ -201,10 +201,10 @@ assert 'The draft of plan 7 shows 1.20 m.' in sh_en and 'You keep plan 6 as the 
 assert 'Plano revisado 1,20 m' not in sh_es and 'Reviewed plan 1.20 m' not in sh_en
 assert 'id="contact-task"' in pages['/es/acompanamiento/'].read_text(encoding='utf-8') and 'id="contact-task"' in pages['/guidance/'].read_text(encoding='utf-8')
 assert 'html:not(.work-js) .heroexample details[open] .episode' in css
-TID={'/es/casos/planificar/':'caso-planificar','/es/casos/retomar/':'caso-retomar','/es/casos/conciliar/':'caso-conciliar','/es/casos/inventario/':'caso-inventario','/es/casos/logistica/':'caso-logistica','/es/casos/informe/':'caso-informe','/cases/planning/':'case-planning','/cases/resume/':'case-resume','/cases/accounts/':'case-accounts','/cases/stock/':'case-stock','/cases/freight/':'case-freight','/cases/report/':'case-report'}
+TID={'/es/casos/planificar/':'caso-planificar','/es/casos/retomar/':'caso-retomar','/es/casos/conciliar/':'caso-conciliar','/es/casos/inventario/':'caso-inventario','/es/casos/logistica/':'caso-logistica','/es/casos/software/':'caso-software','/cases/planning/':'case-planning','/cases/resume/':'case-resume','/cases/accounts/':'case-accounts','/cases/stock/':'case-stock','/cases/freight/':'case-freight','/cases/software/':'case-software'}
 for u,tid in TID.items():
     assert ('?tarea='+tid+'#consulta') in pages[u].read_text(encoding='utf-8'),(u,'tarea')
-assert "'caso-planificar':'Reorganizar la producción'" in get('assets/work/work.js') and "'case-report':'Review a report'" in get('assets/work/work.js')
+assert "'caso-planificar':'Reorganizar la producción'" in get('assets/work/work.js') and "'case-software':'Review a software release'" in get('assets/work/work.js')
 print('v5.1 control final: ejemplo coherente, cierre/navegacion, tareas validadas y sin-JS OK.')
 
 # ---- bootstrap: guia de agentes CORTEX en bootstrap.md + ultima version PyPI (T-009) ----
@@ -224,6 +224,62 @@ for u in ('/es/empezar/','/start/'):
     else:
         assert 'guide in English' in sh and 'run the entire process in English' in sh,(u,'idioma ejecucion EN')
 print('bootstrap: unica guia CORTEX en bootstrap.md, ultima version PyPI resuelta y guia 1.1.0 OK.')
+
+# ---- BLP-003: caso software, redirecciones y archivo oculto ----
+for _u,_old in [('/es/casos/software/','/es/casos/informe/'),('/cases/software/','/cases/report/')]:
+    _sh=pages[_u].read_text(encoding='utf-8')
+    assert '/assets/work/software.svg' in _sh and '/assets/work/report.svg' not in _sh,(_u,'software img')
+    assert _sh.count('<details class="source">')==3 and _sh.count('data-pick=')==2 and 'data-copy-brief' in _sh,(_u,'case DOM')
+    _wc=re.search(r'<div class="wchecks">(.*?)</div>',_sh,re.S)
+    assert _wc and _wc.group(1).count('<b>')==18 and '<b>18 ?</b>' in _wc.group(1),(_u,'18 chips')
+    assert ('caso-software' in _sh if _u.startswith('/es/') else 'case-software' in _sh),(_u,'casepub id')
+    for _bad in ('Doce sedes','Twelve sites','Operaciones multisede','Multi-site operations','Validar un informe','Review a report','Comprobar un informe'):
+        assert _bad not in _sh,(_u,'old case text',_bad)
+for _u,_new in [('/es/casos/informe/','/es/casos/software/'),('/cases/report/','/cases/software/')]:
+    _ss=(root/_u.strip('/')/'index.html').read_text(encoding='utf-8')
+    assert '<meta name="robots" content="noindex">' in _ss and 'noindex,nofollow' not in _ss,(_u,'stub noindex')
+    assert 'http-equiv="refresh"' in _ss and 'url='+_new in _ss and '<link rel="canonical" href="'+host+_new+'">' in _ss,(_u,'stub redirect')
+    assert '<script' not in _ss and '<form' not in _ss,(_u,'stub clean')
+    for _bad in ('Doce sedes','Twelve sites','Operaciones multisede','Multi-site operations','Validar un informe','Review a report','Comprobar un informe'):
+        assert _bad not in _ss,(_u,'stub old text',_bad)
+for _u,_exp in [('/es/casos/','Desarrollo de software'),('/cases/','Software development')]:
+    _sh=pages[_u].read_text(encoding='utf-8')
+    assert '/assets/work/software.svg' in _sh and (('href="/es/casos/software/"' in _sh) if _u.startswith('/es/') else ('href="/cases/software/"' in _sh)),(_u,'card link')
+    assert _exp in _sh,(_u,'card sector')
+    for _bad in ('Doce sedes','Twelve sites','Operaciones multisede','Multi-site operations','Validar un informe','Review a report'):
+        assert _bad not in _sh,(_u,'index old text',_bad)
+for _u in ('/','/es/'):
+    _sh=pages[_u].read_text(encoding='utf-8')
+    assert 'data-scene="software"' in _sh and 'data-scene="report"' not in _sh,(_u,'home scene')
+    assert '/assets/work/software.svg' in _sh and '/assets/work/report.svg' not in _sh,(_u,'home img')
+    assert ('¿Qué falta antes de publicar?' if _u=='/es/' else 'What is missing before shipping?') in _sh,(_u,'home label')
+    for _bad in ('Doce sedes','Twelve sites','Operaciones multisede','Multi-site operations','Validar un informe','Review a report'):
+        assert _bad not in _sh,(_u,'home old text',_bad)
+_r=get('tests/fixtures/rutas.csv')
+_rrows=_r.strip().splitlines()[1:]
+assert len(_rrows)==74 and 'software.html,/cases/software/,/es/casos/software/' in _r and 'report.html,/cases/report/,/es/casos/informe/' not in _r,('rutas final',len(_rrows))
+_sm=get('sitemap.xml')
+_smx=ET.fromstring(_sm); _smlocs=[x.text for x in _smx.findall('.//{*}loc')]
+assert len(_smlocs)==157 and host+'/cases/software/' in _smlocs and host+'/es/casos/software/' in _smlocs and host+'/cases/report/' not in _smlocs and host+'/es/casos/informe/' not in _smlocs,('sitemap final',len(_smlocs))
+_an=get('assets/arqux-map/analytics.js')
+assert "'/es/casos/software/':'software'" in _an and "'/cases/software/':'software'" in _an and "'/es/casos/informe/'" not in _an and "'/cases/report/'" not in _an and 'enabled:false' in _an,('analytics final',)
+_cl=get('claims.yaml')
+assert '"/es/casos/software/"' in _cl and '"/cases/software/"' in _cl and '"/es/casos/informe/"' not in _cl and '"/cases/report/"' not in _cl,('claims final',)
+_lm=get('llms.txt')
+assert 'https://arqux.ai/cases/software/' in _lm and 'https://arqux.ai/es/casos/software/' in _lm and 'https://arqux.ai/cases/report/' not in _lm and 'https://arqux.ai/es/casos/informe/' not in _lm,('llms final',)
+_wj=get('assets/work/work.js')
+assert "'caso-software':'Revisar una entrega de software'" in _wj and "'case-software':'Review a software release'" in _wj,('workjs new',)
+assert "'caso-informe'" not in _wj and "'case-report'" not in _wj,('workjs old',)
+assert (root/'assets/work/software.svg').is_file() and not (root/'assets/work/report.svg').exists(),('svg asset',)
+_svgs=list((root/'assets/work').glob('*.svg')); assert len(_svgs)==6,('svg count',len(_svgs))
+for _sv in _svgs: ET.parse(_sv)
+_sw=(root/'assets/work/software.svg').read_text(encoding='utf-8')
+assert 'viewBox="36 -28 568 422"' in _sw and '<text' not in _sw.lower(),('software svg spec',)
+assert not re.search(r'<image|<script|href="https?://(?!www\.w3\.org)',_sw,re.I),('software svg external',)
+for _hf in root.rglob('*.html'):
+    _hs=_hf.read_text(encoding='utf-8')
+    assert '/assets/work/report.svg' not in _hs,('report.svg ref',str(_hf))
+print('BLP-003: caso software en rutas nuevas, redirecciones noindex, 18 chips, 6 SVG y registros migrados OK.')
 
 # ---- T-011/T-012: guia para principiantes, criterios y prueba de compatibilidad ----
 for u in ('/es/empezar/','/start/','/es/agentes/','/agents/'):

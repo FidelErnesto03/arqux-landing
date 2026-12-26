@@ -179,8 +179,8 @@
    const mail=one('#consulta a[href^="mailto:"]');
    if(!mail)return;
    const TASKS={
-     'caso-planificar':'Reorganizar la producción','caso-retomar':'Retomar un proyecto','caso-conciliar':'Aclarar una diferencia','caso-inventario':'Revisar existencias','caso-logistica':'Coordinar entregas','caso-informe':'Comprobar un informe',
-     'case-planning':'Reschedule production','case-resume':'Resume a project','case-accounts':'Explain a discrepancy','case-stock':'Check inventory','case-freight':'Coordinate deliveries','case-report':'Review a report'
+     'caso-planificar':'Reorganizar la producción','caso-retomar':'Retomar un proyecto','caso-conciliar':'Aclarar una diferencia','caso-inventario':'Revisar existencias','caso-logistica':'Coordinar entregas','caso-software':'Revisar una entrega de software',
+     'case-planning':'Reschedule production','case-resume':'Resume a project','case-accounts':'Explain a discrepancy','case-stock':'Check inventory','case-freight':'Coordinate deliveries','case-software':'Review a software release'
    };
    const id=new URLSearchParams(location.search).get('tarea');
    if(!id||!Object.prototype.hasOwnProperty.call(TASKS,id))return;

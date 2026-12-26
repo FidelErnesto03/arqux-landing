@@ -17,7 +17,7 @@
  // Tabla canónica: ruta -> page = columna `original` de tests/fixtures/rutas.csv sin extensión.
  // No se deriva de data-page: `editions`/`ediciones` diverge y 404.html declara data-page="docs".
  const ROUTES={
-  '/es/casos/':'casos','/cases/':'casos','/es/acompanamiento/':'ayuda','/guidance/':'ayuda','/es/mapa/':'map','/map/':'map','/es/casos/planificar/':'planning','/cases/planning/':'planning','/es/casos/retomar/':'resume','/cases/resume/':'resume','/es/casos/conciliar/':'accounts','/cases/accounts/':'accounts','/es/casos/inventario/':'stock','/cases/stock/':'stock','/es/casos/logistica/':'freight','/cases/freight/':'freight','/es/casos/informe/':'report','/cases/report/':'report',
+  '/es/casos/':'casos','/cases/':'casos','/es/acompanamiento/':'ayuda','/guidance/':'ayuda','/es/mapa/':'map','/map/':'map','/es/casos/planificar/':'planning','/cases/planning/':'planning','/es/casos/retomar/':'resume','/cases/resume/':'resume','/es/casos/conciliar/':'accounts','/cases/accounts/':'accounts','/es/casos/inventario/':'stock','/cases/stock/':'stock','/es/casos/logistica/':'freight','/cases/freight/':'freight','/es/casos/software/':'software','/cases/software/':'software',
   '/':'index','/topics/':'indice','/you/':'tu','/workspace/':'espacio','/agents/':'agentes',
   '/define/':'definir','/execute/':'ejecutar','/verify/':'verificar','/memory/':'memoria',
   '/sessions/':'sesiones','/projects/':'proyectos','/walkthrough/':'caso','/walkthrough/handoff/':'acuerdo',

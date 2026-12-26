@@ -337,16 +337,16 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/cases/freight/"/>
   </url>
   <url>
-    <loc>https://arqux.ai/cases/report/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/cases/report/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/casos/informe/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/cases/report/"/>
+    <loc>https://arqux.ai/cases/software/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/cases/software/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/casos/software/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/cases/software/"/>
   </url>
   <url>
-    <loc>https://arqux.ai/es/casos/informe/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/cases/report/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/casos/informe/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/cases/report/"/>
+    <loc>https://arqux.ai/es/casos/software/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arqux.ai/cases/software/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arqux.ai/es/casos/software/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arqux.ai/cases/software/"/>
   </url>
   <url>
     <loc>https://arqux.ai/reference/tutorial/inicio-rapido/</loc>

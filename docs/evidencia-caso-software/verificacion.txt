@@ -1,0 +1,83 @@
+BLP-003 — Evidencia de verificación (release/v7, worktree landing-v7)
+Generado por Seshat a partir de las ejecuciones de Jarvis; commit pendiente en release/v7.
+
+== Bootstrap y procedencia ==
+main base: fd00c8d288b4cfb2294a0cc0f08395efc3acd839
+paquete fuente v6: patch/ArqUX-Landing-v6-src.tar.gz sha256 db6ec4a027e76b7acc681496cf6bc27496b6ce749539823eb67de25aaeb86910
+base-31-clean: 161 archivos
+fuente/build.py: parcheado para resolver Path.resolve() de src/out (evita fallo Pagefind con rutas relativas)
+build baseline: 177 HTML; verificar.py baseline OK
+
+== Archivo oculto (fuente/archivo/casos/operaciones-multisede) ==
+index_es.html  sha256 ef6e121e31174d83f579cb0f0b95cc4c4fe553259079ba4c4c2c55b0f85e3d21
+index_en.html  sha256 9fdbc97448cc07f968bd570ff11801dd227a40641115b0e38b4b926766e587d8
+report.svg     sha256 88a2099e740bc9dc71db2cd9d7d52fc5b659e3d2aaceb65eda8b0645c35e1782
+README.md      sha256 fa645b58c9cb34c266992a3f5670ccb21be25be02fe4d62f73fee54378370d6c
+Origen: git show fd00c8d:es/casos/informe/index.html, cases/report/index.html, assets/work/report.svg
+Presencia en out/ ni en landing-v7: 0 (solo en el paquete fuente)
+
+== Nuevo caso software ==
+fuente/software.svg: 26.127 bytes sha256 b6d58551a7b803d33ea9bda305013f0e850d315547ebc259ee8ea9f3e6df114c
+  viewBox="36 -28 568 422"; 0 <text>; 0 <image>; 0 <script>; 0 referencias externas; XML válido; 6 SVG en out/assets/work
+fuente/casos/software_es.html: sha256 128f46d7f11efc70b9bd6e97f6be4990e6d7759840fc53df7d47887ae2f75e62 (glosas H-01 aplicadas)
+fuente/casos/software_en.html: sha256 2b7ea3a6aeeb69bc5edadf040de2898cce868301e563f61c09e32ec4e945f2fe (glosas H-01 aplicadas)
+Rutas nuevas: /es/casos/software/ y /cases/software/ (IDs caso-software / case-software)
+Rutas antiguas: /es/casos/informe/ y /cases/report/ -> stubs noindex + refresh 0 + canonical nuevo
+
+== Build determinista ==
+Dos builds consecutivos desde <source-workdir>: diff -r out out2 = 0 (vacío)
+Comparación out vs landing-v7 (árbol público, sin docs/.git/tests nuevos): 502 archivos, 0 missing, 0 diffs, 0 extra
+
+== Verificador (worktree) ==
+148 rutas / 74 pares + 9 docs solo idioma; canónicas, alternos, títulos H1, sitemap, recursos, JSON-LD y 8599 enlaces internos correctos.
+12 simulaciones con documentos, dos respuestas y ficha. 6 SVG válidos. Mapa y alias principales presentes.
+Analítica inactiva y sin identificador. Indexación habilitada: 0 noindex en las 157 rutas; robots Allow + Sitemap; 404 noindex.
+v3.1 frame: 158 páginas OK; work.css sin hex fuera de tokens.
+v5 publicacion: OK.
+v5.1 control final: OK.
+bootstrap: unica guia CORTEX ... guia 1.1.0 OK.
+BLP-003: caso software en rutas nuevas, redirecciones noindex, 18 chips, 6 SVG y registros migrados OK.
+v5.1 agentes: OK.
+v6 docs: 99 docs + 2 hubs ... Pagefind 1.6.0 (en 54 / es 47), búsqueda local, privacidad y tokens OK.
+
+== Registros de ruta ==
+tests/fixtures/rutas.csv: 74 pares; fila 30 software.html,/cases/software/,/es/casos/software/ (0 fila antigua)
+sitemap.xml: 157 URLs; 0 /cases/report/ ni /es/casos/informe/
+analytics.js: '/cases/software/':'software', '/es/casos/software/':'software'; 0 claves antiguas; enabled:false
+claims.yaml: surfaces nuevas /es/casos/software/ y /cases/software/; 0 antiguas
+llms.txt: línea Review a software release / Revisar una entrega de software; 0 enlaces antiguos
+work.js: claves caso-software / case-software; 0 caso-informe / case-report
+Grep de cadenas antiguas en superficies públicas del sitio: 0 coincidencias
+Referencias a /assets/work/report.svg en HTML/JS/CSS: 0
+
+== Production noindex ==
+148 rutas (74 pares) sin meta robots noindex (0 con noindex)
+404.html conserva noindex
+Stubs es/casos/informe/index.html y cases/report/index.html: <meta name="robots" content="noindex"> presente, noindex,nofollow ausente, refresh presente
+_removed == 157 en build production
+
+== Suite de regresión (servidor temporal 8137) ==
+t30_portal_kit     TOTAL 1256 FAILURES 0
+t31_acceptance     TOTAL 26 FAILURES 4 (baseline documentado: nine topics / reduced motion)
+t32_alignment      TOTAL 941 FAILURES 0
+t33_discurso       TOTAL 197 FAILURES 0
+validar_discurso   VALIDADOR 148 páginas · 18 fichas · 6 escenas · 2 inicios · 14 comprobaciones · 1 errores (baseline 16/18)
+t34_bateria        TOTAL 22 FAILURES 0
+t35_ediciones      TOTAL 82 FAILURES 0
+t36_analytics      Timeout baseline (nav.diagram a.t-tu)
+kit_verifier       OK | 157 páginas | 90 reglas de anclas | rutas locales, idiomas, metadatos y recursos básicos
+
+== E2E Playwright ==
+python3 tests/case_software_e2e.py . --evidence docs/evidencia-caso-software
+PASS 234 / FAIL 0
+Reporte: docs/evidencia-caso-software/e2e-report.json
+  pass=234, fail=0, total=234, errors=[], external_requests=[], requests_total=342
+  pantallas 1440x900 y 375x812, ES/EN; opciones, reacción, copia, impresión, sin JS, redirects, tareas nuevas/antiguas, overflow, consola y red
+Capturas: 28 PNG (home, casos, caso, propuesta, decision, brief, redirect × ES/EN × 375/1440) + diorama-preview.png + e2e-report.json + este archivo
+node --check assets/work/work.js: OK
+py_compile tests/case_software_e2e.py: OK
+
+== Paquete fuente y commit ==
+Paquete objetivo: patch/ArqUX-Landing-v7-src.tar.gz (+ .sha256)
+Commit: pendiente en rama aislada release/v7; main fd00c8d sin tocar; sin push, merge ni publicación
+Fase 4 (live): pendiente y condicional a autorización expresa del Arquitecto
