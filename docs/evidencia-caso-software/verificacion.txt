@@ -69,15 +69,18 @@ kit_verifier       OK | 157 páginas | 90 reglas de anclas | rutas locales, idio
 
 == E2E Playwright ==
 python3 tests/case_software_e2e.py . --evidence docs/evidencia-caso-software
-PASS 234 / FAIL 0
-Reporte: docs/evidencia-caso-software/e2e-report.json
-  pass=234, fail=0, total=234, errors=[], external_requests=[], requests_total=342
+PASS 290 / FAIL 0
+Reporte: docs/evidencia-caso-software/e2e-report.json (saneado: root=".", base="local-ephemeral-http", evidence_dir relativo; 0 rutas /home/, /tmp/ o 127.0.0.1)
+  pass=290, fail=0, total=290, errors=[], external_requests=[], requests_total=342
   pantallas 1440x900 y 375x812, ES/EN; opciones, reacción, copia, impresión, sin JS, redirects, tareas nuevas/antiguas, overflow, consola y red
+  accesibilidad automatizada: 56 checks (foco visible 3 px, Enter/Espacio, contraste 4,83–17,01, targets ≥44 px, alt="", H1 único)
 Capturas: 28 PNG (home, casos, caso, propuesta, decision, brief, redirect × ES/EN × 375/1440) + diorama-preview.png + e2e-report.json + este archivo
 node --check assets/work/work.js: OK
 py_compile tests/case_software_e2e.py: OK
 
 == Paquete fuente y commit ==
-Paquete objetivo: patch/ArqUX-Landing-v7-src.tar.gz (+ .sha256)
-Commit: pendiente en rama aislada release/v7; main fd00c8d sin tocar; sin push, merge ni publicación
+Paquete final: patch/ArqUX-Landing-v7-src.tar.gz (+ .sha256) regenerado tras las correcciones de auditoría
+Commits: 5729b28 (implementación) + commit de cierre de auditoría en la rama aislada release/v7 (ver git log)
+main fd00c8d sin tocar; sin push, merge ni publicación
 Fase 4 (live): pendiente y condicional a autorización expresa del Arquitecto
+Auditoría Heimdall: F-01 (accesibilidad E2E), F-02 (rutas absolutas en reporte) y F-03 (estados documentales) resueltos

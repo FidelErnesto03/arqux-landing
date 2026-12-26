@@ -19,7 +19,7 @@ El cambio es integral en **imagen y discurso** ES/EN:
 - Las URL antiguas `/es/casos/informe/` y `/cases/report/` son stubs de redirección `noindex` + refresh 0 + canonical nuevo, sin contenido del caso antiguo.
 - Build determinista: sustituciones de rutas/redirects/home/índice/work.js/llms y de `rutas.csv`/`sitemap.xml`/`analytics.js`/`claims.yaml` aplicadas en `fuente/build.py` **antes** de `docs_build.generate()`.
 
-Resultado verificado: **E2E Playwright 234/0**, `verificar.py` verde, `kit_verifier.py` OK (157 páginas / 90 reglas), doble build `diff -r` = 0, 157 URLs en sitemap, 74 pares de rutas, 6 SVG válidos, 0 cadenas antiguas en superficies públicas y 2 stubs con `noindex` preservado en producción.
+Resultado verificado: **E2E Playwright 290/0** (incluye foco visible, teclado, contraste, áreas táctiles y `alt`), `verificar.py` verde, `kit_verifier.py` OK (157 páginas / 90 reglas), doble build `diff -r` = 0, 157 URLs en sitemap, 74 pares de rutas, 6 SVG válidos, 0 cadenas antiguas en superficies públicas y 2 stubs con `noindex` preservado en producción.
 
 No se hizo push, merge ni publicación. La Fase 4 (live) queda condicional a autorización expresa del Arquitecto.
 
@@ -119,8 +119,8 @@ Plantillas finales tras H-01: `fuente/casos/software_es.html` (sha256 `128f46d7f
 | Suite (`bash tests/run.sh kit`) | t30 **1256/0**, t32 **941/0**, t33 **197/0**, t34 **22/0**, t35 **82/0**, kit OK; baselines: t31 **26/4**, validar_discurso **16/18**, t36 timeout |
 | `node --check assets/work/work.js` | OK |
 | `python3 -m py_compile tests/case_software_e2e.py` | OK |
-| E2E Playwright (`tests/case_software_e2e.py`) | **PASS 234 / FAIL 0**, ES/EN × 375/1440; 0 errores de consola, 0 requests externos |
-| Capturas | 28 PNG (home, casos, caso, propuesta, decision, brief, redirect × ES/EN × 375/1440) + `diorama-preview.png` + `e2e-report.json` + `verificacion.txt` |
+| E2E Playwright (`tests/case_software_e2e.py`) | **PASS 290 / FAIL 0**, ES/EN × 375/1440; 0 errores de consola, 0 requests externos; incluye 56 checks de accesibilidad (foco visible 3 px, Enter/Espacio, contraste 4,83–17,01, targets ≥44 px, `alt=""`) |
+| Capturas y reporte | 28 PNG (home, casos, caso, propuesta, decision, brief, redirect × ES/EN × 375/1440) + `diorama-preview.png` + `e2e-report.json` saneado (0 rutas absolutas locales) + `verificacion.txt` |
 | Producción | 148 rutas (ítems) sin `noindex`; 2 stubs antiguos con `noindex` (sin `noindex,nofollow`); 404 noindex; 157 `noindex,nofollow` retirados por build |
 | Grep editorial | 0 cadenas antiguas en superficies públicas; 0 referencias a `/assets/work/report.svg` |
 | Validador SVG | 6/6 XML válidos; `software.svg` 568×422, sin texto/externos |
@@ -142,7 +142,23 @@ Revisión independiente sobre plantillas y páginas renderizadas ES/EN:
 
 ## 9. Auditoría independiente — Heimdall
 
-_Pendiente de completar tras la auditoría de Heimdall._
+Revisión de solo lectura sobre el commit `5729b28` y el paquete `sha256 2cf4a01e…`; el paquete se regeneró tras las correcciones (sha final en el sidecar).
+
+**Verificado sin hallazgos:**
+- Build reproducible desde el tar extraído: 0 archivos faltantes, 0 diferencias y 0 extras frente al worktree; `sha256sum -c` del paquete OK.
+- Archivo oculto idéntico a `main` `fd00c8d` (`index_es`, `index_en`, `report.svg`) con `README.md`; ausente del repo publicado.
+- Diff acotado a los archivos previstos; `main` y `origin/main` sin cambios; 0 cadenas antiguas en superficies públicas; 6 SVG válidos; stubs con `noindex` preservado; 157 URLs / 74 pares.
+- BLP-003: 7/7 compuertas, 18 secciones, 3/3 PUML D1–D5, tareas conforme al avance.
+
+**Hallazgos y resolución:**
+
+| ID | Severidad | Hallazgo | Corrección aplicada |
+|---|---|---|---|
+| F-01 | Medio (verificación) | CA-10 no tenía checks explícitos de foco, teclado, contraste, áreas táctiles y `alt` en el E2E; la sonda confirmaba que la implementación sí cumplía | Se añadieron 56 checks de accesibilidad a `tests/case_software_e2e.py`; E2E **290/0** |
+| F-02 | Bajo (privacidad) | `e2e-report.json` público incluía rutas absolutas locales y URL local | Reporte saneado: `root="."`, `base="local-ephemeral-http"`, `evidence_dir` relativo; 0 ocurrencias de `/home/`, `/tmp/` o `127.0.0.1` |
+| F-03 | Bajo (documentación) | `verificacion.txt` y la revisión conservaban estados «pendiente» y el conteo E2E anterior | Documentación y evidencia actualizadas; commit y paquete de cierre registrados en `git log` y sidecar sha256 |
+
+Sin hallazgos críticos de seguridad.
 
 ---
 

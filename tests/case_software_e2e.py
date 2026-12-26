@@ -373,6 +373,67 @@ def check_case(page, cfg, tag):
     check(any(cfg["brief"] in text for text in texts), f"{tag}: #brief .wpre contains {cfg['brief']}")
 
 
+def parse_rgb(css):
+    match = re.match(r"rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)", css or "")
+    if not match:
+        return None
+    return int(match.group(1)), int(match.group(2)), int(match.group(3))
+
+
+def contrast_ratio(fg, bg):
+    def channel(value):
+        value = value / 255
+        return value / 12.92 if value <= 0.03928 else ((value + 0.055) / 1.055) ** 2.4
+
+    def luminance(rgb):
+        r, g, b = (channel(v) for v in rgb)
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+    l1, l2 = sorted((luminance(fg), luminance(bg)), reverse=True)
+    return (l1 + 0.05) / (l2 + 0.05)
+
+
+def element_contrast(locator):
+    info = locator.evaluate(
+        """el=>{let e=el,bg=null;while(e){const s=getComputedStyle(e);const c=s.backgroundColor;
+        if(c && c!=='rgba(0, 0, 0, 0)' && c!=='transparent'){bg=c;break;}e=e.parentElement;}
+        return {color:getComputedStyle(el).color,bg:bg||'rgb(255, 255, 255)'};}"""
+    )
+    fg = parse_rgb(info["color"])
+    bg = parse_rgb(info["bg"])
+    return contrast_ratio(fg, bg) if fg and bg else 0.0
+
+
+def check_accessibility(page, cfg, tag):
+    diorama = page.locator("img.diorama").first
+    check(diorama.get_attribute("alt") == "", f"{tag}: diorama alt empty")
+    check(page.locator("h1").count() == 1, f"{tag}: single H1")
+    for selector in ("h1", ".wcasehead p", ".wl", "a.wt", "details.source summary", ".woptions button"):
+        locator = page.locator(selector).first
+        if locator.count():
+            ratio = element_contrast(locator)
+            check(ratio >= 4.5, f"{tag}: contrast {selector} >= 4.5 (got {ratio:.2f})")
+    goto(page, cfg["case"] + "#update")
+    page.wait_for_timeout(250)
+    pick = page.locator('[data-pick="1"]')
+    if pick.count():
+        pick.first.focus()
+        page.wait_for_timeout(80)
+        focus_ok = pick.first.evaluate(
+            """el=>{const s=getComputedStyle(el);return document.activeElement===el &&
+            s.outlineStyle!=='none' && parseFloat(s.outlineWidth)>=2;}"""
+        )
+        check(focus_ok, f"{tag}: pick focus visible")
+        box = pick.first.bounding_box()
+        check(bool(box and box["height"] >= 44 and box["width"] >= 44), f"{tag}: pick target >= 44")
+        pick.first.press("Enter")
+        page.wait_for_timeout(100)
+        check(pick.first.get_attribute("aria-pressed") == "true", f"{tag}: Enter activates pick")
+        pick.first.press(" ")
+        page.wait_for_timeout(100)
+        check(pick.first.get_attribute("aria-pressed") == "true", f"{tag}: Space activates pick")
+
+
 def click_locator(locator):
     try:
         locator.click(timeout=5000)
@@ -416,6 +477,9 @@ def check_brief(page, cfg, lang, width, tag):
     copies = page.locator("[data-copy-brief]")
     check(copies.count() >= 1, f"{tag}: copy brief button exists")
     if copies.count():
+        box = copies.first.bounding_box()
+        check(bool(box and box["height"] >= 44), f"{tag}: copy brief target >= 44")
+    if copies.count():
         before = len(ERRORS)
         clicked, detail = click_locator(copies.first)
         page.wait_for_timeout(250)
@@ -425,6 +489,9 @@ def check_brief(page, cfg, lang, width, tag):
         )
     prints = page.locator("[data-print]")
     check(prints.count() >= 1, f"{tag}: print button exists")
+    if prints.count():
+        box = prints.first.bounding_box()
+        check(bool(box and box["height"] >= 44), f"{tag}: print target >= 44")
     if prints.count():
         before = len(ERRORS)
         clicked, detail = click_locator(prints.first)
@@ -604,6 +671,7 @@ def run_checks(browser):
                 check_overflow(page, "caso", tag)
                 save_shot(page, "caso", lang, width)
 
+                check_accessibility(page, cfg, tag)
                 check_picks(page, cfg, tag)
                 check_brief(page, cfg, lang, width, tag)
                 check_redirect_browser(page, cfg, lang, width, tag)
@@ -656,9 +724,19 @@ def write_report(root, evidence):
     REPORT["FAIL"] = FAIL_COUNT
     REPORT["total"] = PASS_COUNT + FAIL_COUNT
     REPORT["summary"] = f"PASS {PASS_COUNT} / FAIL {FAIL_COUNT}"
-    REPORT["root"] = str(root)
-    REPORT["base"] = BASE
-    REPORT["evidence_dir"] = str(evidence)
+    try:
+        evidence_rel = str(evidence.relative_to(PROJECT_ROOT))
+    except ValueError:
+        evidence_rel = evidence.name
+    replacements = ((BASE, "local-ephemeral-http"), (str(root), "."), (str(evidence), evidence_rel))
+    for item in REPORT["results"]:
+        label = item.get("label", "")
+        for old_value, new_value in replacements:
+            label = label.replace(old_value, new_value)
+        item["label"] = label
+    REPORT["root"] = "."
+    REPORT["base"] = "local-ephemeral-http"
+    REPORT["evidence_dir"] = evidence_rel
     REPORT["requests_total"] = len(REQUESTS)
     path = evidence / "e2e-report.json"
     path.write_text(

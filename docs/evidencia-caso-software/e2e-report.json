@@ -118,7 +118,7 @@
     {
       "ok": true,
       "status": "PASS",
-      "label": "ES-1440: case final URL /es/casos/software/ (got http://127.0.0.1:38437/es/casos/software/)"
+      "label": "ES-1440: case final URL /es/casos/software/ (got local-ephemeral-http/es/casos/software/)"
     },
     {
       "ok": true,
@@ -208,6 +208,66 @@
     {
       "ok": true,
       "status": "PASS",
+      "label": "ES-1440: diorama alt empty"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: single H1"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: contrast h1 >= 4.5 (got 17.01)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: contrast .wcasehead p >= 4.5 (got 7.28)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: contrast .wl >= 4.5 (got 4.83)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: contrast a.wt >= 4.5 (got 9.44)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: contrast details.source summary >= 4.5 (got 9.73)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: contrast .woptions button >= 4.5 (got 10.75)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: pick focus visible"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: pick target >= 44"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: Enter activates pick"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-1440: Space activates pick"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
       "label": "ES-1440: pick 1 exists"
     },
     {
@@ -253,6 +313,11 @@
     {
       "ok": true,
       "status": "PASS",
+      "label": "ES-1440: copy brief target >= 44"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
       "label": "ES-1440: copy brief click without errors (ok)"
     },
     {
@@ -263,12 +328,17 @@
     {
       "ok": true,
       "status": "PASS",
+      "label": "ES-1440: print target >= 44"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
       "label": "ES-1440: print click without errors (ok)"
     },
     {
       "ok": true,
       "status": "PASS",
-      "label": "ES-1440: browser meta refresh /es/casos/informe/ -> /es/casos/software/ (got http://127.0.0.1:38437/es/casos/software/)"
+      "label": "ES-1440: browser meta refresh /es/casos/informe/ -> /es/casos/software/ (got local-ephemeral-http/es/casos/software/)"
     },
     {
       "ok": true,
@@ -348,7 +418,7 @@
     {
       "ok": true,
       "status": "PASS",
-      "label": "EN-1440: case final URL /cases/software/ (got http://127.0.0.1:38437/cases/software/)"
+      "label": "EN-1440: case final URL /cases/software/ (got local-ephemeral-http/cases/software/)"
     },
     {
       "ok": true,
@@ -438,6 +508,66 @@
     {
       "ok": true,
       "status": "PASS",
+      "label": "EN-1440: diorama alt empty"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: single H1"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: contrast h1 >= 4.5 (got 17.01)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: contrast .wcasehead p >= 4.5 (got 7.28)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: contrast .wl >= 4.5 (got 4.83)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: contrast a.wt >= 4.5 (got 9.44)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: contrast details.source summary >= 4.5 (got 9.73)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: contrast .woptions button >= 4.5 (got 10.75)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: pick focus visible"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: pick target >= 44"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: Enter activates pick"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-1440: Space activates pick"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
       "label": "EN-1440: pick 1 exists"
     },
     {
@@ -483,6 +613,11 @@
     {
       "ok": true,
       "status": "PASS",
+      "label": "EN-1440: copy brief target >= 44"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
       "label": "EN-1440: copy brief click without errors (ok)"
     },
     {
@@ -493,12 +628,17 @@
     {
       "ok": true,
       "status": "PASS",
+      "label": "EN-1440: print target >= 44"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
       "label": "EN-1440: print click without errors (ok)"
     },
     {
       "ok": true,
       "status": "PASS",
-      "label": "EN-1440: browser meta refresh /cases/report/ -> /cases/software/ (got http://127.0.0.1:38437/cases/software/)"
+      "label": "EN-1440: browser meta refresh /cases/report/ -> /cases/software/ (got local-ephemeral-http/cases/software/)"
     },
     {
       "ok": true,
@@ -578,7 +718,7 @@
     {
       "ok": true,
       "status": "PASS",
-      "label": "ES-375: case final URL /es/casos/software/ (got http://127.0.0.1:38437/es/casos/software/)"
+      "label": "ES-375: case final URL /es/casos/software/ (got local-ephemeral-http/es/casos/software/)"
     },
     {
       "ok": true,
@@ -668,6 +808,66 @@
     {
       "ok": true,
       "status": "PASS",
+      "label": "ES-375: diorama alt empty"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: single H1"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: contrast h1 >= 4.5 (got 17.01)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: contrast .wcasehead p >= 4.5 (got 7.28)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: contrast .wl >= 4.5 (got 4.83)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: contrast a.wt >= 4.5 (got 9.44)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: contrast details.source summary >= 4.5 (got 9.73)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: contrast .woptions button >= 4.5 (got 10.75)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: pick focus visible"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: pick target >= 44"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: Enter activates pick"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "ES-375: Space activates pick"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
       "label": "ES-375: pick 1 exists"
     },
     {
@@ -713,6 +913,11 @@
     {
       "ok": true,
       "status": "PASS",
+      "label": "ES-375: copy brief target >= 44"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
       "label": "ES-375: copy brief click without errors (ok)"
     },
     {
@@ -723,12 +928,17 @@
     {
       "ok": true,
       "status": "PASS",
+      "label": "ES-375: print target >= 44"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
       "label": "ES-375: print click without errors (ok)"
     },
     {
       "ok": true,
       "status": "PASS",
-      "label": "ES-375: browser meta refresh /es/casos/informe/ -> /es/casos/software/ (got http://127.0.0.1:38437/es/casos/software/)"
+      "label": "ES-375: browser meta refresh /es/casos/informe/ -> /es/casos/software/ (got local-ephemeral-http/es/casos/software/)"
     },
     {
       "ok": true,
@@ -808,7 +1018,7 @@
     {
       "ok": true,
       "status": "PASS",
-      "label": "EN-375: case final URL /cases/software/ (got http://127.0.0.1:38437/cases/software/)"
+      "label": "EN-375: case final URL /cases/software/ (got local-ephemeral-http/cases/software/)"
     },
     {
       "ok": true,
@@ -898,6 +1108,66 @@
     {
       "ok": true,
       "status": "PASS",
+      "label": "EN-375: diorama alt empty"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: single H1"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: contrast h1 >= 4.5 (got 17.01)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: contrast .wcasehead p >= 4.5 (got 7.28)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: contrast .wl >= 4.5 (got 4.83)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: contrast a.wt >= 4.5 (got 9.44)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: contrast details.source summary >= 4.5 (got 9.73)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: contrast .woptions button >= 4.5 (got 10.75)"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: pick focus visible"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: pick target >= 44"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: Enter activates pick"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
+      "label": "EN-375: Space activates pick"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
       "label": "EN-375: pick 1 exists"
     },
     {
@@ -943,6 +1213,11 @@
     {
       "ok": true,
       "status": "PASS",
+      "label": "EN-375: copy brief target >= 44"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
       "label": "EN-375: copy brief click without errors (ok)"
     },
     {
@@ -953,12 +1228,17 @@
     {
       "ok": true,
       "status": "PASS",
+      "label": "EN-375: print target >= 44"
+    },
+    {
+      "ok": true,
+      "status": "PASS",
       "label": "EN-375: print click without errors (ok)"
     },
     {
       "ok": true,
       "status": "PASS",
-      "label": "EN-375: browser meta refresh /cases/report/ -> /cases/software/ (got http://127.0.0.1:38437/cases/software/)"
+      "label": "EN-375: browser meta refresh /cases/report/ -> /cases/software/ (got local-ephemeral-http/cases/software/)"
     },
     {
       "ok": true,
@@ -1173,14 +1453,14 @@
   ],
   "errors": [],
   "external_requests": [],
-  "pass": 234,
+  "pass": 290,
   "fail": 0,
-  "PASS": 234,
+  "PASS": 290,
   "FAIL": 0,
-  "total": 234,
-  "summary": "PASS 234 / FAIL 0",
-  "root": "/home/vatrox/workspace/ARQUX/subproyectos/LANDING-PAGE/landing-v7",
-  "base": "http://127.0.0.1:38437",
-  "evidence_dir": "/home/vatrox/workspace/ARQUX/subproyectos/LANDING-PAGE/landing-v7/docs/evidencia-caso-software",
+  "total": 290,
+  "summary": "PASS 290 / FAIL 0",
+  "root": ".",
+  "base": "local-ephemeral-http",
+  "evidence_dir": "docs/evidencia-caso-software",
   "requests_total": 342
 }
