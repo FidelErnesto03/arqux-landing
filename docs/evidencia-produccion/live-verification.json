@@ -1,7 +1,7 @@
 {
   "mode": "production",
   "host": "https://arqux.ai",
-  "generated_at": "2026-12-25T21:57:38Z",
+  "generated_at": "2026-12-26T01:19:41Z",
   "sitemap_urls": 157,
   "urls_checked": 157,
   "urls_ok": 157,
@@ -29,7 +29,7 @@
   "discovery": {
     "/llms.txt": {
       "status": 200,
-      "bytes": 5687,
+      "bytes": 5713,
       "ok": true
     },
     "/llms-full.txt": {
@@ -49,7 +49,7 @@
     },
     "/sitemap.xml": {
       "status": 200,
-      "bytes": 57613,
+      "bytes": 57626,
       "ok": true
     },
     "/es/referencia/guias/primeros-pasos/index.md": {
@@ -313,22 +313,6 @@
       "ok": true
     },
     {
-      "url": "https://arqux.ai/cases/report/",
-      "path": "/cases/report/",
-      "status": 200,
-      "canonical_ok": true,
-      "hreflang_ok": true,
-      "robots_meta": [],
-      "robots_meta_ok": true,
-      "title": "Review a report · ArqUX",
-      "description_ok": true,
-      "h1_count": 1,
-      "og_ok": true,
-      "x_robots_tag": null,
-      "x_robots_tag_ok": true,
-      "ok": true
-    },
-    {
       "url": "https://arqux.ai/cases/resume/",
       "path": "/cases/resume/",
       "status": 200,
@@ -337,6 +321,22 @@
       "robots_meta": [],
       "robots_meta_ok": true,
       "title": "Resume a project · ArqUX",
+      "description_ok": true,
+      "h1_count": 1,
+      "og_ok": true,
+      "x_robots_tag": null,
+      "x_robots_tag_ok": true,
+      "ok": true
+    },
+    {
+      "url": "https://arqux.ai/cases/software/",
+      "path": "/cases/software/",
+      "status": 200,
+      "canonical_ok": true,
+      "hreflang_ok": true,
+      "robots_meta": [],
+      "robots_meta_ok": true,
+      "title": "Review a software release · ArqUX",
       "description_ok": true,
       "h1_count": 1,
       "og_ok": true,
@@ -521,22 +521,6 @@
       "ok": true
     },
     {
-      "url": "https://arqux.ai/es/casos/informe/",
-      "path": "/es/casos/informe/",
-      "status": 200,
-      "canonical_ok": true,
-      "hreflang_ok": true,
-      "robots_meta": [],
-      "robots_meta_ok": true,
-      "title": "Validar un informe · ArqUX",
-      "description_ok": true,
-      "h1_count": 1,
-      "og_ok": true,
-      "x_robots_tag": null,
-      "x_robots_tag_ok": true,
-      "ok": true
-    },
-    {
       "url": "https://arqux.ai/es/casos/inventario/",
       "path": "/es/casos/inventario/",
       "status": 200,
@@ -593,6 +577,22 @@
       "robots_meta": [],
       "robots_meta_ok": true,
       "title": "Retomar un proyecto · ArqUX",
+      "description_ok": true,
+      "h1_count": 1,
+      "og_ok": true,
+      "x_robots_tag": null,
+      "x_robots_tag_ok": true,
+      "ok": true
+    },
+    {
+      "url": "https://arqux.ai/es/casos/software/",
+      "path": "/es/casos/software/",
+      "status": 200,
+      "canonical_ok": true,
+      "hreflang_ok": true,
+      "robots_meta": [],
+      "robots_meta_ok": true,
+      "title": "Revisar una entrega de software · ArqUX",
       "description_ok": true,
       "h1_count": 1,
       "og_ok": true,
@@ -1520,7 +1520,7 @@
       "hreflang_ok": true,
       "robots_meta": [],
       "robots_meta_ok": true,
-      "title": "Inicio rápido — tu primer workspace gobernado en 10 minutos · ArqUX",
+      "title": "Tutorial manual paso a paso: inicio rápido · ArqUX",
       "description_ok": true,
       "h1_count": 1,
       "og_ok": true,
@@ -2560,7 +2560,7 @@
       "hreflang_ok": true,
       "robots_meta": [],
       "robots_meta_ok": true,
-      "title": "Quick start — your first governed workspace in 10 minutes · ArqUX",
+      "title": "Step-by-step manual tutorial: quick start · ArqUX",
       "description_ok": true,
       "h1_count": 1,
       "og_ok": true,

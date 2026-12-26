@@ -1,0 +1,34 @@
+{
+  "checked_at": "2026-12-26T01:19:56Z",
+  "host": "https://arqux.ai",
+  "redirects": [
+    {
+      "old_url": "https://arqux.ai/es/casos/informe/",
+      "new_url": "https://arqux.ai/es/casos/software/",
+      "status": 200,
+      "noindex": true,
+      "noindex_nofollow": false,
+      "refresh": true,
+      "canonical_new": true,
+      "old_text_absent": true
+    },
+    {
+      "old_url": "https://arqux.ai/cases/report/",
+      "new_url": "https://arqux.ai/cases/software/",
+      "status": 200,
+      "noindex": true,
+      "noindex_nofollow": false,
+      "refresh": true,
+      "canonical_new": true,
+      "old_text_absent": true
+    }
+  ],
+  "new_es_status": 200,
+  "new_es_title": true,
+  "new_es_h1": true,
+  "software_svg_status": 200,
+  "software_svg_bytes": 26127,
+  "sitemap_new_urls": true,
+  "sitemap_old_urls_absent": true,
+  "sitemap_url_count": 157
+}

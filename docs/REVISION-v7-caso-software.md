@@ -21,7 +21,7 @@ El cambio es integral en **imagen y discurso** ES/EN:
 
 Resultado verificado: **E2E Playwright 290/0** (incluye foco visible, teclado, contraste, áreas táctiles y `alt`), `verificar.py` verde, `kit_verifier.py` OK (157 páginas / 90 reglas), doble build `diff -r` = 0, 157 URLs en sitemap, 74 pares de rutas, 6 SVG válidos, 0 cadenas antiguas en superficies públicas y 2 stubs con `noindex` preservado en producción.
 
-No se hizo push, merge ni publicación. La Fase 4 (live) queda condicional a autorización expresa del Arquitecto.
+Fase 4 ejecutada con autorización expresa: merge fast-forward a `main`, push a `origin/main` (`790ac3a`) y verificación live 157/157 en `https://arqux.ai`; ver §12 y `docs/evidencia-produccion/caso-software-v7-live.json`.
 
 ---
 
@@ -172,8 +172,21 @@ Sin hallazgos críticos de seguridad.
 
 ## 11. Límites, riesgos y próximos pasos
 
-- **No publicado:** no hubo commit en `main`, push, merge ni publicación; el estado público de `arqux.ai` no cambió.
-- **Fase 4 condicional:** con autorización expresa, publicar/mergear `release/v7` y ejecutar `verificar.py --env production --live --report …` comprobando 157/157 nuevas URLs, sitemap remoto, redirecciones antiguas con `noindex`, y regenerar el reporte activo de producción (`live-verification.json` o `live-verification-v7.json`).
-- **Exposición histórica residual:** `REVISION-v5.1.md` y `live-verification.json` actuales siguen siendo públicos en `/docs/` por GitHub Pages y mencionan el caso anterior; se documentan como registro histórico, no como superficies del caso.
+- **Publicado (Fase 4 autorizada):** `main = origin/main = 790ac3a484bc89fcd64933e7f27b8c7b373d691f`; GitHub Pages sirve las rutas nuevas y las redirecciones; verificación live 157/157 OK, 0 fallos (ver §12).
+- **Fase 4 ejecutada:** publicación, verificación live (`--env production --live --report docs/evidencia-produccion/live-verification.json`) y comprobación de redirecciones antiguas `noindex`; el reporte activo quedó regenerado.
+- **Exposición histórica residual:** `REVISION-v5.1.md` y los reportes históricos siguen siendo públicos en `/docs/` por GitHub Pages y mencionan el caso anterior; se documentan como registro histórico, no como superficies del caso.
 - **Limitación estática:** las redirecciones son meta refresh 0 + canonical + `noindex` (GitHub Pages no permite 301 personalizados); es el patrón legacy existente del sitio.
 - **Baselines no corregidos:** `t31` 26/4, `validar_discurso` 16/18 y `t36` timeout permanecen iguales al baseline `fd00c8d`.
+
+---
+
+## 12. Fase 4 — publicación y verificación live (ejecutada 2026-12-26)
+
+- Merge fast-forward `release/v7` → `main` y push `origin/main`: `fd00c8d..790ac3a`.
+- GitHub Pages sirve `https://arqux.ai/es/casos/software/` y `/cases/software/` (200, títulos y H1 nuevos); `software.svg` 200 (26.127 B); `report.svg` retirado.
+- `python3 verificar.py . --env production --live --report docs/evidencia-produccion/live-verification.json`:
+  `producción live: 157 URLs (157 OK), canonical 157/157, hreflang 157/157, meta/OG 157/157, robots meta ok 157/157, X-Robots-Tag presente=0 bloqueo=0, robots ok=True, sitemap remoto=157/157, agentes IA 11/11, discovery 6/6, fallos=0`.
+- Redirecciones antiguas en vivo (`docs/evidencia-produccion/caso-software-v7-live.json`):
+  `/es/casos/informe/` → `/es/casos/software/` y `/cases/report/` → `/cases/software/`: HTTP 200, `noindex` presente, `noindex,nofollow` ausente, refresh 0, canonical nuevo y contenido antiguo ausente.
+- `sitemap.xml` remoto: 157 `<loc>`, nuevas rutas presentes y URL antiguas ausentes; el reporte activo `live-verification.json` contiene las 2 rutas nuevas y 0 antiguas.
+- Evidencia de redirecciones: `docs/evidencia-produccion/caso-software-v7-live.json`.

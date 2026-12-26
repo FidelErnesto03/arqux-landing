@@ -92,3 +92,12 @@ python3 verificar.py ../out-preprod --env preprod
 - El 404 y los 18 redirects heredados conservan `noindex` (no están en el sitemap).
 - Analítica sigue desactivada (`enabled:false`, `websiteId` vacío) y no se han introducido cookies ni peticiones externas.
 - `X-Robots-Tag` no puede configurarse en GitHub Pages legacy; comprobado ausente y no bloqueante.
+
+## 8. Caso de desarrollo de software v7 — publicación y verificación live
+
+- **Fecha:** 2026-12-26. Merge fast-forward `release/v7` → `main` y push `origin/main`: commits `5729b28` (implementación) y `790ac3a` (cierre de auditoría).
+- **Cambio publicado:** nuevas rutas `/es/casos/software/` y `/cases/software/` (caso de desarrollo de software), retiro de `assets/work/report.svg` y alta de `assets/work/software.svg`; `/es/casos/informe/` y `/cases/report/` quedan como redirecciones `noindex` (refresh 0, canonical nuevo) sin contenido antiguo; archivo oculto solo en el paquete fuente; sitemap 157 con nuevas URL.
+- **Validación live (tras despliegue):** `python3 verificar.py . --env production --live --report docs/evidencia-produccion/live-verification.json` → `157 URLs (157 OK)`, canonical 157/157, hreflang 157/157, meta/OG 157/157, robots meta ok 157/157, X-Robots-Tag presente=0 bloqueo=0, robots ok=True, sitemap remoto=157/157, agentes IA 11/11, discovery 6/6, fallos=0.
+- **Redirecciones antiguas:** `/es/casos/informe/` y `/cases/report/` HTTP 200 con `<meta name="robots" content="noindex">`, sin `noindex,nofollow`, meta refresh 0, canonical a la nueva ruta y sin texto del caso antiguo (`docs/evidencia-produccion/caso-software-v7-live.json`).
+- **Reporte activo actualizado:** `docs/evidencia-produccion/live-verification.json` (157 URLs; 2 nuevas, 0 antiguas). Evidencia complementaria: `docs/REVISION-v7-caso-software.md`, `docs/evidencia-caso-software/`, `docs/evidencia-produccion/caso-software-v7-live.json`.
+- **Nota histórica:** las revisiones anteriores permanecen como registro; el nuevo caso no altera el diseño ni la analítica apagada.

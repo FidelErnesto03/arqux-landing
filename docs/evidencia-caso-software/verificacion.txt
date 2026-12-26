@@ -79,8 +79,15 @@ node --check assets/work/work.js: OK
 py_compile tests/case_software_e2e.py: OK
 
 == Paquete fuente y commit ==
-Paquete final: patch/ArqUX-Landing-v7-src.tar.gz (+ .sha256) regenerado tras las correcciones de auditoría
-Commits: 5729b28 (implementación) + commit de cierre de auditoría en la rama aislada release/v7 (ver git log)
-main fd00c8d sin tocar; sin push, merge ni publicación
-Fase 4 (live): pendiente y condicional a autorización expresa del Arquitecto
+Paquete final: patch/ArqUX-Landing-v7-src.tar.gz (+ .sha256) regenerado con docs y evidencias de cierre
+Commits: 5729b28 (implementación), 790ac3a (cierre auditoría); merge ff a main y push origin/main
 Auditoría Heimdall: F-01 (accesibilidad E2E), F-02 (rutas absolutas en reporte) y F-03 (estados documentales) resueltos
+
+== Fase 4 — despliegue y verificación live (autorizada) ==
+main = origin/main = 790ac3a484bc89fcd64933e7f27b8c7b373d691f; push fd00c8d..790ac3a
+GitHub Pages: /es/casos/software/ y /cases/software/ 200; software.svg 200 (26.127 B); report.svg ausente
+verificar.py --env production --live --report docs/evidencia-produccion/live-verification.json:
+producción live: 157 URLs (157 OK), canonical 157/157, hreflang 157/157, meta/OG 157/157, robots meta ok 157/157, X-Robots-Tag presente=0 bloqueo=0, robots ok=True, sitemap remoto=157/157, agentes IA 11/11, discovery 6/6, fallos=0
+Redirecciones /es/casos/informe/ y /cases/report/: 200, noindex=true, noindex,nofollow=false, refresh=true, canonical_nuevo=true, old_text_absent=true
+sitemap remoto: 157 URLs, nuevas presentes, antiguas ausentes; live-verification.json: 2 nuevas, 0 antiguas
+Evidencia: docs/evidencia-produccion/caso-software-v7-live.json
